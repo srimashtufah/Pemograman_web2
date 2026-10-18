@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meja Kerja Verifikasi Berkas & Validasi Dokumen - Civic Horizon</title>
+  
+  <!-- Font Google: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 font-['Plus_Jakarta_Sans',sans-serif] text-slate-800 dark:text-slate-100 antialiased h-screen flex overflow-hidden text-xs transition-colors">
+
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 -translate-x-full transition-transform duration-300 ease-in-out bg-gradient-to-b from-slate-950 via-slate-950 to-sky-950 text-slate-300 md:static md:translate-x-0 flex flex-col justify-between border-r border-sky-900/60 shadow-2xl">
+    <div class="overflow-y-auto">
+      <div class="p-5 border-b border-sky-900/70 bg-slate-900/40 backdrop-blur-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center text-2xl font-bold shadow-lg shadow-blue-600/25">
+            <i class="ph-bold ph-graduation-cap"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm text-white tracking-wide leading-snug">PPDB SMAN 8 JAKARTA</h1>
+            <p class="text-[11px] text-sky-200/80 font-medium">Panel Panitia & Operator</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3">
+        <button onclick="panggilBerikutnya()" class="w-full py-2.5 px-3 bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 transition">
+          <i class="ph-bold ph-lightning"></i>
+          <span>Verifikasi Dokumen Kilat</span>
+        </button>
+      </div>
+
+      <nav class="px-3 space-y-1.5 mt-1">
+        <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200/70">Menu Utama</div>
+
+        <a href="dashboard.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-chart-polar text-base"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="data-master.html" class="admin-nav-item active flex items-center justify-between px-3 py-2.5 rounded-xl font-semibold text-xs">
+          <div class="flex items-center gap-3">
+            <i class="ph-bold ph-seal-check text-base"></i>
+            <span>Verifikasi</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30" id="sidebar-badge">28</span>
+        </a>
+
+        <a href="data-pendaftar.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-users-three text-base"></i>
+          <span>Data Pendaftar</span>
+        </a>
+
+        <a href="kelola-kuota.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-chart-bar-horizontal text-base"></i>
+          <span>Kuota & Tampung</span>
+        </a>
+
+        <a href="jurnal-seleksi.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-ranking text-base"></i>
+          <span>Jurnal Seleksi</span>
+        </a>
+
+        <a href="laporan.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-megaphone text-base"></i>
+          <span>Laporan & Kelulusan</span>
+        </a>
+
+        <a href="pengaturan-jadwal.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-calendar-blank text-base"></i>
+          <span>Jadwal & Pengaturan</span>
+        </a>
+      </nav>
+
+      <div class="px-3 mt-6">
+        <div class="rounded-2xl border border-sky-800/80 bg-sky-900/30 p-3">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sky-200/80 mb-2">Status Sistem</p>
+          <div class="flex items-center justify-between text-[11px] text-sky-100">
+            <span>Server PPDB</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Online
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-sky-900/70 bg-slate-900/50 space-y-2">
+      <div class="flex items-center justify-between text-xs px-2 text-slate-300">
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Panduan manajemen verifikasi data master PPDB siap diakses.', 'info');" class="hover:text-white flex items-center gap-1.5"><i class="ph-bold ph-question"></i> Bantuan</a>
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Log sinkronisasi data master tersimpan aman.', 'info');" class="hover:text-white flex items-center gap-1.5"><i class="ph-bold ph-activity"></i> Log</a>
+      </div>
+      <a href="../index.html" onclick="logout(); return false;" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/70 border border-red-800/50 text-red-200 font-semibold text-xs transition">
+        <i class="ph-bold ph-sign-out"></i>
+        <span>Keluar Portal</span>
+      </a>
+    </div>
+  </aside>
+
+  <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 z-20 hidden md:hidden"></div>
+
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 px-5 flex items-center justify-between gap-4 sticky top-0 z-10 shadow-sm transition-colors">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+        <button onclick="toggleSidebar()" class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden transition shrink-0">
+          <i class="ph-bold ph-list text-lg"></i>
+        </button>
+        <div class="hidden md:flex items-center gap-2 text-slate-700 dark:text-slate-200 shrink-0 whitespace-nowrap">
+          <span class="font-bold text-slate-900 dark:text-white">SMAN 8 Jakarta</span>
+          <span class="text-slate-300 dark:text-slate-700">&bull;</span>
+          <span class="text-slate-500 dark:text-slate-400 text-[11px]">Dinas Pendidikan Wilayah I</span>
+        </div>
+        <div class="relative max-w-xs w-full ml-4 hidden lg:block">
+          <i class="ph-bold ph-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 dark:text-slate-500"></i>
+          <input type="text" id="search-input" onkeyup="filterAntrean()" placeholder="Cari NISN / Nama Siswa / No KK..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="if(window.showToast) window.showToast('Posko Helpdesk Panitia: 0812-8888-0808 (08:00 - 15:00 WIB)', 'info');" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 text-[11px] font-medium transition">
+          <i class="ph-bold ph-headset"></i>
+          <span>Bantuan</span>
+        </button>
+        <button class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300 relative hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i class="ph-bold ph-bell"></i>
+          <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+        </button>
+        <button data-theme-toggle data-icon-family="ph" type="button" class="theme-toggle-btn">
+          <i class="theme-icon ph-bold ph-sun"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+        <div class="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-100 to-sky-100 dark:from-blue-900/50 dark:to-sky-950 border border-blue-200 dark:border-blue-700/60 text-blue-700 dark:text-sky-300 font-bold flex items-center justify-center text-[10px] shadow-sm">
+            RJ
+          </div>
+          <div class="text-left hidden sm:block">
+            <p class="font-bold text-slate-800 dark:text-white leading-tight">Dra. Hj. Ratna Juwita, M.Pd</p>
+            <p class="text-[10px] text-blue-700 dark:text-sky-400 font-semibold">Tim Verifikasi</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT SCROLLABLE AREA -->
+    <main class="flex-1 overflow-y-auto p-5 pb-28 md:pb-32 space-y-4">
+      
+      <!-- BREADCRUMB & HEADER TITLE ACTION BAR -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1.5 mb-0.5">
+            <span>Beranda</span>
+            <span>&rsaquo;</span>
+            <span>Panel Panitia</span>
+            <span>&rsaquo;</span>
+            <span class="text-blue-700 dark:text-sky-400 font-medium">Meja Verifikasi Berkas & Validasi Dokumen</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Meja Kerja Verifikasi Berkas & Validasi Dokumen Calon Siswa</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Pemeriksaan keabsahan dokumen lampiran pendaftar, pencocokan data kependudukan (Dukcapil & Dapodik), dan penetapan status kelayakan seleksi.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium flex items-center gap-1.5 shadow-sm transition">
+            <i class="ph-bold ph-user"></i>
+            <span>Antrean Berkas Saya (Operator)</span>
+          </button>
+          <button onclick="if(window.showToast) window.showToast('Menampilkan 128 riwayat berkas terverifikasi hari ini.', 'info');" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium flex items-center gap-1.5 shadow-sm transition">
+            <i class="ph-bold ph-clock-counter-clockwise"></i>
+            <span>Riwayat Validasi</span>
+          </button>
+          <button onclick="panggilBerikutnya()" class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="ph-bold ph-play"></i>
+            <span>Panggil Antrean Berikutnya (Auto-Next)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. TOOLBAR METRIK KPI VERIFIKATOR -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-400 font-medium text-[11px]">Antrean Hari Ini</p>
+            <p class="text-xl font-black text-slate-900 dark:text-white mt-0.5">42 <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Berkas</span></p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-sky-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-files"></i>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-400 font-medium text-[11px]">Menunggu Validasi Saya</p>
+            <p class="text-xl font-black text-slate-900 dark:text-white mt-0.5"><span id="metric-my-queue">14</span> <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Berkas</span></p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-hourglass-high"></i>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-400 font-medium text-[11px]">Perlu Revisi / Sanggah</p>
+            <p class="text-xl font-black text-slate-900 dark:text-white mt-0.5">6 <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Berkas</span></p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-warning-octagon"></i>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-400 font-medium text-[11px]">Telah Disetujui</p>
+            <p class="text-xl font-black text-slate-900 dark:text-white mt-0.5"><span id="metric-approved">128</span> <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Berkas</span></p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-seal-check"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTER CEPAT MULTI-JALUR & STATUS PROSES VALIDASI -->
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span class="text-slate-500 dark:text-slate-400 font-semibold mr-1">JALUR:</span>
+        <button onclick="setTrackFilter('Semua', this)" class="filter-btn px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-blue-600 text-white font-bold transition">Semua Jalur</button>
+        <button onclick="setTrackFilter('Zonasi', this)" class="filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Jalur Zonasi (Prioritas 1)</button>
+        <button onclick="setTrackFilter('Prestasi', this)" class="filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Jalur Prestasi</button>
+        <button onclick="setTrackFilter('Afirmasi', this)" class="filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Jalur Afirmasi (KJP/PIP)</button>
+        <button onclick="setTrackFilter('Mutasi', this)" class="filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Jalur Mutasi Ortu</button>
+        
+        <div class="ml-auto flex items-center gap-1 text-slate-500 dark:text-slate-400">
+          <span>Status:</span>
+          <select id="status-select" onchange="filterStatus()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 text-xs text-slate-700 dark:text-slate-200">
+            <option value="all">Dalam Proses Validasi</option>
+            <option value="review">Sedang Diperiksa</option>
+            <option value="queue">Menunggu Antrean</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. WORKSTATION SPLIT-SCREEN -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        
+        <!-- PANEL KIRI (DAFTAR ANTREAN MEJA) - 4 KOLOM -->
+        <div class="lg:col-span-4 space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span class="font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+              <i class="ph-bold ph-cards"></i>
+              Daftar Antrean Meja
+            </span>
+            <span class="text-[11px] font-bold text-slate-500 dark:text-slate-300 bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded-full" id="queue-count-badge">14 Pendaftar</span>
+          </div>
+
+          <div id="queue-list" class="space-y-2.5">
+            <!-- 1. Muhammad Rizky Pratama (Aktif Terpilih) -->
+            <div id="card-0" onclick="selectStudent(0)" class="student-card bg-white dark:bg-slate-900 p-3.5 rounded-xl border-2 border-blue-600 dark:border-blue-500 shadow-sm relative space-y-2 cursor-pointer transition">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950/50 text-blue-700 dark:text-sky-300 flex items-center gap-1 w-max">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                    Sedang Diverifikasi
+                  </span>
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1 name-field">Muhammad Rizky Pratama</h4>
+                  <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: 0084921049 &bull; SMAN 8 Jakarta</p>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500">#A-014</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400">
+                <span class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-blue-600 dark:text-sky-400"></i> Zonasi: 850m</span>
+                <span class="flex items-center gap-1"><i class="ph-bold ph-star text-amber-500"></i> Rapor: 88.45</span>
+              </div>
+            </div>
+
+            <!-- 2. Anindya Kirana Putri (Prestasi) -->
+            <div id="card-1" onclick="selectStudent(1)" class="student-card bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm space-y-2 cursor-pointer transition">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">Menunggu Antrean</span>
+                  <h4 class="font-bold text-sm text-slate-800 dark:text-white name-field">Anindya Kirana Putri</h4>
+                  <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: 0081298472 &bull; Jalur Prestasi</p>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500">#A-015</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                <span>Skor Rapor SMP: 92.40</span>
+                <span class="text-blue-600 dark:text-sky-400 font-bold">Pilih &rsaquo;</span>
+              </div>
+            </div>
+
+            <!-- 3. Fajar Maulana (Afirmasi KJP Plus) -->
+            <div id="card-2" onclick="selectStudent(2)" class="student-card bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm space-y-2 cursor-pointer transition">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">Perlu Cek DTKS</span>
+                  <h4 class="font-bold text-sm text-slate-800 dark:text-white mt-1 name-field">Fajar Maulana</h4>
+                  <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: 0076291823 &bull; Afirmasi KJP Plus</p>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500">#A-016</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                <span>Padanan DTKS: Validasi Berkas</span>
+                <span class="text-blue-600 dark:text-sky-400 font-bold">Pilih &rsaquo;</span>
+              </div>
+            </div>
+
+            <!-- 4. Siti Aisyah Nur (Zonasi) -->
+            <div id="card-3" onclick="selectStudent(3)" class="student-card bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm space-y-2 cursor-pointer transition">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800/60">Revisi: SPTJM Rusak</span>
+                  <h4 class="font-bold text-sm text-slate-800 dark:text-white mt-1 name-field">Siti Aisyah Nur</h4>
+                  <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: 0084512901 &bull; Jalur Zonasi</p>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500">#A-017</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                <span>Jarak Rumah: 1.120 meter</span>
+                <span class="text-blue-600 dark:text-sky-400 font-bold">Pilih &rsaquo;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informasi Proteksi Antrean Ganda Operator (15 Menit) -->
+          <div class="p-3 bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/50 rounded-xl flex items-center gap-2.5 text-slate-600 dark:text-slate-300 transition-colors">
+            <i class="ph-bold ph-lock-key text-blue-700 dark:text-sky-400 text-lg flex-shrink-0"></i>
+            <p class="text-[10px] leading-tight">Antrean terkunci 15 menit pada akun operator Anda untuk menghindari verifikasi ganda antar-verifikator.</p>
+          </div>
+        </div>
+
+        <!-- PANEL KANAN (INSTRUMEN PEMERIKSAAN DOKUMEN PENDAFTAR AKTIF) - 8 KOLOM -->
+        <div class="lg:col-span-8 space-y-4">
+          
+          <!-- Header Profil Siswa Lengkap -->
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 transition-colors">
+            <div class="flex items-start justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-14 rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden flex items-center justify-center relative">
+                  <i class="ph-bold ph-user text-3xl text-slate-400 dark:text-slate-500"></i>
+                  <div class="absolute bottom-0 inset-x-0 bg-blue-700/80 text-[8px] text-white font-bold text-center py-0.5">3x4</div>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 id="active-student-name" class="font-black text-base text-slate-900 dark:text-white">Muhammad Rizky Pratama</h3>
+                    <span id="active-student-gender" class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800/60">Laki-Laki</span>
+                  </div>
+                  <p id="active-student-nik" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">NIK: 3174091203080004 &bull; Tempat, Tgl Lahir: Jakarta, 12 Maret 2011</p>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                    NISN: <span id="active-student-nisn" class="font-bold text-slate-900 dark:text-white">0084921049</span> 
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">&bull; Dukcapil Terverifikasi Otomatis</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">Pilihan Sekolah #1</span>
+                <p class="font-extrabold text-sm text-blue-700 dark:text-sky-400">SMAN 8 JAKARTA</p>
+                <p id="active-student-track" class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Jalur Zonasi Domisili (Prioritas 1)</p>
+                <button id="detail-button" type="button" onclick="openDetailModal(Number(this.getAttribute('data-index') || state.currentStudentIndex))" data-index="0" class="mt-2 inline-flex items-center gap-1 rounded-lg border border-blue-200 dark:border-blue-800/80 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 text-[10px] font-bold text-blue-700 dark:text-sky-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+                  <i class="ph-bold ph-eye"></i>
+                  <span>Lihat detail lengkap pendaftar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Koordinat Geotagging & Masa Tinggal KK Resmi -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+              <div class="p-2 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-700/80">
+                <p class="text-slate-400 dark:text-slate-400 font-medium">Koordinat Geotagging KK</p>
+                <p id="active-student-coords" class="font-bold text-slate-800 dark:text-slate-200 font-mono mt-0.5">-6.175392, 106.867201</p>
+              </div>
+              <div class="p-2 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-700/80">
+                <p class="text-slate-400 dark:text-slate-400 font-medium">Radius Jarak ke SMAN 8</p>
+                <p id="active-student-dist" class="font-bold text-blue-700 dark:text-sky-400 mt-0.5">850 meter (Sangat Memenuhi)</p>
+              </div>
+              <div class="p-2 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-700/80">
+                <p class="text-slate-400 dark:text-slate-400 font-medium">Masa Tinggal KK Resmi</p>
+                <p class="font-bold text-slate-800 dark:text-slate-200 mt-0.5">2 Tahun 10 Bulan (&ge; 1 Tahun)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Progres 7 Instrumen Dokumen Persyaratan -->
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm">Pemeriksaan Instrumen Berkas Persyaratan (7 Dokumen Wajib)</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Periksa keabsahan barcode TTE, stempel basah, dan sinkronisasi basis data kependudukan.</p>
+            </div>
+            <span id="progress-indicator" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800/60">
+              Progres: 7/7 Lengkap
+            </span>
+          </div>
+
+          <!-- 1. KARTU KELUARGA (KK ASLI DKI) -->
+          <div class="bg-white dark:bg-slate-900 rounded-xl border-2 border-blue-600 dark:border-blue-500 shadow-sm overflow-hidden transition-colors">
+            <div class="p-3 bg-blue-50/50 dark:bg-blue-950/40 flex items-center justify-between border-b border-blue-100 dark:border-blue-900/50">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-700 text-white font-bold text-[10px] flex items-center justify-center">1</span>
+                <div>
+                  <h4 class="font-bold text-slate-900 dark:text-white">Kartu Keluarga (KK Asli DKI Jakarta)</h4>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400">Tgl Terbit: 14 Agustus 2022 &bull; No. KK: 3174092408220002 &bull; Masa Tinggal: Terpenuhi (&gt; 1 Tahun)</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-200 dark:border-emerald-800/60">
+                <i class="ph-bold ph-check"></i> Disetujui / Sah
+              </span>
+            </div>
+
+            <div class="p-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+              <!-- Pratinjau Dokumen SIAK Terotentikasi Barcode TTE -->
+              <div class="md:col-span-5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                <i class="ph-bold ph-file-pdf text-4xl text-red-500 mb-1"></i>
+                <p class="font-bold text-slate-800 dark:text-slate-200 text-[11px]">KK_Rizky_Pratama_Asli.pdf</p>
+                <p class="text-[10px] text-slate-400 dark:text-slate-500">Ukuran: 1.4 MB &bull; Resolusi Tinggi</p>
+                <button onclick="previewDokumen('Kartu Keluarga Asli (SIAK)')" class="mt-2.5 px-3 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-blue-700 dark:text-sky-400 rounded-lg font-bold text-[10px] flex items-center gap-1 shadow-sm transition">
+                  <i class="ph-bold ph-arrows-out-simple"></i>
+                  <span>Lihat Dokumen Asli (SISK)</span>
+                </button>
+              </div>
+
+              <!-- Checklist Kesesuaian NIK, Masa Tinggal, dan Status Verifikasi -->
+              <div class="md:col-span-7 space-y-2.5">
+                <div class="space-y-1 text-[11px]">
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" checked onchange="updateProgress()" class="doc-check rounded text-blue-600 focus:ring-0">
+                    <span class="text-slate-700 dark:text-slate-300">Kesesuaian NIK Kepala Keluarga & Nama Orang Tua</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" checked onchange="updateProgress()" class="doc-check rounded text-blue-600 focus:ring-0">
+                    <span class="text-slate-700 dark:text-slate-300">Masa tinggal &gt; 1 tahun terhitung sejak tanggal penetapan KK</span>
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" checked onchange="updateProgress()" class="doc-check rounded text-blue-600 focus:ring-0">
+                    <span class="text-slate-700 dark:text-slate-300">Barcode TTE Kepala Suku Dinas Dukcapil terotentikasi sah</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">Catatan Verifikator Khusus Dokumen Ini:</label>
+                  <input type="text" value="Alamat RT 008 RW 005 Kel. Bukit Duri sesuai batas peta zonasi" class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg text-[11px] text-slate-700 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-600">
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                  <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">Status Dokumen:</span>
+                  <label class="flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-bold cursor-pointer">
+                    <input type="radio" name="kk-status" checked class="text-emerald-600 focus:ring-0"> Disetujui / Sah
+                  </label>
+                  <label class="flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400 font-bold cursor-pointer">
+                    <input type="radio" name="kk-status" class="text-amber-600 focus:ring-0"> Perlu Perbaikan
+                  </label>
+                  <label class="flex items-center gap-1 text-[11px] text-red-700 dark:text-red-400 font-bold cursor-pointer">
+                    <input type="radio" name="kk-status" class="text-red-600 focus:ring-0"> Tidak Memenuhi Syarat
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOKUMEN 2 HINGGA 7 -->
+          <div class="space-y-2">
+            
+            <!-- 2. Akta Kelahiran -->
+            <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px] flex items-center justify-center">2</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 dark:text-white">Akta Kelahiran Calon Siswa</h4>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">Usia: 16 Tahun 7 Bulan &bull; Kecocokan nama orang tua terkonfirmasi sah</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="previewDokumen('Akta Kelahiran')" class="text-blue-600 dark:text-sky-400 hover:underline flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pratinjau</button>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-200 dark:border-emerald-800/60"><i class="ph-bold ph-check"></i> Disetujui / Sah</span>
+              </div>
+            </div>
+
+            <!-- 3. Ijazah / SKL SMP -->
+            <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px] flex items-center justify-center">3</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 dark:text-white">Ijazah / Surat Keterangan Lulus (SKL) SMP</h4>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">Asal Sekolah: SMPN 1 Jakarta &bull; Nomor Seri SKL Terverifikasi Valid di Dapodik</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="previewDokumen('SKL / Ijazah SMP')" class="text-blue-600 dark:text-sky-400 hover:underline flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pratinjau</button>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-200 dark:border-emerald-800/60"><i class="ph-bold ph-check"></i> Disetujui / Sah</span>
+              </div>
+            </div>
+
+            <!-- 4. KTP Elektronik Orang Tua -->
+            <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px] flex items-center justify-center">4</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 dark:text-white">KTP Elektronik Kedua Orang Tua / Wali</h4>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">Sinkronisasi NIK Ayah & Ibu berhasil tanpa anomali kependudukan</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="previewDokumen('KTP Orang Tua')" class="text-blue-600 dark:text-sky-400 hover:underline flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pratinjau</button>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-200 dark:border-emerald-800/60"><i class="ph-bold ph-check"></i> Disetujui / Sah</span>
+              </div>
+            </div>
+
+            <!-- 5. Pasfoto Resmi 3x4 -->
+            <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px] flex items-center justify-center">5</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 dark:text-white">Pasfoto Resmi 3x4 (Latar Belakang Merah)</h4>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">Kesesuaian seragam putih-biru, ketajaman wajah dan pencahayaan memenuhi standar</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="previewDokumen('Pasfoto 3x4')" class="text-blue-600 dark:text-sky-400 hover:underline flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pratinjau</button>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-200 dark:border-emerald-800/60"><i class="ph-bold ph-check"></i> Disetujui / Sah</span>
+              </div>
+            </div>
+
+            <!-- 6. SPTJM Bermaterai Rp10.000 -->
+            <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px] flex items-center justify-center">6</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 dark:text-white">Surat Pertanggungjawaban Mutlak (SPTJM) Bermaterai Rp10.000</h4>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">Keabsahan tanda tangan basah / barcode meterai elektronik Peruri terverifikasi</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="previewDokumen('SPTJM Bermaterai')" class="text-blue-600 dark:text-sky-400 hover:underline flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pratinjau</button>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-200 dark:border-emerald-800/60"><i class="ph-bold ph-check"></i> Disetujui / Sah</span>
+              </div>
+            </div>
+
+            <!-- 7. Piagam / Sertifikat Prestasi Tambahan (Dinamis Berdasarkan Data Siswa) -->
+            <div id="admin-prestasi-docs-container" class="space-y-2">
+              <!-- Sertifikat prestasi siswa akan dirender di sini -->
+            </div>
+
+          </div>
+
+          <!-- 4. PANEL PENETAPAN & PENGESAHAN DOKUMEN -->
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 transition-colors">
+            <div class="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-sky-300 flex items-center justify-center text-base">
+                  <i class="ph-bold ph-stamp"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 dark:text-white">Panel Penetapan & Pengesahan Dokumen</h4>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400">Hasil Evaluasi: <span id="eval-status" class="font-bold text-emerald-700 dark:text-emerald-400">7/7 Berkas Memenuhi Syarat Zonasi SMAN 8</span></p>
+                </div>
+              </div>
+              <div class="text-right text-[10px] text-slate-400 dark:text-slate-500">
+                <p>Petugas: <strong class="text-slate-700 dark:text-slate-200">Dra. Hj. Ratna Juwita, M.Pd</strong></p>
+                <p>NIP: 196803121994122003 &bull; Tgl: 18 Juni 2026, 09:42 WIB</p>
+              </div>
+            </div>
+
+            <!-- Kolom Catatan Resmi Verifikator -->
+            <div>
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <label class="font-bold text-slate-600 dark:text-slate-300">Catatan Resmi Verifikator Panitia PPDB (Akan tertera pada Tanda Bukti Verifikasi & Dashboard Siswa):</label>
+                <span class="text-slate-400 dark:text-slate-500">Maks. 250 karakter</span>
+              </div>
+              <textarea id="verifier-notes" rows="2" class="w-full p-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg text-[11px] text-slate-700 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-600">Seluruh berkas persyaratan calon siswa telah diteliti dan terbukti otentik. Data domisili KK sinkron dengan titik koordinat peta zonasi sekolah (850 meter).</textarea>
+            </div>
+
+            <!-- 3 Tombol Keputusan Final -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <!-- Tombol 1: Tolak -->
+              <button type="button" onclick="putuskanBerkas('TOLAK')" class="py-2.5 px-3 rounded-lg border border-red-200 dark:border-red-900/60 hover:bg-red-50 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 font-bold flex items-center justify-center gap-1.5 transition">
+                <i class="ph-bold ph-x-circle text-sm"></i>
+                <span>Tolak / Batalkan Berkas</span>
+              </button>
+
+              <!-- Tombol 2: Revisi -->
+              <button type="button" onclick="putuskanBerkas('REVISI')" class="py-2.5 px-3 rounded-lg border border-amber-200 dark:border-amber-900/60 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-700 dark:text-amber-400 font-bold flex items-center justify-center gap-1.5 transition">
+                <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+                <span>Minta Perbaikan / Unggah Ulang</span>
+              </button>
+
+              <!-- Tombol 3: Sahkan (Utama) -->
+              <button type="button" onclick="putuskanBerkas('SAH')" class="py-2.5 px-3 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+                <i class="ph-bold ph-check-circle text-sm"></i>
+                <span>Sahkan & Tetapkan Status Terverifikasi</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER RESMI -->
+    <footer class="h-9 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-5 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500 transition-colors">
+      <span>Sistem Informasi PPDB Terintegrasi Kemendikbudristek &bull; Hak Cipta Panitia PPDB SMAN 8 Jakarta 2026</span>
+      <div class="flex items-center gap-3">
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Pakta integritas verifikator PPDB telah disahkan secara digital.', 'info');" class="hover:underline">Pakta Integritas Verifikator</a>
+        <span>&bull;</span>
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Kebijakan Privasi: Data pendaftar dilindungi enkripsi AES-256 BSSN.', 'info');" class="hover:underline">Kebijakan Privasi Data Kependudukan</a>
+        <span>&bull;</span>
+        <span>Versi Build 4.2.1-GovSecure</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl transition-colors">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-3">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Detail pendaftar</p>
+          <h3 id="detail-name" class="text-lg font-black text-slate-900 dark:text-white">Nama Pendaftar</h3>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-500 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+      <div class="px-5 py-4">
+        <p id="detail-meta" class="mb-4 text-[11px] font-medium text-slate-500 dark:text-slate-400">NISN • Jalur • Sekolah</p>
+        <table id="detail-table" class="w-full text-left text-[11px] text-slate-700 dark:text-slate-200"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRATINJAU DOKUMEN & SERTIFIKAT DIGITAL -->
+  <div id="docPreviewModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden transition-colors">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-sky-300 flex items-center justify-center text-base">
+            <i class="ph-bold ph-certificate"></i>
+          </div>
+          <div>
+            <h3 id="previewDocTitle" class="text-sm font-extrabold text-slate-900 dark:text-white">Pratinjau Dokumen Persyaratan Digital</h3>
+            <p id="previewDocStudent" class="text-[11px] text-slate-500 dark:text-slate-400">Pendaftar: Muhammad Rizky Pratama (NISN: 0084921049)</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeDocPreview()" class="rounded-lg border border-slate-200 dark:border-slate-700 p-1.5 text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <!-- Bingkai Simulasi Dokumen Otentik -->
+        <div class="p-5 rounded-2xl border-2 border-dashed border-blue-300 dark:border-blue-700/80 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/30 dark:from-slate-800/60 dark:to-slate-900 relative overflow-hidden">
+          <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-700/80 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">PPDB</span>
+              <div>
+                <p class="font-extrabold text-[11px] text-slate-800 dark:text-slate-200 tracking-tight">KEMENTERIAN PENDIDIKAN, KEBUDAYAAN, RISET DAN TEKNOLOGI</p>
+                <p class="text-[9px] text-slate-500 dark:text-slate-400">Sistem Verifikasi Digital Dokumen Otentik PPDB Online 2026</p>
+              </div>
+            </div>
+            <span id="previewDocBadgeStatus" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-300/60">
+              ✓ Berkas Sah
+            </span>
+          </div>
+
+          <div class="pt-4 space-y-3">
+            <div>
+              <span id="previewDocTag" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 mb-1">Piagam Kejuaraan</span>
+              <h4 id="previewDocMainTitle" class="text-sm font-black text-slate-900 dark:text-white leading-snug">Nama Dokumen / Prestasi</h4>
+              <p id="previewDocIssuer" class="text-[11px] text-slate-600 dark:text-slate-300">Puspresnas Kemendikbudristek RI</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-slate-700/80 text-[11px]">
+              <div>
+                <span class="text-slate-400 block font-medium">Nomor Dokumen / Registrasi:</span>
+                <strong id="previewDocRegNo" class="font-mono text-slate-800 dark:text-slate-200">OSN-DKI/2024/0981</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block font-medium">Tingkat & Peringkat:</span>
+                <strong id="previewDocDetail" class="text-slate-800 dark:text-slate-200">Tingkat Provinsi • Juara 1</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block font-medium">Tahun / Tanggal Terbit:</span>
+                <strong id="previewDocDate" class="text-slate-800 dark:text-slate-200">2024</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block font-medium">Bobot Tambahan Poin:</span>
+                <strong id="previewDocScore" class="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">+15 Poin</strong>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1.5 font-medium">
+                <i class="ph-bold ph-seal-check text-blue-600 text-xs"></i>
+                <span id="previewDocWatermark">Tanda Tangan Elektronik Bersertifikasi BSSN</span>
+              </span>
+              <span class="font-mono text-[9px] text-slate-400">SHA-256: 8F2A-91BC-77E0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <button type="button" onclick="closeDocPreview()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-700 rounded-xl transition">
+          Tutup Pratinjau
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="setDocStatusFromPreview('rejected')" class="px-3.5 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition">
+            Tolak / Minta Unggah Ulang
+          </button>
+          <button type="button" onclick="setDocStatusFromPreview('verified')" class="px-4 py-2 text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white rounded-xl shadow-sm transition">
+            Sahkan Dokumen Ini
+          </button>
+        </div>
+      </div>
+    </div>
+
+  <!-- SCRIPTS SINGLE SOURCE OF TRUTH & MAIN HELPER -->
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+
+  <!-- SCRIPT LOGIKA WORKSTATION VERIFIKATOR -->
+  <script>
+    const API_BASE = (() => {
+      const path = window.location.pathname;
+      const root = path.includes('/ppdb-online/') ? '/ppdb-online' : '';
+      return `${root}/backend/api`;
+    })();
+
+    const state = {
+      students: [],
+      currentStudentIndex: 0,
+    };
+
+    function getDemoApplicantRows() {
+      if (window.PPDB_DUMMY_DATA && typeof window.PPDB_DUMMY_DATA.getStudents === 'function') {
+        return window.PPDB_DUMMY_DATA.getStudents().map((s, index) => ({
+          id: s.id || index + 1,
+          name: s.nama,
+          nisn: s.nisn,
+          nik: s.nik,
+          email: s.email,
+          phone: s.telepon || s.phone || '08123456789',
+          gender: s.jenis_kelamin || (index % 2 === 0 ? 'Laki-Laki' : 'Perempuan'),
+          ttl: `${s.tempat_lahir || 'Jakarta'}, ${s.tanggal_lahir || '12 Maret 2011'}`,
+          school: s.asal_sekolah || 'SMP Labschool Kebayoran',
+          jalur: s.jalur || 'Zonasi',
+          track: s.jalur_detail || `Jalur ${s.jalur || 'Zonasi'} (Prioritas 1)`,
+          dist: s.jarak_teks || '850 meter',
+          coords: s.koordinat || '-6.175392, 106.867201',
+          status: s.verifikasi?.status || 'pending',
+          verified: s.verifikasi?.status === 'verified',
+          note: s.verifikasi?.notes || 'Dokumen persyaratan lengkap dan valid.',
+          prestasi: s.prestasi || []
+        }));
+      }
+      return [];
+    }
+
+    function normalizeStudent(row, index) {
+      const jalur = row.jalur || ['Zonasi', 'Prestasi', 'Afirmasi', 'Mutasi'][index % 4];
+      const gender = row.gender || ['Laki-Laki', 'Perempuan'][index % 2];
+      const schoolByTrack = {
+        Zonasi: 'SMAN 8 Jakarta',
+        Prestasi: 'SMP Labschool Kebayoran',
+        Afirmasi: 'SMPN 115 Jakarta',
+        Mutasi: 'SMPN 19 Jakarta'
+      };
+      const coordsList = [
+        '-6.175392, 106.867201',
+        '-6.208120, 106.845110',
+        '-6.192340, 106.852100',
+        '-6.184510, 106.861200'
+      ];
+      const distList = [
+        '850 meter (Sangat Memenuhi)',
+        '2.400 meter',
+        '1.150 meter',
+        '1.120 meter'
+      ];
+      const status = String(row.status || (Number(row.verified) === 1 ? 'verified' : 'pending')).toLowerCase();
+      const note = row.notes || row.note || 'Catatan verifikator menunggu penilaian berkas pendaftar berdasarkan data dukcapil dan dokumen pendukung.';
+      const prestasi = Array.isArray(row.prestasi) ? row.prestasi : [];
+
+      return {
+        id: Number(row.id || index + 1),
+        name: row.name || `Pendaftar ${index + 1}`,
+        email: row.email || '',
+        phone: row.phone || '',
+        gender,
+        nisn: row.nisn || `NISN-${index + 1}`,
+        nik: row.nik || `31740${String(row.id || index + 1).padStart(6, '0')}`,
+        ttl: row.ttl || 'Jakarta, 12 Maret 2011',
+        school: row.school || schoolByTrack[jalur] || 'SMAN 8 Jakarta',
+        track: row.track || `Jalur ${jalur} ${jalur === 'Zonasi' ? '(Prioritas 1)' : ''}`.trim(),
+        coords: row.coords || coordsList[index % coordsList.length],
+        dist: row.dist || distList[index % distList.length],
+        note,
+        jalur,
+        status,
+        verified: status === 'verified',
+        prestasi
+      };
+    }
+
+    async function loadStudents() {
+      try {
+        const response = await fetch(`${API_BASE}/admin-users.php`);
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.data) || !result.data.length) {
+          throw new Error('Fallback ke mode data lokal terpadu');
+        }
+
+        state.students = result.data.map(normalizeStudent);
+      } catch (error) {
+        const demoRows = getDemoApplicantRows();
+        state.students = demoRows.map(normalizeStudent);
+      }
+
+      if (!state.students.length) {
+        state.students = [{
+          id: 0,
+          name: 'Belum ada data',
+          gender: 'Laki-Laki',
+          nisn: '0000000000',
+          nik: '0000000000000000',
+          ttl: 'Data tidak tersedia',
+          school: 'Belum tersedia',
+          track: 'Jalur belum tersedia',
+          coords: '-',
+          dist: '-',
+          note: 'Belum ada data dari database.',
+          jalur: 'Zonasi',
+          status: 'pending',
+          verified: false,
+        }];
+      }
+
+      renderQueueList();
+      updateQueueSummary();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetId = urlParams.get('id');
+      const targetNisn = urlParams.get('nisn');
+      let targetIndex = 0;
+
+      if (targetId || targetNisn) {
+        const foundIdx = state.students.findIndex(s => 
+          (targetId && String(s.id) === String(targetId)) ||
+          (targetNisn && String(s.nisn) === String(targetNisn))
+        );
+        if (foundIdx !== -1) {
+          targetIndex = foundIdx;
+        }
+      } else {
+        targetIndex = Math.min(state.currentStudentIndex, state.students.length - 1);
+      }
+
+      selectStudent(Math.max(0, targetIndex));
+    }
+
+    function renderQueueList() {
+      const queueList = document.getElementById('queue-list');
+      if (!queueList) return;
+
+      queueList.innerHTML = state.students.map((student, index) => {
+        let statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">Menunggu Validasi</span>';
+        if (student.verified || student.status === 'verified') {
+          statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">Terverifikasi</span>';
+        } else if (student.status === 'revision') {
+          statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">Perlu Revisi</span>';
+        } else if (student.status === 'rejected') {
+          statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60">Ditolak</span>';
+        }
+
+        const isSelected = index === state.currentStudentIndex;
+        const borderClass = isSelected
+          ? 'border-2 border-blue-600 dark:border-blue-500 ring-2 ring-blue-500/20'
+          : 'border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700';
+
+        return `
+          <div id="card-${student.id || index}" data-track="${student.jalur}" onclick="selectStudent(${index})" class="student-card bg-white dark:bg-slate-900 p-3.5 rounded-xl ${borderClass} shadow-sm space-y-2 cursor-pointer transition">
+            <div class="flex items-start justify-between">
+              <div>
+                ${statusBadge}
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1 name-field">${student.name}</h4>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: ${student.nisn} &bull; ${student.jalur}</p>
+              </div>
+              <span class="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500">#${String(student.id || index + 1).padStart(3, '0')}</span>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>${student.school}</span>
+              <span class="text-blue-600 dark:text-sky-400 font-bold">Pilih &rsaquo;</span>
+            </div>
+            <div class="pt-1 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <button type="button" onclick="event.stopPropagation(); openDetailModal(${index})" class="text-[10px] font-bold text-blue-700 dark:text-sky-400 hover:underline">Lihat detail lengkap</button>
+              <span class="text-[10px] text-slate-400 dark:text-slate-500">${student.verified ? 'Valid' : 'Belum valid'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDetailModal(index) {
+      if (!state.students.length) return;
+      const student = state.students[index];
+      const modal = document.getElementById('detail-modal');
+      const title = document.getElementById('detail-name');
+      const meta = document.getElementById('detail-meta');
+      const table = document.getElementById('detail-table');
+
+      if (!modal || !title || !meta || !table) return;
+
+      title.textContent = student.name;
+      meta.textContent = `${student.nisn} • ${student.jalur} • ${student.school}`;
+      const statusLabel = {
+        verified: 'Terverifikasi (Sah)',
+        rejected: 'Ditolak',
+        revision: 'Perlu Revisi',
+        pending: 'Menunggu Validasi',
+      }[student.status || (student.verified ? 'verified' : 'pending')] || 'Menunggu validasi';
+
+      table.innerHTML = `
+        <tr class="border-b border-slate-100 dark:border-slate-800"><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">Nama Pendaftar</th><td class="py-2 font-bold text-slate-900 dark:text-white">${student.name}</td></tr>
+        <tr class="border-b border-slate-100 dark:border-slate-800"><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">NISN</th><td class="py-2 font-mono">${student.nisn}</td></tr>
+        <tr class="border-b border-slate-100 dark:border-slate-800"><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">NIK</th><td class="py-2 font-mono">${student.nik}</td></tr>
+        <tr class="border-b border-slate-100 dark:border-slate-800"><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">Jalur Seleksi</th><td class="py-2">${student.jalur}</td></tr>
+        <tr class="border-b border-slate-100 dark:border-slate-800"><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">Sekolah Asal</th><td class="py-2">${student.school}</td></tr>
+        <tr class="border-b border-slate-100 dark:border-slate-800"><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">Status Saat Ini</th><td class="py-2 font-bold">${statusLabel}</td></tr>
+        <tr class="border-b border-slate-100 dark:border-slate-800"><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">Kontak</th><td class="py-2">${student.email || '-'} / ${student.phone || '-'}</td></tr>
+        <tr><th class="text-left pr-3 py-2 text-slate-500 dark:text-slate-400">Catatan Verifikator</th><td class="py-2 font-medium">${student.note || 'Belum ada catatan verifikator.'}</td></tr>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal')?.classList.add('hidden');
+    }
+
+    function updateQueueSummary() {
+      const queueCount = state.students.length;
+      const queueBadge = document.getElementById('queue-count-badge');
+      const sidebarBadge = document.getElementById('sidebar-badge');
+      const approvedCount = state.students.filter((student) => student.verified || student.status === 'verified').length;
+      const metricApproved = document.getElementById('metric-approved');
+      const metricMyQueue = document.getElementById('metric-my-queue');
+
+      if (queueBadge) queueBadge.textContent = `${queueCount} Pendaftar`;
+      if (sidebarBadge) sidebarBadge.textContent = String(queueCount);
+      if (metricApproved) metricApproved.textContent = String(approvedCount);
+      if (metricMyQueue) metricMyQueue.textContent = String(Math.max(queueCount - approvedCount, 0));
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (sidebar) sidebar.classList.toggle('-translate-x-full');
+      if (overlay) overlay.classList.toggle('hidden');
+    }
+
+    function selectStudent(index) {
+      if (!state.students.length) return;
+      state.currentStudentIndex = index;
+      const data = state.students[index];
+
+      document.querySelectorAll('.student-card').forEach((card, i) => {
+        if (i === index) {
+          card.className = 'student-card bg-white dark:bg-slate-900 p-3.5 rounded-xl border-2 border-blue-600 dark:border-blue-500 ring-2 ring-blue-500/20 shadow-sm relative space-y-2 cursor-pointer transition';
+        } else {
+          card.className = 'student-card bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm space-y-2 cursor-pointer transition';
+        }
+      });
+
+      const elName = document.getElementById('active-student-name');
+      const elGender = document.getElementById('active-student-gender');
+      const elNisn = document.getElementById('active-student-nisn');
+      const elNik = document.getElementById('active-student-nik');
+      const elTrack = document.getElementById('active-student-track');
+      const elCoords = document.getElementById('active-student-coords');
+      const elDist = document.getElementById('active-student-dist');
+      const elNotes = document.getElementById('verifier-notes');
+      const elDetail = document.getElementById('detail-button');
+
+      if (elName) elName.innerText = data.name;
+      if (elGender) elGender.innerText = data.gender;
+      if (elNisn) elNisn.innerText = data.nisn;
+      if (elNik) elNik.innerText = `NIK: ${data.nik} • Tempat, Tgl Lahir: ${data.ttl}`;
+      if (elTrack) elTrack.innerText = data.track;
+      if (elCoords) elCoords.innerText = data.coords;
+      if (elDist) elDist.innerText = data.dist;
+      if (elNotes) elNotes.value = data.note || '';
+      if (elDetail) elDetail.setAttribute('data-index', String(index));
+
+      // Sinkronkan status centang dokumen fisik/digital
+      const checkboxes = document.querySelectorAll('.doc-check');
+      if (data.status === 'verified' || data.verified) {
+        checkboxes.forEach(cb => { cb.checked = true; });
+      } else if (data.status === 'revision') {
+        checkboxes.forEach((cb, idx) => { cb.checked = idx < 5; });
+      } else if (data.status === 'rejected') {
+        checkboxes.forEach(cb => { cb.checked = false; });
+      } else {
+        checkboxes.forEach((cb, idx) => { cb.checked = idx < 6; });
+      }
+      renderAdminPrestasiDocs(data);
+      updateProgress();
+    }
+
+    function renderAdminPrestasiDocs(student) {
+      const container = document.getElementById('admin-prestasi-docs-container');
+      if (!container) return;
+
+      const prestasiList = student.prestasi || [];
+      if (!prestasiList.length) {
+        container.innerHTML = `
+          <div class="bg-slate-50 dark:bg-slate-800/40 p-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-bold text-[10px] flex items-center justify-center">7</span>
+              <div>
+                <h4 class="font-bold text-slate-600 dark:text-slate-300">Piagam / Sertifikat Prestasi Tambahan</h4>
+                <p class="text-[10px] text-slate-400 dark:text-slate-500">Pendaftar tidak melampirkan berkas prestasi tambahan (Opsional untuk Jalur ${student.jalur}).</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-medium text-[10px]">Opsional</span>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = prestasiList.map((p, pIdx) => {
+        const isVerified = p.status === 'verified';
+        const isRejected = p.status === 'rejected';
+        const docNum = 7 + pIdx;
+        const isAkad = String(p.kategori || p.bidang || '').toLowerCase().includes('akademik') && !String(p.kategori || p.bidang || '').toLowerCase().includes('non');
+        const badgeKategori = isAkad
+          ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60'
+          : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60';
+
+        let statusBadge = `<span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 font-bold text-[10px] flex items-center gap-1 border border-blue-200 dark:border-blue-800/60"><i class="ph-bold ph-clock"></i> Menunggu Validasi</span>`;
+        if (isVerified) {
+          statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-200 dark:border-emerald-800/60"><i class="ph-bold ph-check"></i> Disetujui / Sah</span>`;
+        } else if (isRejected) {
+          statusBadge = `<span class="px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 font-bold text-[10px] flex items-center gap-1 border border-rose-200 dark:border-rose-800/60"><i class="ph-bold ph-x"></i> Ditolak</span>`;
+        }
+
+        const safePrestasiId = p.id ? String(p.id) : String(pIdx + 1);
+
+        return `
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors">
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${docNum}</span>
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${badgeKategori}">${p.kategori || p.bidang || 'Akademik'}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/50 dark:border-purple-800/60">${p.tingkat || 'Provinsi'}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/60">+${p.poin || 0} Poin</span>
+                </div>
+                <h4 class="font-bold text-slate-800 dark:text-white text-xs mt-1">${p.nama}</h4>
+                <p class="text-[10px] text-slate-400 dark:text-slate-500">Penyelenggara: ${p.penyelenggara || '-'} &bull; No. Sertifikat: <strong class="font-mono text-slate-700 dark:text-slate-300">${p.no_sertifikat || '-'}</strong></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+              <button type="button" onclick="previewPrestasiAdmin('${safePrestasiId}')" class="text-blue-600 dark:text-sky-400 hover:underline flex items-center gap-1 text-xs"><i class="ph-bold ph-eye"></i> Pratinjau</button>
+              ${statusBadge}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let activePreviewMeta = null;
+
+    function previewPrestasiAdmin(prestasiId) {
+      if (!state.students.length) return;
+      const student = state.students[state.currentStudentIndex];
+      const p = (student.prestasi || []).find(item => String(item.id) === String(prestasiId));
+      if (!p) return;
+
+      activePreviewMeta = {
+        type: 'prestasi',
+        studentId: student.id,
+        prestasiId: p.id
+      };
+
+      const modal = document.getElementById('docPreviewModal');
+      const title = document.getElementById('previewDocTitle');
+      const studentMeta = document.getElementById('previewDocStudent');
+      const tag = document.getElementById('previewDocTag');
+      const mainTitle = document.getElementById('previewDocMainTitle');
+      const issuer = document.getElementById('previewDocIssuer');
+      const regNo = document.getElementById('previewDocRegNo');
+      const detail = document.getElementById('previewDocDetail');
+      const date = document.getElementById('previewDocDate');
+      const score = document.getElementById('previewDocScore');
+      const badge = document.getElementById('previewDocBadgeStatus');
+
+      if (title) title.innerText = 'Pratinjau Sertifikat Kejuaraan / Prestasi Digital';
+      if (studentMeta) studentMeta.innerText = `Pendaftar: ${student.name} (NISN: ${student.nisn}) • Jalur: ${student.jalur}`;
+      if (tag) tag.innerText = `${p.kategori || p.bidang || 'Akademik'} • ${p.tingkat || 'Tingkat Provinsi'}`;
+      if (mainTitle) mainTitle.innerText = p.nama;
+      if (issuer) issuer.innerText = `Penyelenggara Resmi: ${p.penyelenggara || 'Kementerian Pendidikan & Kebudayaan'}`;
+      if (regNo) regNo.innerText = p.no_sertifikat || 'SRT-DKI/2024/0981';
+      if (detail) detail.innerText = `${p.tingkat || 'Provinsi'} • ${p.juara || 'Juara 1'}`;
+      if (date) date.innerText = p.tahun || '2024';
+      if (score) score.innerText = `+${p.poin || 0} Poin Bobot Resmi`;
+
+      if (badge) {
+        if (p.status === 'verified') {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-300/60';
+          badge.innerText = '✓ Berkas Terverifikasi Sah';
+        } else if (p.status === 'rejected') {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-300/60';
+          badge.innerText = '✕ Berkas Ditolak';
+        } else {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-300/60';
+          badge.innerText = '⏱ Menunggu Validasi Panitia';
+        }
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function previewDokumen(docName) {
+      if (!state.students.length) return;
+      const student = state.students[state.currentStudentIndex];
+
+      activePreviewMeta = {
+        type: 'general',
+        docName: docName,
+        studentId: student.id
+      };
+
+      const modal = document.getElementById('docPreviewModal');
+      const title = document.getElementById('previewDocTitle');
+      const studentMeta = document.getElementById('previewDocStudent');
+      const tag = document.getElementById('previewDocTag');
+      const mainTitle = document.getElementById('previewDocMainTitle');
+      const issuer = document.getElementById('previewDocIssuer');
+      const regNo = document.getElementById('previewDocRegNo');
+      const detail = document.getElementById('previewDocDetail');
+      const date = document.getElementById('previewDocDate');
+      const score = document.getElementById('previewDocScore');
+      const badge = document.getElementById('previewDocBadgeStatus');
+
+      if (title) title.innerText = `Pratinjau Berkas: ${docName}`;
+      if (studentMeta) studentMeta.innerText = `Pendaftar: ${student.name} (NISN: ${student.nisn}) • Sekolah: ${student.school}`;
+      if (tag) tag.innerText = 'Dokumen Persyaratan Administrasi';
+      if (mainTitle) mainTitle.innerText = `${docName} - ${student.name}`;
+      if (issuer) issuer.innerText = 'Dinas Kependudukan & Pencatatan Sipil / Dapodik Pusdatin';
+      if (regNo) regNo.innerText = `DOK-${student.nisn}-${Math.floor(1000 + Math.random() * 9000)}`;
+      if (detail) detail.innerText = `Otentikasi Digital Kemendikbudristek`;
+      if (date) date.innerText = '14 Juni 2026';
+      if (score) score.innerText = 'Memenuhi Syarat (MS)';
+
+      if (badge) {
+        badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-300/60';
+        badge.innerText = '✓ Berkas Terverifikasi Sah';
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDocPreview() {
+      const modal = document.getElementById('docPreviewModal');
+      if (modal) modal.classList.add('hidden');
+      activePreviewMeta = null;
+    }
+
+    function setDocStatusFromPreview(status) {
+      if (!activePreviewMeta) {
+        closeDocPreview();
+        return;
+      }
+
+      const student = state.students[state.currentStudentIndex];
+      if (activePreviewMeta.type === 'prestasi') {
+        const pId = activePreviewMeta.prestasiId;
+        if (window.PPDB_DUMMY_DATA && typeof window.PPDB_DUMMY_DATA.setPrestasiStatus === 'function') {
+          window.PPDB_DUMMY_DATA.setPrestasiStatus(student.nisn || student.id, pId, status);
+        }
+        const p = (student.prestasi || []).find(item => String(item.id) === String(pId));
+        if (p) p.status = status;
+        renderAdminPrestasiDocs(student);
+        if (typeof showToast === 'function') {
+          showToast(`Status sertifikat ${p?.nama || 'prestasi'} berhasil diubah menjadi: ${status === 'verified' ? 'DISAHKAN' : 'DITOLAK'}`, status === 'verified' ? 'success' : 'warning');
+        }
+      } else {
+        if (typeof showToast === 'function') {
+          showToast(`Dokumen ${activePreviewMeta.docName} telah diverifikasi: ${status === 'verified' ? 'SAH' : 'PERLU PERBAIKAN'}`, status === 'verified' ? 'success' : 'warning');
+        }
+      }
+
+      closeDocPreview();
+    }
+
+    async function putuskanBerkas(action) {
+      if (!state.students.length) return;
+      const student = state.students[state.currentStudentIndex];
+      const studentName = student.name;
+      const studentNisn = student.nisn;
+
+      const mappedStatus = {
+        SAH: 'verified',
+        REVISI: 'revision',
+        TOLAK: 'rejected',
+      }[action] || 'pending';
+
+      const notesEl = document.getElementById('verifier-notes');
+      const customNotes = notesEl ? notesEl.value.trim() : '';
+
+      const defaultNotes = action === 'SAH'
+        ? 'Seluruh berkas persyaratan telah divalidasi dan memenuhi syarat.'
+        : action === 'REVISI'
+          ? 'Perlu perbaikan berkas administrasi: Foto SPTJM / KK buram atau terpotong.'
+          : 'Berkas tidak memenuhi kriteria persyaratan pendaftaran.';
+
+      const notes = customNotes || defaultNotes;
+
+      // Sinkronkan ke Single Source of Truth
+      if (window.PPDB_DUMMY_DATA && typeof window.PPDB_DUMMY_DATA.updateVerificationStatus === 'function') {
+        window.PPDB_DUMMY_DATA.updateVerificationStatus(studentNisn || student.id, mappedStatus, notes, 'Dra. Hj. Ratna Juwita, M.Pd');
+      }
+
+      // Mutasi state lokal
+      student.status = mappedStatus;
+      student.verified = mappedStatus === 'verified';
+      student.note = notes;
+
+      renderQueueList();
+      updateQueueSummary();
+      selectStudent(state.currentStudentIndex);
+
+      if (action === 'SAH') {
+        if (typeof showToast === 'function') showToast(`Berkas atas nama ${studentName} berhasil DISAHKAN!`, 'success');
+      } else if (action === 'REVISI') {
+        if (typeof showToast === 'function') showToast(`Catatan revisi untuk ${studentName} berhasil dicatat.`, 'warning');
+      } else if (action === 'TOLAK') {
+        if (typeof showToast === 'function') showToast(`Berkas pendaftar ${studentName} ditandai TIDAK MEMENUHI SYARAT.`, 'error');
+      }
+
+      // Opsional background sync
+      try {
+        await fetch(`${API_BASE}/update-verification-status.php`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_id: student.id,
+            status: mappedStatus,
+            notes: notes,
+          }),
+        });
+      } catch (e) {
+        // Mode offline / terpusat berjalan mulus
+      }
+    }
+
+    function filterAntrean() {
+      const keyword = (document.getElementById('search-input')?.value || '').toLowerCase();
+      const cards = document.querySelectorAll('.student-card');
+
+      cards.forEach(card => {
+        const name = (card.querySelector('.name-field')?.innerText || '').toLowerCase();
+        card.style.display = name.includes(keyword) ? 'block' : 'none';
+      });
+    }
+
+    function setTrackFilter(track, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition';
+      });
+      btn.className = 'filter-btn px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-blue-600 text-white font-bold transition';
+
+      const cards = document.querySelectorAll('.student-card');
+      cards.forEach(card => {
+        const match = track === 'Semua' || card.dataset.track === track;
+        card.style.display = match ? 'block' : 'none';
+      });
+    }
+
+    function filterStatus() {
+      const val = document.getElementById('status-select').value;
+      const cards = document.querySelectorAll('.student-card');
+
+      cards.forEach(card => {
+        const match = val === 'all'
+          || (val === 'review' && (card.innerText.includes('Terverifikasi') || card.innerText.includes('Valid')))
+          || (val === 'queue' && card.innerText.includes('Menunggu Validasi'));
+        card.style.display = match ? 'block' : 'none';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStudents();
+    });
+
+    window.addEventListener('ppdb_data_updated', () => {
+      loadStudents();
+    });
+  </script>
+</body>
+</html>

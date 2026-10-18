@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Peringkat Seleksi Real-Time - PPDB SMAN 8 Jakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 font-['Plus_Jakarta_Sans',sans-serif] text-slate-800 dark:text-slate-100 antialiased h-screen flex overflow-hidden text-xs transition-colors">
+
+  <!-- 1. SIDEBAR OPERATOR / PANITIA (THEME: CIVIC HORIZON) -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 -translate-x-full transition-transform duration-300 ease-in-out bg-gradient-to-b from-slate-950 via-slate-950 to-sky-950 text-slate-300 md:static md:translate-x-0 flex flex-col justify-between border-r border-sky-900/60 shadow-2xl">
+    <div class="overflow-y-auto">
+      <div class="p-5 border-b border-sky-900/70 bg-slate-900/40 backdrop-blur-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center text-2xl font-bold shadow-lg shadow-blue-600/25">
+            <i class="ph-bold ph-graduation-cap"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm text-white tracking-wide leading-snug">PPDB SMAN 8 JAKARTA</h1>
+            <p class="text-[11px] text-sky-200/80 font-medium">Panel Panitia & Operator</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mt-5 px-3 space-y-1.5">
+        <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200/70">Menu Utama</div>
+
+        <a href="dashboard.html" class="admin-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs">
+          <div class="flex items-center gap-3">
+            <i class="ph-bold ph-chart-polar text-base"></i>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="data-master.html" class="admin-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs">
+          <div class="flex items-center gap-3">
+            <i class="ph-bold ph-seal-check text-base"></i>
+            <span>Verifikasi</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">28</span>
+        </a>
+
+        <a href="data-pendaftar.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-users-three text-base"></i>
+          <span>Data Pendaftar</span>
+        </a>
+
+        <a href="kelola-kuota.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-chart-bar-horizontal text-base"></i>
+          <span>Kuota & Tampung</span>
+        </a>
+
+        <!-- Menu Aktif: Jurnal Seleksi -->
+        <a href="jurnal-seleksi.html" class="admin-nav-item active flex items-center justify-between px-3 py-2.5 rounded-xl font-semibold text-xs">
+          <div class="flex items-center gap-3">
+            <i class="ph-bold ph-ranking text-base"></i>
+            <span>Jurnal Seleksi</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        </a>
+
+        <a href="laporan.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-megaphone text-base"></i>
+          <span>Laporan & Kelulusan</span>
+        </a>
+
+        <a href="pengaturan-jadwal.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-calendar-blank text-base"></i>
+          <span>Jadwal & Pengaturan</span>
+        </a>
+      </nav>
+
+      <div class="px-3 mt-6">
+        <div class="rounded-2xl border border-sky-800/80 bg-sky-900/30 p-3">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sky-200/80 mb-2">Live Ranking Engine</p>
+          <div class="flex items-center justify-between text-[11px] text-sky-100">
+            <span>Sinkronisasi Otomatis</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Aktif (60s)
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Sidebar -->
+    <div class="p-4 border-t border-sky-900/70 bg-slate-900/50 space-y-2">
+      <div class="flex items-center justify-between text-xs px-2 text-slate-300">
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Jurnal seleksi diperbarui berdasarkan pemeringkatan real-time.', 'info');" class="hover:text-white flex items-center gap-1.5"><i class="ph-bold ph-question"></i> Bantuan</a>
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Log cut-off ranking tersimpan otomatis di server PPDB.', 'info');" class="hover:text-white flex items-center gap-1.5"><i class="ph-bold ph-activity"></i> Log</a>
+      </div>
+      <a href="../index.html" onclick="logout(); return false;" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/70 border border-red-800/50 text-red-200 font-semibold text-xs transition">
+        <i class="ph-bold ph-sign-out"></i>
+        <span>Keluar Portal</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- SIDEBAR OVERLAY MOBILE -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 z-20 hidden md:hidden"></div>
+
+  <!-- 2. MAIN CONTAINER & TOP NAVIGATION BAR -->
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+    
+    <!-- TOPNAVBAR RESMI -->
+    <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between gap-4 sticky top-0 z-10 shadow-sm transition-colors">
+      <div class="flex items-center gap-4 flex-1 min-w-0">
+        <button onclick="toggleSidebar()" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden transition shrink-0">
+          <i class="ph-bold ph-list text-xl"></i>
+        </button>
+
+        <div class="hidden 2xl:block shrink-0 whitespace-nowrap">
+          <h2 class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight tracking-[0.18em]">SMAN 8 JAKARTA</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Dinas Pendidikan Wilayah I Provinsi DKI Jakarta</p>
+        </div>
+
+        <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden 2xl:block shrink-0"></div>
+
+        <div class="relative max-w-sm w-full min-w-[200px]">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 dark:text-slate-500">
+            <i class="ph-bold ph-magnifying-glass text-sm"></i>
+          </span>
+          <input id="rank-search" oninput="filterRankTable()" type="text" placeholder="Cari nama calon siswa, nomor pendaftaran..." class="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 rounded-full text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Live Engine: Update Otomatis</span>
+        </div>
+
+        <button onclick="window.print()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs shadow-sm transition">
+          <i class="ph-bold ph-printer text-blue-600 dark:text-blue-400"></i>
+          <span>Unduh Rekap</span>
+        </button>
+
+        <button id="freeze-btn" onclick="toggleFreeze()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-red-200 dark:border-red-800/60 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 font-bold text-xs shadow-sm transition">
+          <i class="ph-bold ph-snowflake"></i>
+          <span id="freeze-text">Bekukan Jurnal</span>
+        </button>
+
+        <button data-theme-toggle data-icon-family="ph" type="button" class="theme-toggle-btn">
+          <i class="theme-icon ph-bold ph-sun"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+
+        <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-100 to-sky-100 dark:from-blue-900/40 dark:to-sky-900/40 border border-blue-200 dark:border-blue-700/60 flex items-center justify-center text-blue-700 dark:text-blue-300 font-bold text-xs shadow-sm">
+            RJ
+          </div>
+          <div class="text-left hidden sm:block">
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 leading-tight" data-session-name>Dra. Hj. Ratna Juwita, M.Pd</p>
+            <p class="text-[10px] text-blue-700 dark:text-blue-400 font-semibold" data-session-role>Ketua Tim Panitia PPDB</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT SCROLLABLE AREA -->
+    <main class="flex-1 overflow-y-auto p-5 pb-28 md:pb-32 space-y-4">
+      
+      <!-- BREADCRUMB & HEADER TITLE BAR -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1.5 mb-0.5">
+            <span>Beranda</span>
+            <span>&rsaquo;</span>
+            <span>Panel Panitia</span>
+            <span>&rsaquo;</span>
+            <span class="text-blue-700 dark:text-blue-400 font-medium">Jurnal Peringkat Seleksi</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Jurnal Peringkat Seleksi Real-Time PPDB TA 2026/2027</h2>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">Tahap 1</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Pemantauan dinamis posisi pemeringkatan calon siswa baru per jalur seleksi berdasarkan koordinat geospasial domisili (Zonasi), akumulasi nilai rapor & sertifikat (Prestasi), dan kriteria afirmasi secara transparan & akuntabel.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshData()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium flex items-center gap-1.5 shadow-sm transition">
+            <i class="ph-bold ph-arrows-clockwise text-blue-600 dark:text-blue-400"></i>
+            <span>Segarkan Data</span>
+          </button>
+          <button onclick="if(window.showToast) window.showToast('Simulasi batas passing grade: Jarak batas zonasi aktif pada 850m.', 'info');" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium flex items-center gap-1.5 shadow-sm transition">
+            <i class="ph-bold ph-sliders text-slate-600 dark:text-slate-300"></i>
+            <span>Simulasi Geser Passing Grade</span>
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="ph-bold ph-printer"></i>
+            <span>Cetak Jurnal Harian Resmi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. EXECUTIVE KPI METRIK JURNAL SELEKSI -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- KPI 1 -->
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-500 font-medium text-[11px]">Total Pendaftar Aktif Jurnal</p>
+            <p class="text-xl font-black text-slate-900 dark:text-white mt-0.5">1.482 <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Siswa</span></p>
+            <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">+38 siswa masuk dalam 2 jam terakhir</p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-users-three"></i>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-500 font-medium text-[11px]">Kuota Daya Tampung Utama</p>
+            <p class="text-xl font-black text-slate-900 dark:text-white mt-0.5">360 <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Kursi Resmi</span></p>
+            <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">180 Zonasi, 90 Prestasi, 72 Afirmasi, 18 Mutasi</p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-buildings"></i>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-500 font-medium text-[11px]">Cut-Off Zonasi Hari Ini (#180)</p>
+            <p class="text-xl font-black text-blue-700 dark:text-blue-400 mt-0.5">850 <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Meter</span></p>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Tertutup di batas Kel. Bukit Duri RT 08/RW 05</p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-map-pin"></i>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between transition-colors">
+          <div>
+            <p class="text-slate-400 dark:text-slate-500 font-medium text-[11px]">Cut-Off Nilai Jalur Prestasi (#90)</p>
+            <p class="text-xl font-black text-slate-900 dark:text-white mt-0.5">87.40 <span class="text-xs font-normal text-slate-500 dark:text-slate-400">Poin Rata-rata</span></p>
+            <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">Passing grade bergerak naik +0.35 poin</p>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base">
+            <i class="ph-bold ph-chart-line-up"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. TAB MULTI-JALUR & TOOLBAR FILTER SELEKSI -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-3 space-y-3 transition-colors">
+        <!-- Tab Navigasi Jalur -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+          <button class="px-3 py-1.5 rounded-lg bg-blue-600 dark:bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+            <span>Zonasi Domisili (180 Kuota)</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] bg-blue-800 text-white">100% Penuh - Terkunci</span>
+          </button>
+          <button class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 transition">
+            <span>Prestasi Gabungan (90 Kuota)</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">78/90 Terisi</span>
+          </button>
+          <button class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 transition">
+            <span>Afirmasi KJP / DTKS (72 Kuota)</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300">64/72 Terisi</span>
+          </button>
+        </div>
+
+        <!-- Toolbar Filter & Toggle Passing Line -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 text-xs">
+          <div class="md:col-span-3">
+            <select class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900">
+              <option>Urutkan: Jarak Terdekat (Geospasial)</option>
+              <option>Urutkan: Nilai Rapor Tertinggi</option>
+              <option>Urutkan: Waktu Pendaftaran</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900">
+              <option>Asal Sekolah: Semua SMP</option>
+              <option>SMP Negeri DKI Jakarta</option>
+              <option>SMP Swasta DKI Jakarta</option>
+              <option>Luar DKI Jakarta</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 focus:bg-white dark:focus:bg-slate-900">
+              <option>Status Posisi: Semua Kategori</option>
+              <option>Masuk Kuota Aman (Rank 1 - 170)</option>
+              <option>Ambang Batas Kritis (Rank 171 - 180)</option>
+              <option>Tergeser Kuota (Rank 181+)</option>
+            </select>
+          </div>
+          <div class="md:col-span-3 flex items-center justify-between md:justify-end gap-3">
+            <label class="flex items-center gap-1.5 cursor-pointer select-none text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+              <input type="checkbox" id="toggle-passing-line" checked onchange="togglePassingLine()" class="rounded text-blue-600 focus:ring-0">
+              <span>Tampilkan Garis Batas Kuota (Passing Line)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Input Pencarian Instan -->
+        <div class="relative">
+          <i class="ph-bold ph-magnifying-glass absolute left-3 top-2.5 text-slate-400 dark:text-slate-500"></i>
+          <input type="text" id="filter-name" onkeyup="searchRankTable()" placeholder="Cari dalam tabel: Masukkan nomor pendaftaran, NISN, atau nama calon siswa..." class="w-full pl-9 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-600 transition">
+        </div>
+      </div>
+
+      <!-- 4. TABEL PEMERINGKATAN DINAMIS & GARIS BATAS KUOTA (CUT-OFF LINE) -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs" id="rank-table">
+            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-700 text-[10px] uppercase">
+              <tr>
+                <th class="py-2.5 px-3 text-center">Rank</th>
+                <th class="py-2.5 px-3">No. Pendaftaran & Waktu</th>
+                <th class="py-2.5 px-3">Calon Siswa & Asal Sekolah</th>
+                <th class="py-2.5 px-3">Parameter Utama (Jarak Domisili)</th>
+                <th class="py-2.5 px-3">Pilihan Sekolah</th>
+                <th class="py-2.5 px-3 text-center">Status Berkas</th>
+              </tr>
+            </thead>
+            <tbody id="jurnal-tbody" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <!-- Peringkat #1 -->
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 rank-row transition">
+                <td class="py-3 px-3 text-center">
+                  <span class="font-black text-sm text-blue-600 dark:text-blue-400">#1</span>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-08-00129</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 08:02 WIB</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white student-name">Muhammad Rizky Pratama</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: 0084729453 &bull; SMPN 1 Jakarta</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white">420 <span class="font-normal text-slate-500 dark:text-slate-400 text-[11px]">Meter</span></p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">RT 01/RW 01, Manggarai Selatan (-6.1748, 106.8524)</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-blue-600 dark:text-blue-400">1. SMAN 8 Jakarta</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">2. SMAN 26 Jakarta</p>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">Tervalidasi</span>
+                </td>
+              </tr>
+
+              <!-- Peringkat #2 -->
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 rank-row transition">
+                <td class="py-3 px-3 text-center">
+                  <div class="flex items-center justify-center gap-1">
+                    <span class="font-black text-sm text-blue-600 dark:text-blue-400">#2</span>
+                    <span class="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center" title="Naik 1 Peringkat"><i class="ph-bold ph-caret-up"></i></span>
+                  </div>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-08-00341</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 08:14 WIB</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white student-name">Siti Aisyah Nur</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: 0089105374 &bull; SMPN 19 Jakarta</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white">510 <span class="font-normal text-slate-500 dark:text-slate-400 text-[11px]">Meter</span></p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">RT 03/RW 03, Bukit Duri (-6.2215, 106.8551)</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-blue-600 dark:text-blue-400">1. SMAN 8 Jakarta</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">2. SMAN 3 Jakarta</p>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">Tervalidasi</span>
+                </td>
+              </tr>
+
+              <!-- Peringkat #3 -->
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 rank-row transition">
+                <td class="py-3 px-3 text-center">
+                  <span class="font-black text-sm text-blue-600 dark:text-blue-400">#3</span>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-08-00782</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 08:45 WIB</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white student-name">Fajar Maulana</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: 0095831147 &bull; SMPN 8 Jakarta</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white">580 <span class="font-normal text-slate-500 dark:text-slate-400 text-[11px]">Meter</span></p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">RT 02/RW 04, Kebon Baru (-6.2270, 106.8622)</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-blue-600 dark:text-blue-400">1. SMAN 8 Jakarta</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">2. SMAN 28 Jakarta</p>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">Tervalidasi</span>
+                </td>
+              </tr>
+
+              <!-- Peringkat #4 -->
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 rank-row transition">
+                <td class="py-3 px-3 text-center">
+                  <span class="font-black text-sm text-blue-600 dark:text-blue-400">#4</span>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-08-00914</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 08:58 WIB</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white student-name">Ahmad Rayhan</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: 0091823746 &bull; SMPN 115 Jakarta</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white">640 <span class="font-normal text-slate-500 dark:text-slate-400 text-[11px]">Meter</span></p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">RT 01/RW 02, Tebet Timur (-6.2302, 106.8580)</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-blue-600 dark:text-blue-400">1. SMAN 8 Jakarta</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">2. SMAN 26 Jakarta</p>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">Tervalidasi</span>
+                </td>
+              </tr>
+
+              <!-- Separator Baris Ambang Batas Menjelang Kuota Akhir -->
+              <tr class="bg-slate-50 dark:bg-slate-800/60">
+                <td colspan="6" class="py-1.5 px-4 text-center text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                  &bull;&bull;&bull; Menampilkan Peringkat Kritis Menjelang Kuota Akhir (#179 s/d #181) &bull;&bull;&bull;
+                </td>
+              </tr>
+
+              <!-- Peringkat #179 -->
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 rank-row transition">
+                <td class="py-3 px-3 text-center">
+                  <span class="font-black text-sm text-slate-700 dark:text-slate-300">#179</span>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-08-01462</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 12:10 WIB</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white student-name">Kenzo Bramantyo</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: 0086742549 &bull; SMP Islam Al-Azhar 1</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white">845 <span class="font-normal text-slate-500 dark:text-slate-400 text-[11px]">Meter</span></p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">RT 05/RW 05, Kel. Bukit Duri</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-blue-600 dark:text-blue-400">1. SMAN 8 Jakarta</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">2. SMAN 70 Jakarta</p>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">Tervalidasi</span>
+                </td>
+              </tr>
+
+              <!-- Peringkat #180 (Batas Kuota Terakhir - Ambang Kritis) -->
+              <tr class="bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100/60 dark:hover:bg-amber-950/50 rank-row border-b-2 border-amber-300 dark:border-amber-700 transition">
+                <td class="py-3 px-3 text-center">
+                  <span class="font-black text-sm text-amber-700 dark:text-amber-400">#180</span>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-08-01994</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 13:18 WIB</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white student-name">Dinda Larasati</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: 0092847162 &bull; SMP Negeri 115</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-black text-amber-800 dark:text-amber-300 text-sm">850 <span class="font-normal text-amber-700 dark:text-amber-400 text-[11px]">Meter (Batas)</span></p>
+                  <p class="text-[10px] text-amber-700 dark:text-amber-400">RT 08/RW 05, Kel. Bukit Duri</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-blue-600 dark:text-blue-400">1. SMAN 8 Jakarta</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">2. SMAN 26 Jakarta</p>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] border border-emerald-300 dark:border-emerald-700">Tervalidasi</span>
+                </td>
+              </tr>
+
+              <!-- GARIS BATAS KUOTA RESMI (CUT-OFF PASSING LINE: 850 METER - 180 SISWA) -->
+              <tr id="passing-line-row" class="bg-blue-600 dark:bg-blue-600 text-white font-bold select-none">
+                <td colspan="6" class="py-2.5 px-4 shadow-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 tracking-wide text-xs">
+                      <i class="ph-bold ph-scissors text-sm"></i>
+                      GARIS BATAS KUOTA RESMI (CUT-OFF PASSING DISTANCE: 850 METER &mdash; 180 SISWA TERPENUHI)
+                    </span>
+                    <span class="text-[10px] font-mono bg-blue-800/80 px-2 py-0.5 rounded text-blue-100 border border-blue-400/30">
+                      Passing Distance: 850m
+                    </span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Peringkat #181 (Tergeser dari Kuota) -->
+              <tr class="bg-red-50/40 dark:bg-red-950/20 hover:bg-red-50/70 dark:hover:bg-red-950/40 rank-row transition">
+                <td class="py-3 px-3 text-center">
+                  <div class="flex items-center justify-center gap-1">
+                    <span class="font-black text-sm text-red-600 dark:text-red-400">#181</span>
+                    <span class="text-[9px] font-bold text-red-500 dark:text-red-400"><i class="ph-bold ph-caret-down"></i></span>
+                  </div>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-08-01103</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 09:12 WIB</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-slate-900 dark:text-white student-name">Bayu Satria</p>
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: 0084572978 &bull; SMPN 115 Jakarta</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="font-bold text-red-600 dark:text-red-400">855 <span class="font-normal text-slate-500 dark:text-slate-400 text-[11px]">Meter</span></p>
+                  <p class="text-[10px] text-red-500 dark:text-red-400 font-semibold">+5m melampaui cut-off</p>
+                </td>
+                <td class="py-3 px-3">
+                  <p class="text-[10px] text-slate-400 dark:text-slate-500 line-through">1. SMAN 8 Jakarta</p>
+                  <p class="font-bold text-emerald-600 dark:text-emerald-400">Otomatis dialihkan ke: SMAN 26 Jakarta (Pilihan 2)</p>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[10px] border border-slate-200 dark:border-slate-700">Tervalidasi</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination & Rekap Total Pendaftar -->
+        <div class="p-3 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 transition-colors">
+          <span>Menampilkan data 1–181 dari total <strong class="text-slate-800 dark:text-white">1.482</strong> pendaftar aktif</span>
+          <div class="flex items-center gap-1">
+            <button class="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">Sebelumnya</button>
+            <button class="px-2.5 py-1 rounded bg-blue-600 text-white font-bold shadow-sm">1</button>
+            <button class="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">2</button>
+            <button class="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">3</button>
+            <span class="px-1">&hellip;</span>
+            <button class="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">15</button>
+            <button class="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">Selanjutnya</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. WIDGET ANALITIK & LOG AKTIVITAS PERGESERAN RANKING -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        
+        <!-- Widget Kiri: Sebaran Spasial & Kurva Jarak (7 Kolom) -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm">Visualisasi Sebaran Spasial & Kurva Pergeseran Jarak</h3>
+              <p class="text-[10px] text-slate-400 dark:text-slate-500">Distribusi frekuensi pendaftar per rentang radius 100m terhadap titik koordinat gerbang utama SMAN 8</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">Radius Maks: 1.200m</span>
+          </div>
+
+          <div class="space-y-2.5 text-[11px]">
+            <!-- 100m - 200m -->
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span class="text-slate-700 dark:text-slate-300">100m &ndash; 200m (Ring 1 - Sangat Dekat)</span>
+                <span class="text-blue-600 dark:text-blue-400 font-bold">14 Siswa (100% Aman)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- 201m - 400m -->
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span class="text-slate-700 dark:text-slate-300">201m &ndash; 400m (Ring 2 - Bukit Duri Barat)</span>
+                <span class="text-blue-600 dark:text-blue-400 font-bold">42 Siswa (100% Aman)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- 401m - 600m -->
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span class="text-slate-700 dark:text-slate-300">401m &ndash; 600m (Ring 3 - Kebon Baru Utara)</span>
+                <span class="text-blue-600 dark:text-blue-400 font-bold">68 Siswa (100% Aman)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- 601m - 800m -->
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span class="text-slate-700 dark:text-slate-300">601m &ndash; 800m (Ring 4 - Tebet Timur Dalam)</span>
+                <span class="text-blue-600 dark:text-blue-400 font-bold">50 Siswa (100% Aman)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- 801m - 850m (Zona Kritis) -->
+            <div class="p-2 bg-amber-50 dark:bg-amber-950/40 rounded-lg border border-amber-200 dark:border-amber-800">
+              <div class="flex justify-between font-bold text-amber-900 dark:text-amber-200 mb-1">
+                <span class="flex items-center gap-1"><i class="ph-bold ph-warning"></i> 801m &ndash; 850m [ZONA KRITIS CUT-OFF KUOTA 180]</span>
+                <span>6 Siswa (Ambang Terakhir)</span>
+              </div>
+              <div class="w-full bg-amber-200 dark:bg-amber-900/50 h-2 rounded-full overflow-hidden">
+                <div class="bg-amber-600 dark:bg-amber-500 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- > 850m (Tergeser) -->
+            <div>
+              <div class="flex justify-between font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                <span>851m &ndash; 1.200m (Tergeser ke Pilihan 2 / Sekolah Lain)</span>
+                <span class="text-red-600 dark:text-red-400 font-bold">1.302 Siswa</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-red-500 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
+            <span>Metode Penghitungan: Great-Circle Geodesical Formula (Dukcapil GIS API)</span>
+            <span>Akurasi Toleransi GPS: &plusmn;0.5m</span>
+          </div>
+        </div>
+
+        <!-- Widget Kanan: Log Aktivitas Pergeseran Ranking (5 Kolom) -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+            <div>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm">Log Aktivitas Pergeseran Ranking</h3>
+              <p class="text-[10px] text-slate-400 dark:text-slate-500">Audit trail otomatis pergeseran posisi pada passing grade</p>
+            </div>
+            <i class="ph-bold ph-clock-counter-clockwise text-blue-600 dark:text-blue-400 text-base"></i>
+          </div>
+
+          <div class="space-y-3 text-[11px]">
+            <!-- Log Item 1 -->
+            <div class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+              <span class="w-2 h-2 rounded-full bg-red-500 mt-1 flex-shrink-0"></span>
+              <div>
+                <p class="font-bold text-slate-800 dark:text-slate-200">Pendaftar Menggeser Cut-Off <span class="text-[9px] text-slate-400 dark:text-slate-500 font-normal">&bull; 14:32:10 WIB</span></p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Calon siswa baru dengan jarak 848m masuk, menggeser posisi <strong class="text-slate-800 dark:text-slate-200">#180 (Dinda Larasati)</strong> menjadi mendekati batas dan mendesak <strong class="text-slate-800 dark:text-slate-200">#181</strong> keluar.</p>
+              </div>
+            </div>
+
+            <!-- Log Item 2 -->
+            <div class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1 flex-shrink-0"></span>
+              <div>
+                <p class="font-bold text-slate-800 dark:text-slate-200">Validasi Berkas Geospasial <span class="text-[9px] text-slate-400 dark:text-slate-500 font-normal">&bull; 14:28:00 WIB</span></p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Petugas Verifikator Meja 03 menyetujui pembuktian Kartu Keluarga pendaftar <strong class="text-slate-800 dark:text-slate-200">#2 Siti Aisyah Nur</strong> (Jarak sah: 510 m).</p>
+              </div>
+            </div>
+
+            <!-- Log Item 3 -->
+            <div class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+              <span class="w-2 h-2 rounded-full bg-blue-500 mt-1 flex-shrink-0"></span>
+              <div>
+                <p class="font-bold text-slate-800 dark:text-slate-200">Pencabutan Berkas Mandiri <span class="text-[9px] text-slate-400 dark:text-slate-500 font-normal">&bull; 14:15:22 WIB</span></p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Pendaftar ID 2026-08-00512 mencabut berkas untuk mendaftar sekolah kedinasan; seluruh urutan di bawahnya naik 1 posisi.</p>
+              </div>
+            </div>
+
+            <!-- Log Item 4 -->
+            <div class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+              <span class="w-2 h-2 rounded-full bg-purple-500 mt-1 flex-shrink-0"></span>
+              <div>
+                <p class="font-bold text-slate-800 dark:text-slate-200">Sinkronisasi Basis Data Dukcapil <span class="text-[9px] text-slate-400 dark:text-slate-500 font-normal">&bull; 14:00:00 WIB</span></p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Pembaruan cluster koordinat spasial 1.482 pendaftar selesai tanpa anomali.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px]">
+            <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Mengunduh Log Audit Lengkap PPDB (CSV)...', 'success');" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Unduh Log Audit Lengkap (CSV) &rsaquo;</a>
+            <span class="text-slate-400 dark:text-slate-500">Penyimpanan Retensi: 5 Tahun</span>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER RESMI -->
+    <footer class="h-9 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-5 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500 transition-colors">
+      <span>Pemerintah Provinsi DKI Jakarta &bull; Dinas Pendidikan &bull; Sistem Informasi Penerimaan Peserta Didik Baru (PPDB) SMAN 8 Jakarta 2026</span>
+      <div class="flex items-center gap-3">
+        <span>BSSN Certified Cryptography</span>
+        <span>&bull;</span>
+        <span>ISO/IEC 27001:2022</span>
+        <span>&bull;</span>
+        <span>Posko Panitia: Jl. Taman Bukit Duri No 2, Tebet, Jakarta Selatan</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPTS SINGLE SOURCE OF TRUTH & MAIN HELPER -->
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+
+  <!-- SCRIPT LOGIKA JURNAL SELEKSI REAL-TIME -->
+  <script>
+    let isFrozen = false;
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (sidebar) sidebar.classList.toggle('-translate-x-full');
+      if (overlay) overlay.classList.toggle('hidden');
+    }
+
+    // Bekukan Jurnal Sementara
+    function toggleFreeze() {
+      isFrozen = !isFrozen;
+      const btn = document.getElementById('freeze-btn');
+      const txt = document.getElementById('freeze-text');
+
+      if (isFrozen) {
+        if (btn) btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition";
+        if (txt) txt.innerText = "Buka Kunci Jurnal (Unfreeze)";
+        if (typeof showToast === 'function') {
+          showToast("Jurnal telah dibekukan sementara untuk audit verifikasi panitia.", "warning");
+        }
+      } else {
+        if (btn) btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs transition";
+        if (txt) txt.innerText = "Bekukan Jurnal Sementara";
+        if (typeof showToast === 'function') {
+          showToast("Jurnal aktif kembali! Sinkronisasi live engine berjalan otomatis.", "success");
+        }
+      }
+    }
+
+    // Toggle Garis Batas Kuota (Passing Line)
+    function togglePassingLine() {
+      const line = document.getElementById('passing-line-row');
+      const chk = document.getElementById('toggle-passing-line');
+      if (line && chk) {
+        line.style.display = chk.checked ? "table-row" : "none";
+      }
+    }
+
+    // Pencarian Instan Nama Siswa di Tabel Jurnal
+    function searchRankTable() {
+      const input = (document.getElementById('filter-name')?.value || '').toLowerCase();
+      const rows = document.querySelectorAll('.rank-row');
+
+      rows.forEach(row => {
+        const studentName = row.querySelector('.student-name');
+        if (studentName) {
+          const text = studentName.innerText.toLowerCase();
+          row.style.display = text.includes(input) ? "table-row" : "none";
+        }
+      });
+    }
+
+    function renderJurnalTable() {
+      if (!window.PPDB_DUMMY_DATA || typeof window.PPDB_DUMMY_DATA.getJurnalRanking !== 'function') return;
+      const students = window.PPDB_DUMMY_DATA.getJurnalRanking('Semua', 'jarak');
+      const tbody = document.getElementById('jurnal-tbody');
+      if (!tbody || !students.length) return;
+
+      tbody.innerHTML = students.map((s, index) => {
+        const isVerified = s.verifikasi?.status === 'verified';
+        const rankNum = s.rank || (index + 1);
+        const rankColor = rankNum <= 180 ? 'text-blue-600 dark:text-blue-400' : 'text-red-600 dark:text-red-400';
+
+        return `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 rank-row transition">
+            <td class="py-3 px-3 text-center">
+              <span class="font-black text-sm ${rankColor}">#${rankNum}</span>
+            </td>
+            <td class="py-3 px-3">
+              <p class="font-bold text-slate-800 dark:text-slate-200 font-mono">${s.no_pendaftaran}</p>
+              <p class="text-[10px] text-slate-400 dark:text-slate-500">14 Jun 2026, 08:${String(index * 4 + 2).padStart(2, '0')} WIB</p>
+            </td>
+            <td class="py-3 px-3">
+              <p class="font-bold text-slate-900 dark:text-white student-name">${s.nama}</p>
+              <p class="text-[10px] text-slate-400 dark:text-slate-500">NISN: ${s.nisn} &bull; ${s.asal_sekolah}</p>
+            </td>
+            <td class="py-3 px-3">
+              <p class="font-bold text-slate-900 dark:text-white">${s.jarak_teks} <span class="font-normal text-slate-500 dark:text-slate-400 text-[11px]">(Jarak)</span></p>
+              <p class="text-[10px] text-slate-400 dark:text-slate-500">${s.kelurahan || 'Kel. Tebet'} (${s.koordinat})</p>
+            </td>
+            <td class="py-3 px-3">
+              <p class="font-bold text-blue-600 dark:text-blue-400">1. ${s.pilihan_sekolah?.[0]?.nama || 'SMAN 8 Jakarta'}</p>
+              <p class="text-[10px] text-slate-400 dark:text-slate-500">2. ${s.pilihan_sekolah?.[1]?.nama || 'SMAN 26 Jakarta'}</p>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <span class="px-2 py-0.5 rounded ${isVerified ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60' : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60'} font-bold text-[10px]">
+                ${isVerified ? 'Tervalidasi' : 'Menunggu Validasi'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function refreshData() {
+      renderJurnalTable();
+      if (typeof showToast === 'function') {
+        showToast("Memperbarui pergeseran ranking dan sinkronisasi geospasial terbaru.", "info");
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderJurnalTable();
+    });
+
+    window.addEventListener('ppdb_data_updated', () => {
+      renderJurnalTable();
+      if (typeof showToast === 'function') {
+        showToast("Data jurnal seleksi diperbarui secara otomatis dari perubahan master.", "info");
+      }
+    });
+  </script>
+</body>
+</html>

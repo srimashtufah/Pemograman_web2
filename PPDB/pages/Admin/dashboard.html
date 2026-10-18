@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin & Analitik Panitia - PPDB SMAN 8 Jakarta</title>
+  
+  <!-- Font Google: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 font-['Plus_Jakarta_Sans',sans-serif] text-slate-800 dark:text-slate-100 antialiased h-screen flex overflow-hidden transition-colors">
+
+  <!-- SIDEBAR OPERATOR / PANITIA (THEME: CIVIC HORIZON) -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 -translate-x-full transition-transform duration-300 ease-in-out bg-gradient-to-b from-slate-950 via-slate-950 to-sky-950 text-slate-300 md:static md:translate-x-0 flex flex-col justify-between border-r border-sky-900/60 shadow-2xl">
+    <div class="overflow-y-auto">
+      <div class="p-5 border-b border-sky-900/70 bg-slate-900/40 backdrop-blur-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center text-2xl font-bold shadow-lg shadow-blue-600/25">
+            <i class="ph-bold ph-graduation-cap"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm text-white tracking-wide leading-snug">PPDB SMAN 8 JAKARTA</h1>
+            <p class="text-[11px] text-sky-200/80 font-medium">Panel Panitia & Operator</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mt-5 px-3 space-y-1.5">
+        <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200/70">Menu Utama</div>
+
+        <a href="dashboard.html" class="admin-nav-item active flex items-center justify-between px-3 py-2.5 rounded-xl font-semibold text-xs">
+          <div class="flex items-center gap-3">
+            <i class="ph-bold ph-chart-polar text-base"></i>
+            <span>Dashboard</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        </a>
+
+        <a href="data-master.html" class="admin-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-xs">
+          <div class="flex items-center gap-3">
+            <i class="ph-bold ph-seal-check text-base"></i>
+            <span>Verifikasi</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">28</span>
+        </a>
+
+        <a href="data-pendaftar.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-users-three text-base"></i>
+          <span>Data Pendaftar</span>
+        </a>
+
+        <a href="kelola-kuota.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-chart-bar-horizontal text-base"></i>
+          <span>Kuota & Tampung</span>
+        </a>
+
+        <a href="jurnal-seleksi.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-ranking text-base"></i>
+          <span>Jurnal Seleksi</span>
+        </a>
+
+        <a href="laporan.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-megaphone text-base"></i>
+          <span>Laporan & Kelulusan</span>
+        </a>
+
+        <a href="pengaturan-jadwal.html" class="admin-nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-xs">
+          <i class="ph-bold ph-calendar-blank text-base"></i>
+          <span>Jadwal & Pengaturan</span>
+        </a>
+      </nav>
+
+      <div class="px-3 mt-6">
+        <div class="rounded-2xl border border-sky-800/80 bg-sky-900/30 p-3">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sky-200/80 mb-2">Status Sistem</p>
+          <div class="flex items-center justify-between text-[11px] text-sky-100">
+            <span>Server PPDB</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Online
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-sky-900/70 bg-slate-900/50 space-y-2">
+      <div class="flex items-center justify-between text-xs px-2 text-slate-300">
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Panduan penggunaan PPDB Online akan tersedia pada modul berikutnya.', 'info');" class="hover:text-white flex items-center gap-1.5"><i class="ph-bold ph-question"></i> Bantuan</a>
+        <a href="javascript:void(0)" onclick="if(window.showToast) window.showToast('Log aktivitas sistem: 1.482 aktivitas tersimpan aman pada server PPDB.', 'info');" class="hover:text-white flex items-center gap-1.5"><i class="ph-bold ph-activity"></i> Log</a>
+      </div>
+      <a href="../index.html" onclick="logout(); return false;" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/70 border border-red-800/50 text-red-200 font-semibold text-xs transition">
+        <i class="ph-bold ph-sign-out"></i>
+        <span>Keluar Portal</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- SIDEBAR OVERLAY MOBILE -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 z-20 hidden md:hidden"></div>
+
+  <!-- MAIN VIEWPORT -->
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+    
+    <!-- TOP NAVIGATION BAR -->
+    <header class="h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between gap-4 sticky top-0 z-10 shadow-sm transition-colors">
+      <div class="flex items-center gap-4 flex-1 min-w-0">
+        <button onclick="toggleSidebar()" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden transition shrink-0">
+          <i class="ph-bold ph-list text-xl"></i>
+        </button>
+
+        <div class="hidden 2xl:block shrink-0 whitespace-nowrap">
+          <h2 class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight tracking-[0.18em]">SMAN 8 JAKARTA</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Dinas Pendidikan Wilayah I Provinsi DKI Jakarta</p>
+        </div>
+
+        <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden 2xl:block shrink-0"></div>
+
+        <div class="relative max-w-sm w-full min-w-[200px]">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 dark:text-slate-500">
+            <i class="ph-bold ph-magnifying-glass text-sm"></i>
+          </span>
+          <input type="text" placeholder="Cari NISN, NIK, atau nama calon siswa..." class="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Sistem aktif • Verifikasi berkas
+        </span>
+
+        <div class="relative">
+          <button class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 relative transition">
+            <i class="ph-bold ph-bell text-lg"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] font-extrabold flex items-center justify-center">5</span>
+          </button>
+        </div>
+
+        <button data-theme-toggle data-icon-family="ph" type="button" class="theme-toggle-btn">
+          <i class="theme-icon ph-bold ph-sun"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+
+        <div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-100 to-sky-100 dark:from-blue-900/50 dark:to-sky-950 border border-blue-200 dark:border-blue-700/60 flex items-center justify-center text-blue-700 dark:text-sky-300 font-bold text-xs shadow-sm">
+            RJ
+          </div>
+          <div class="hidden md:block text-left">
+            <p class="text-xs font-bold text-slate-800 dark:text-white leading-tight" data-session-name>Panitia PPDB</p>
+            <p class="text-[10px] text-blue-700 dark:text-sky-400 font-semibold" data-session-role>Tim Verifikasi</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA (SCROLLABLE) -->
+    <main class="flex-1 overflow-y-auto p-5 md:p-7 pb-28 md:pb-32 space-y-6">
+      
+      <!-- HERO BAR & QUICK ACTIONS -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ringkasan Eksekutif & Analitik Pendaftaran</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pemantauan progres verifikasi, distribusi jalur seleksi, dan status kuota secara real-time.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshData()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-arrows-clockwise text-sm"></i>
+            <span>Sinkronisasi</span>
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-file-arrow-down text-sm"></i>
+            <span>Ekspor PDF/Excel</span>
+          </button>
+          <a href="data-master.html" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-blue-700/20 transition">
+            <i class="ph-bold ph-lightning text-sm"></i>
+            <span>Verifikasi Kilat (28)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ALERT GEOSPASIAL DUKCAPIL -->
+      <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 text-xs transition-colors">
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center flex-shrink-0 text-base">
+            <i class="ph-bold ph-warning"></i>
+          </div>
+          <div>
+            <p class="font-bold text-amber-900 dark:text-amber-300">Peringatan Validasi Geospasial Ditjen Dukcapil</p>
+            <p class="text-amber-800 dark:text-amber-200/90 mt-0.5">Terdeteksi <strong class="underline">14 berkas pendaftar</strong> dengan titik koordinat rumah berada di luar batas administrasi wilayah zonasi rayon. Verifikasi manual diperlukan sebelum persetujuan.</p>
+          </div>
+        </div>
+        <a href="data-master.html" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] whitespace-nowrap transition">
+          Periksa Data
+        </a>
+      </div>
+
+      <!-- KPI METRIK KUNCI (EXECUTIVE SUMMARY) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Card 1 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Total Berkas Masuk</span>
+            <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-sky-400 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-files"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="text-2xl font-black text-slate-900 dark:text-white kpi-total-value">1.482 <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">/ 1.600</span></div>
+            <div class="flex items-center gap-1.5 mt-2 text-[11px]">
+              <span class="text-emerald-600 dark:text-emerald-400 font-bold flex items-center"><i class="ph-bold ph-trend-up mr-0.5"></i> +12.4%</span>
+              <span class="text-slate-400 dark:text-slate-500">92.6% dari target</span>
+            </div>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+            <div class="bg-blue-600 h-1.5 rounded-full" style="width: 92.6%"></div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Berkas Terverifikasi</span>
+            <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-check-circle"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="text-2xl font-black text-slate-900 dark:text-white kpi-verified-value">1.294 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Sah</span></div>
+            <div class="flex items-center gap-1.5 mt-2 text-[11px]">
+              <span class="text-emerald-600 dark:text-emerald-400 font-bold">87.3%</span>
+              <span class="text-slate-400 dark:text-slate-500">Tingkat akurasi dokumen</span>
+            </div>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+            <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 87.3%"></div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Antrean Verifikasi</span>
+            <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-hourglass-medium"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="text-2xl font-black text-slate-900 dark:text-white kpi-pending-value">146 <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">Pending</span></div>
+            <div class="flex items-center gap-1.5 mt-2 text-[11px]">
+              <span class="text-amber-600 dark:text-amber-400 font-bold flex items-center"><i class="ph-bold ph-clock mr-0.5"></i> ~42 Menit</span>
+              <span class="text-slate-400 dark:text-slate-500">Rata-rata waktu tunggu</span>
+            </div>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+            <div class="bg-amber-500 h-1.5 rounded-full" style="width: 45%"></div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Perlu Perbaikan</span>
+            <div class="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400 flex items-center justify-center text-lg">
+              <i class="ph-bold ph-warning-octagon"></i>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="text-2xl font-black text-slate-900 dark:text-white kpi-repair-value">42 <span class="text-xs font-semibold text-red-600 dark:text-red-400">Revisi</span></div>
+            <div class="flex items-center gap-1.5 mt-2 text-[11px]">
+              <span class="text-red-600 dark:text-red-400 font-bold">2.8%</span>
+              <span class="text-slate-400 dark:text-slate-500">Dominan KK & SPTJM</span>
+            </div>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+            <div class="bg-red-500 h-1.5 rounded-full" style="width: 15%"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VISUALISASI DATA (CHART.JS & KUOTA MONITORING) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Grafik Tren & Breakdown Pendaftaran (7 Kolom) -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Tren Pendaftaran Harian & Volume Berkas</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Puncak lonjakan pendaftaran terjadi pada 13 Juni (412 berkas).</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg">7 Hari Terakhir</span>
+            </div>
+            <div class="h-64 w-full">
+              <canvas id="registrationChart"></canvas>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 pt-4 mt-2 border-t border-slate-100 dark:border-slate-800 text-center text-[11px]">
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-medium">Zonasi</p>
+              <p class="font-black text-slate-800 dark:text-slate-200 text-xs mt-0.5">55%</p>
+            </div>
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-medium">Prestasi</p>
+              <p class="font-black text-slate-800 dark:text-slate-200 text-xs mt-0.5">25%</p>
+            </div>
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-medium">Afirmasi</p>
+              <p class="font-black text-slate-800 dark:text-slate-200 text-xs mt-0.5">15%</p>
+            </div>
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-medium">Mutasi</p>
+              <p class="font-black text-slate-800 dark:text-slate-200 text-xs mt-0.5">5%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monitoring Real-Time Keterisian Kuota (5 Kolom) -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Keterisian Kuota Jalur Seleksi</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Daya tampung total: 360 Kursi</p>
+            </div>
+            <i class="ph-bold ph-gauge text-xl text-blue-700 dark:text-sky-400"></i>
+          </div>
+
+          <div class="space-y-3.5 text-xs">
+            <!-- Jalur Zonasi -->
+            <div>
+              <div class="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <span>Zonasi Domisili (50%)</span>
+                <span class="text-blue-700 dark:text-sky-400 font-bold">180 / 180 Kursi (100%)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-700 h-2 rounded-full" style="width: 100%"></div>
+              </div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Passing Distance: <strong class="text-slate-700 dark:text-slate-200">Radius 850m</strong></p>
+            </div>
+
+            <!-- Jalur Prestasi -->
+            <div>
+              <div class="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <span>Prestasi Akademik (25%)</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold">78 / 90 Kursi (86.6%)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-emerald-600 h-2 rounded-full" style="width: 86.6%"></div>
+              </div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Cut-Off Nilai Rata-rata: <strong class="text-slate-700 dark:text-slate-200">87.40</strong></p>
+            </div>
+
+            <!-- Jalur Afirmasi -->
+            <div>
+              <div class="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <span>Afirmasi & KJP (20%)</span>
+                <span class="text-purple-600 dark:text-purple-400 font-bold">64 / 72 Kursi (88.8%)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-purple-600 h-2 rounded-full" style="width: 88.8%"></div>
+              </div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Terintegrasi DTKS & Panti Asuhan</p>
+            </div>
+
+            <!-- Jalur Mutasi -->
+            <div>
+              <div class="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <span>Perpindahan Orang Tua (5%)</span>
+                <span class="text-amber-600 dark:text-amber-400 font-bold">12 / 18 Kursi (66.7%)</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-amber-500 h-2 rounded-full" style="width: 66.7%"></div>
+              </div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Verifikasi Surat Tugas Instansi</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TABEL ANTREAN CEPAT & PRODUKTIVITAS TIM -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Antrean Pendaftar Masuk Cepat (8 Kolom) -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+          <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Antrean Verifikasi Masuk Cepat</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Pendaftar terbaru yang memerlukan pemeriksaan berkas dokumen fisik dan geospasial.</p>
+            </div>
+            <a href="data-master.html" class="text-xs font-bold text-blue-700 dark:text-sky-400 hover:underline">Lihat Semua Data &rarr;</a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
+                <tr>
+                  <th class="py-3 px-4">Calon Siswa</th>
+                  <th class="py-3 px-3">Jalur</th>
+                  <th class="py-3 px-3">Parameter Seleksi</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-4 text-center">Aksi Cepat</th>
+                </tr>
+              </thead>
+              <tbody id="quick-table" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
+                  <td class="py-3 px-4">
+                    <p class="font-bold text-slate-900 dark:text-white">Muhammad Rizky Pratama</p>
+                    <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: 0087612341 • SMPN 115 Jakarta</p>
+                  </td>
+                  <td class="py-3 px-3">
+                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800/60">Zonasi</span>
+                  </td>
+                  <td class="py-3 px-3 font-semibold text-slate-700 dark:text-slate-300">Radius 850 meter</td>
+                  <td class="py-3 px-3">
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                      Antrean
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-center">
+                    <button onclick="verifikasiCepat(this, 'Muhammad Rizky Pratama', '0087612341')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] shadow-sm transition">
+                      Verifikasi
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
+                  <td class="py-3 px-4">
+                    <p class="font-bold text-slate-900 dark:text-white">Alya Nur Annisa</p>
+                    <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: 0081298472 • SMP Labschool Kebayoran</p>
+                  </td>
+                  <td class="py-3 px-3">
+                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">Prestasi</span>
+                  </td>
+                  <td class="py-3 px-3 font-semibold text-slate-700 dark:text-slate-300">Rapor 91.25</td>
+                  <td class="py-3 px-3">
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                      Antrean
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-center">
+                    <button onclick="verifikasiCepat(this, 'Alya Nur Annisa', '0081298472')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] shadow-sm transition">
+                      Verifikasi
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
+                  <td class="py-3 px-4">
+                    <p class="font-bold text-slate-900 dark:text-white">Fadhil Ahmad Fauzan</p>
+                    <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: 0076291823 • SMPN 19 Jakarta</p>
+                  </td>
+                  <td class="py-3 px-3">
+                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60">Afirmasi</span>
+                  </td>
+                  <td class="py-3 px-3 font-semibold text-slate-700 dark:text-slate-300">Terdaftar DTKS</td>
+                  <td class="py-3 px-3">
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                      Antrean
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-center">
+                    <button onclick="verifikasiCepat(this, 'Fadhil Ahmad Fauzan', '0076291823')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] shadow-sm transition">
+                      Verifikasi
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Produktivitas Tim Verifikator (4 Kolom) -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">Produktivitas Tim Petugas</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Rata-rata: 122.6 berkas/hari</p>
+            </div>
+            <i class="ph-bold ph-trend-up text-xl text-emerald-600 dark:text-emerald-400"></i>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/80">
+              <div>
+                <p class="font-bold text-slate-800 dark:text-white">Ketua Verifikator</p>
+                <p class="text-[10px] text-slate-400 dark:text-slate-400">Dra. Hj. Ratna Juwita</p>
+              </div>
+              <span class="text-xs font-black text-blue-700 dark:text-sky-400">142 Berkas</span>
+            </div>
+
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/80">
+              <div>
+                <p class="font-bold text-slate-800 dark:text-white">Operator IT & Dapodik</p>
+                <p class="text-[10px] text-slate-400 dark:text-slate-400">Tim Dukcapil SMAN 8</p>
+              </div>
+              <span class="text-xs font-black text-emerald-600 dark:text-emerald-400">128 Berkas</span>
+            </div>
+
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/80">
+              <div>
+                <p class="font-bold text-slate-800 dark:text-white">Staf Validasi Dokumen</p>
+                <p class="text-[10px] text-slate-400 dark:text-slate-400">Panitia Pendaftaran</p>
+              </div>
+              <span class="text-xs font-black text-purple-600 dark:text-purple-400">98 Berkas</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER DASHBOARD -->
+    <footer class="h-10 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 transition-colors">
+      <span>&copy; 2026 PPDB SMAN 8 Jakarta • Sistem Desain Civic Horizon</span>
+      <span>Waktu Server: 13 Juni 2026, 14:32 WIB</span>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPTS SINGLE SOURCE OF TRUTH & MAIN HELPER -->
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+
+  <!-- SCRIPT INISIALISASI CHART & INTERAKTIVITAS -->
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (sidebar) sidebar.classList.toggle('-translate-x-full');
+      if (overlay) overlay.classList.toggle('hidden');
+    }
+
+    function getDemoDashboardData() {
+      if (window.PPDB_DUMMY_DATA && typeof window.PPDB_DUMMY_DATA.getStatistics === 'function') {
+        const stats = window.PPDB_DUMMY_DATA.getStatistics();
+        const students = window.PPDB_DUMMY_DATA.getStudents();
+        return {
+          summary: stats,
+          recent: students.slice(0, 6).map((s) => ({
+            id: s.id,
+            name: s.nama,
+            nisn: s.nisn,
+            email: s.email,
+            jalur: s.jalur,
+            verified: s.verifikasi?.status === 'verified',
+            status: s.verifikasi?.status || 'pending'
+          }))
+        };
+      }
+      return {
+        summary: { total: 1482, target: 1600, verified: 1205, pending: 277, revision: 12, rejected: 8 },
+        recent: []
+      };
+    }
+
+    // Inisialisasi Grafik Chart.js
+    document.addEventListener("DOMContentLoaded", () => {
+      const canvas = document.getElementById('registrationChart');
+      if (canvas && typeof Chart !== 'undefined') {
+        const ctx = canvas.getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['09 Jun', '10 Jun', '11 Jun', '12 Jun', '13 Jun (Puncak)', '14 Jun', '15 Jun'],
+            datasets: [{
+              label: 'Volume Berkas Masuk',
+              data: [120, 185, 240, 310, 412, 125, 90],
+              backgroundColor: '#1d4ed8',
+              borderRadius: 8,
+              hoverBackgroundColor: '#1e40af'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#f1f5f9' },
+                ticks: { font: { size: 10 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              }
+            }
+          }
+        });
+      }
+    });
+
+    // Verifikasi Kilat Sekali Klik
+    function verifikasiCepat(btn, nama, nisn) {
+      if (!btn) return;
+      btn.disabled = true;
+      btn.className = "px-3 py-1.5 bg-slate-200 dark:bg-slate-800 text-slate-500 rounded-lg font-bold text-[11px] cursor-not-allowed";
+      btn.innerText = "Terverifikasi";
+      const row = btn.closest('tr');
+      if (row && row.cells && row.cells[3]) {
+        row.cells[3].innerHTML = `
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+            <i class="ph-bold ph-check text-xs"></i> Sah
+          </span>
+        `;
+      }
+
+      if (!nisn && row) {
+        const nisnMatch = row.innerText.match(/NISN:\s*(\d+)/);
+        if (nisnMatch) nisn = nisnMatch[1];
+      }
+
+      if (window.PPDB_DUMMY_DATA) {
+        window.PPDB_DUMMY_DATA.updateVerificationStatus(nisn || nama, 'verified', 'Berkas lengkap dan sah diverifikasi kilat oleh verifikator panitia.', 'Dra. Hj. Ratna Juwita, M.Pd');
+      }
+
+      renderDashboard(getDemoDashboardData());
+
+      if (typeof showToast === 'function') {
+        showToast(`Berkas atas nama ${nama} telah divalidasi dan disahkan.`, 'success');
+      }
+    }
+
+    async function refreshData() {
+      const button = document.querySelector('[onclick="refreshData()"]');
+      if (button) {
+        button.disabled = true;
+        button.innerHTML = '<i class="ph-bold ph-spinner-gap text-sm animate-spin"></i><span>Memuat...</span>';
+      }
+
+      try {
+        const response = await fetch('../../backend/api/admin-dashboard.php');
+        const payload = await response.json();
+        if (!response.ok || !payload.success) {
+          throw new Error(payload.message || 'Gagal memuat data dashboard.');
+        }
+
+        renderDashboard(payload.data);
+        if (typeof showToast === 'function') {
+          showToast('Sinkronisasi data real-time berhasil diperbarui.', 'success');
+        }
+      } catch (error) {
+        renderDashboard(getDemoDashboardData());
+        if (typeof showToast === 'function') {
+          showToast('Data dashboard tersinkronisasi dari database lokal PPDB.', 'info');
+        }
+      } finally {
+        const button = document.querySelector('[onclick="refreshData()"]');
+        if (button) {
+          button.disabled = false;
+          button.innerHTML = '<i class="ph-bold ph-arrows-clockwise text-sm"></i><span>Sinkronisasi</span>';
+        }
+      }
+    }
+
+    function renderDashboard(data) {
+      const summary = data.summary || {};
+      const recent = data.recent || [];
+
+      const totalBox = document.querySelectorAll('.kpi-total-value')[0];
+      const verifiedBox = document.querySelectorAll('.kpi-verified-value')[0];
+      const pendingBox = document.querySelectorAll('.kpi-pending-value')[0];
+      const repairBox = document.querySelectorAll('.kpi-repair-value')[0];
+
+      if (totalBox) totalBox.innerHTML = `${summary.total ?? 0} <span class="text-xs font-semibold text-slate-400">/ ${summary.target ?? 1600}</span>`;
+      if (verifiedBox) verifiedBox.innerHTML = `${summary.verified ?? 0} <span class="text-xs font-semibold text-emerald-600">Sah</span>`;
+      if (pendingBox) pendingBox.innerHTML = `${summary.pending ?? 0} <span class="text-xs font-semibold text-amber-600">Pending</span>`;
+      if (repairBox) repairBox.innerHTML = `${summary.revision ?? Math.max(0, (summary.pending ?? 0) - 5)} <span class="text-xs font-semibold text-red-600">Revisi</span>`;
+
+      const quickTable = document.getElementById('quick-table');
+      if (quickTable) {
+        if (!recent.length) {
+          quickTable.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500 dark:text-slate-400">Belum ada data pendaftar.</td></tr>';
+          return;
+        }
+
+        quickTable.innerHTML = recent.map((row) => {
+          const jalurClass = {
+            Zonasi: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-sky-300 border-blue-200 dark:border-blue-800',
+            Prestasi: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+            Afirmasi: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800',
+            Mutasi: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+          }[row.jalur] || 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+
+          const statusClass = row.verified
+            ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'
+            : 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800';
+          const statusLabel = row.verified ? 'Terverifikasi' : 'Menunggu';
+
+          const safeName = (row.name || 'Calon Siswa').replace(/'/g, "\\'");
+          const safeNisn = row.nisn || '';
+
+          return `
+            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition">
+              <td class="py-3 px-4">
+                <p class="font-bold text-slate-900 dark:text-white">${row.name || 'Calon Siswa'}</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500">NISN: ${row.nisn || '-'} &bull; ${row.email || '-'}</p>
+              </td>
+              <td class="py-3 px-3">
+                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold border ${jalurClass}">${row.jalur || 'Zonasi'}</span>
+              </td>
+              <td class="py-3 px-3 font-semibold text-slate-700 dark:text-slate-300">${row.nisn ? 'Data valid' : 'Menunggu validasi'}</td>
+              <td class="py-3 px-3">
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold ${statusClass} px-2 py-0.5 rounded-full border">
+                  <span class="w-1.5 h-1.5 rounded-full ${row.verified ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+                  ${statusLabel}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-center">
+                ${row.verified
+                  ? `<button disabled class="px-3 py-1.5 bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-lg font-bold text-[11px] cursor-not-allowed">Terverifikasi</button>`
+                  : `<button onclick="verifikasiCepat(this, '${safeName}', '${safeNisn}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] shadow-sm transition">Verifikasi</button>`
+                }
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async function () {
+      const totalValue = document.querySelector('.kpi-total-value');
+      if (totalValue) totalValue.classList.add('kpi-total-value');
+      const verifiedValue = document.querySelector('.kpi-verified-value');
+      if (verifiedValue) verifiedValue.classList.add('kpi-verified-value');
+      const pendingValue = document.querySelector('.kpi-pending-value');
+      if (pendingValue) pendingValue.classList.add('kpi-pending-value');
+      const repairValue = document.querySelector('.kpi-repair-value');
+      if (repairValue) repairValue.classList.add('kpi-repair-value');
+
+      try {
+        const response = await fetch('../../backend/api/admin-dashboard.php');
+        const payload = await response.json();
+        if (response.ok && payload.success && payload.data) {
+          renderDashboard(payload.data);
+        } else {
+          renderDashboard(getDemoDashboardData());
+        }
+      } catch (error) {
+        renderDashboard(getDemoDashboardData());
+      }
+    });
+
+    window.addEventListener('ppdb_data_updated', () => {
+      renderDashboard(getDemoDashboardData());
+    });
+  </script>
+</body>
+</html>

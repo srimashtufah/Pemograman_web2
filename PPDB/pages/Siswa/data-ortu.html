@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Data Orang Tua & Wali - PPDB Online TA 2025/2026</title>
+
+  <!-- Font Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Custom CSS lokal -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-['Plus_Jakarta_Sans'] antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOPBAR NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="px-4 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- Brand & Info Wilayah -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight leading-none">PPDB Online TA 2025/2026</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 rounded-full">
+              DKI Jakarta • Jenjang SMA
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">Portal PPDB Online Calon Siswa Baru</p>
+        </div>
+      </div>
+
+      <!-- NISN, Bantuan & Profil Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <i class="fa-regular fa-id-badge text-blue-600 dark:text-blue-400"></i>
+          <span>NISN: <strong data-student-nisn>0084921049</strong></span>
+        </div>
+
+        <a href="#bantuan" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">
+          <i class="fa-regular fa-circle-question text-slate-400"></i>
+          <span>Bantuan Teknis</span>
+        </a>
+
+        <button aria-label="Notifikasi" class="relative p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+        </button>
+
+        <button data-theme-toggle data-icon-family="fa" type="button" class="theme-toggle-btn">
+          <i class="theme-icon fa-solid fa-sun text-xs"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" 
+               alt="Muhammad Rizky Pratama" 
+               class="w-9 h-9 rounded-full object-cover border-2 border-blue-600/30">
+          <div class="hidden sm:block text-left">
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight" data-session-name data-student-name>Muhammad Rizky Pratama</p>
+            <p class="text-[11px] font-medium text-blue-600 dark:text-blue-400" data-session-role>Jalur Zonasi Umum</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= CONTAINER UTAMA ================= -->
+  <div class="max-w-[1600px] mx-auto flex flex-1 w-full min-h-[calc(100vh-72px)]">
+
+    <!-- Overlay Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-20 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+    <!-- ================= SIDEBAR NAVIGASI ================= -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 overflow-y-auto">
+      <div>
+        <nav class="space-y-1">
+          <a href="dashboard-siswa.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-table-columns text-sm"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="data-diri.html" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-regular fa-user text-sm"></i>
+            <span>Data Diri</span>
+          </a>
+
+          <!-- Menu Aktif: Data Orang Tua -->
+          <a href="data-ortu.html" class="sidebar-item active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-users text-sm"></i>
+              <span>Data Orang Tua</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-white shadow-sm"></span>
+          </a>
+
+          <a href="nilai-prestasi.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-award text-sm"></i>
+            <span>Nilai & Prestasi</span>
+          </a>
+
+          <a href="unggah-dokumen.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-regular fa-file-lines text-sm"></i>
+            <span>Unggah Dokumen</span>
+          </a>
+
+          <a href="pilihan-sekolah-jalur.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-school text-sm"></i>
+            <span>Pilihan Sekolah & Jalur</span>
+          </a>
+
+          <a href="status-verifikasi.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+            <span>Status Verifikasi</span>
+          </a>
+
+          <a href="cetak-bukti.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-print text-sm"></i>
+            <span>Cetak Bukti Pendaftaran</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-2 text-slate-500 dark:text-slate-400 text-xs mt-auto shrink-0">
+        <a href="#" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-regular fa-file-pdf"></i>
+          <span>Panduan Pendaftaran</span>
+        </a>
+        <a href="#bantuan" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-headset"></i>
+          <span>Pusat Bantuan</span>
+        </a>
+        <a href="../index.html" onclick="logout(); return false;" class="flex items-center gap-2 px-2 py-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-700 transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Keluar Akun</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ================= AREA FORMULIR DATA ORANG TUA ================= -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-36 overflow-y-auto">
+      <div class="space-y-6 max-w-5xl mx-auto">
+        
+        <!-- Breadcrumb Navigasi -->
+        <nav class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+          <span>Data Pendaftaran</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <a href="data-diri.html" class="hover:text-slate-600 dark:hover:text-slate-300">Data Diri Calon Siswa</a>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-blue-600 dark:text-blue-400 font-semibold">Data Orang Tua & Wali</span>
+        </nav>
+
+        <!-- Header Formulir -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Formulir Data Orang Tua & Wali Siswa</h2>
+              <span class="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-extrabold rounded-md uppercase border border-blue-200 dark:border-blue-800/60">Tahap 2</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lengkapi data orang tua kandung atau wali yang bertanggung jawab secara hukum atas calon peserta didik.</p>
+          </div>
+
+          <!-- Status Validasi Dukcapil KK -->
+          <div class="flex items-center gap-3 px-3.5 py-2 bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl shrink-0 self-start md:self-auto">
+            <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs">
+              <i class="fa-solid fa-check"></i>
+            </span>
+            <div>
+              <p class="text-xs font-bold text-emerald-950 dark:text-emerald-200">Validasi NIK KK Terhubung</p>
+              <p class="text-[11px] text-emerald-700 dark:text-emerald-400">Terdaftar dalam No. KK 3174052809110024</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stepper 5 Langkah (Langkah 1: Selesai, Langkah 2: Aktif) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm transition-colors">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <a href="data-diri.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">1. Data Diri</span>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-3 p-2.5 bg-blue-600 text-white rounded-xl shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-bold shrink-0">2</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-blue-200 uppercase">Aktif Saat Ini</span>
+                <span class="block text-xs font-bold truncate">2. Data Orang Tua</span>
+              </div>
+            </div>
+
+            <a href="nilai-prestasi.html" class="flex items-center gap-3 p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Langkah 3</span>
+                <span class="block text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Nilai & Prestasi</span>
+              </div>
+            </a>
+
+            <a href="unggah-dokumen.html" class="flex items-center gap-3 p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Langkah 4</span>
+                <span class="block text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Unggah Dokumen</span>
+              </div>
+            </a>
+
+            <a href="pilihan-sekolah-jalur.html" class="flex items-center gap-3 p-2.5 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">5</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Langkah 5</span>
+                <span class="block text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Pilihan & Konfirmasi</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- TAB NAVIGASI PERAN ORANG TUA / WALI -->
+        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+          <button type="button" onclick="switchOrtuTab('ayah')" id="tab-btn-ayah" class="ortu-tab active px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition">
+            <i class="fa-solid fa-person text-sm"></i>
+            <span>Data Ayah Kandung</span>
+          </button>
+          <button type="button" onclick="switchOrtuTab('ibu')" id="tab-btn-ibu" class="ortu-tab px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-person-dress text-sm"></i>
+            <span>Data Ibu Kandung</span>
+          </button>
+          <button type="button" onclick="switchOrtuTab('wali')" id="tab-btn-wali" class="ortu-tab px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-user-shield text-sm"></i>
+            <span>Data Wali (Opsional)</span>
+          </button>
+        </div>
+
+        <!-- ================= KONTEN 1: DATA AYAH KANDUNG ================= -->
+        <div id="tab-content-ayah" class="space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Identitas Ayah Kandung</h3>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Status Keberadaan:</span>
+                <label class="flex items-center gap-1.5 text-xs text-slate-800 dark:text-slate-200 cursor-pointer">
+                  <input type="radio" name="status_ayah" checked class="text-blue-600">
+                  <span>Masih Hidup</span>
+                </label>
+                <label class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
+                  <input type="radio" name="status_ayah" class="text-blue-600">
+                  <span>Meninggal Dunia</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">NIK Ayah Kandung (16 Digit)</label>
+                <div class="relative">
+                  <input type="text" id="nikAyah" value="3174051004780002" maxlength="16" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                  <span class="absolute right-3 top-2.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
+                    Sesuai KK
+                  </span>
+                </div>
+                <p id="error-nikAyah" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap Ayah Sesuai KK</label>
+                <input type="text" id="namaAyah" data-student-parent value="BAMBANG PRATAMA, S.T." class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                <p id="error-namaAyah" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tempat Lahir</label>
+                <input type="text" id="tempatLahirAyah" value="Semarang" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                <p id="error-tempatLahirAyah" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tanggal Lahir</label>
+                <div class="relative flex items-center">
+                  <input type="date" id="tglLahirAyah" value="1978-04-10" class="w-full px-3.5 py-2.5 pr-10 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none cursor-pointer">
+                  <button type="button" onclick="const el = document.getElementById('tglLahirAyah'); if (el.showPicker) { el.showPicker(); } else { el.focus(); }" class="absolute right-3 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition" title="Buka Kalender Tanggal">
+                    <i class="fa-regular fa-calendar-days text-sm"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Pendidikan Terakhir</label>
+                <select class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                  <option selected>S1 / D4 Sederajat</option>
+                  <option>SMA / SMK Sederajat</option>
+                  <option>D3 Sederajat</option>
+                  <option>S2 / S3</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Pekerjaan / Profesi</label>
+                <select class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                  <option selected>Karyawan Swasta</option>
+                  <option>PNS / TNI / POLRI</option>
+                  <option>Wiraswasta / Pengusaha</option>
+                  <option>Buruh Harian Lepas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Rentang Penghasilan Bulanan</label>
+                <select class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                  <option selected>Rp 5.000.000 - Rp 10.000.000</option>
+                  <option>&lt; Rp 1.000.000</option>
+                  <option>Rp 1.000.000 - Rp 3.000.000</option>
+                  <option>Rp 3.000.000 - Rp 5.000.000</option>
+                  <option>&gt; Rp 10.000.000</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">No. Handphone / WhatsApp Ayah</label>
+                <input type="text" id="phoneAyah" value="081311223344" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                <p id="error-phoneAyah" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= KONTEN 2: DATA IBU KANDUNG ================= -->
+        <div id="tab-content-ibu" class="hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Identitas Ibu Kandung</h3>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Status Keberadaan:</span>
+                <label class="flex items-center gap-1.5 text-xs text-slate-800 dark:text-slate-200 cursor-pointer">
+                  <input type="radio" name="status_ibu" checked class="text-blue-600">
+                  <span>Masih Hidup</span>
+                </label>
+                <label class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
+                  <input type="radio" name="status_ibu" class="text-blue-600">
+                  <span>Meninggal Dunia</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">NIK Ibu Kandung (16 Digit)</label>
+                <input type="text" id="nikIbu" value="3174055208800004" maxlength="16" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                <p id="error-nikIbu" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap Ibu Sesuai KK</label>
+                <input type="text" id="namaIbu" value="SITI NURHALIZA, S.Pd." class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                <p id="error-namaIbu" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tempat Lahir</label>
+                <input type="text" id="tempatLahirIbu" value="Bandung" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                <p id="error-tempatLahirIbu" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tanggal Lahir</label>
+                <div class="relative flex items-center">
+                  <input type="date" id="tglLahirIbu" value="1980-08-12" class="w-full px-3.5 py-2.5 pr-10 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none cursor-pointer">
+                  <button type="button" onclick="const el = document.getElementById('tglLahirIbu'); if (el.showPicker) { el.showPicker(); } else { el.focus(); }" class="absolute right-3 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition" title="Buka Kalender Tanggal">
+                    <i class="fa-regular fa-calendar-days text-sm"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Pendidikan Terakhir</label>
+                <select class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                  <option selected>S1 / D4 Sederajat</option>
+                  <option>SMA / SMK Sederajat</option>
+                  <option>D3 Sederajat</option>
+                  <option>S2 / S3</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Pekerjaan</label>
+                <select class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                  <option selected>Guru / Tenaga Pendidik</option>
+                  <option>Ibu Rumah Tangga</option>
+                  <option>PNS / TNI / POLRI</option>
+                  <option>Wiraswasta</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Penghasilan Bulanan</label>
+                <select class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                  <option selected>Rp 3.000.000 - Rp 5.000.000</option>
+                  <option>Tidak Berpenghasilan</option>
+                  <option>Rp 1.000.000 - Rp 3.000.000</option>
+                  <option>&gt; Rp 5.000.000</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">No. WhatsApp Ibu</label>
+                <input type="text" id="phoneIbu" value="081244556677" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none">
+                <p id="error-phoneIbu" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= KONTEN 3: DATA WALI (OPSIONAL) ================= -->
+        <div id="tab-content-wali" class="hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
+            <div class="p-3 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 rounded-xl text-xs text-blue-800 dark:text-blue-300">
+              <i class="fa-solid fa-circle-info mr-1.5 text-blue-600 dark:text-blue-400"></i>
+              Bagian ini hanya diisi apabila calon peserta didik tinggal bersama wali resmi atau orang tua telah meninggal dunia.
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Lengkap Wali</label>
+                <input type="text" id="namaWali" placeholder="Kosongkan jika tinggal bersama orang tua" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                <p id="error-namaWali" class="text-[11px] text-rose-500 font-semibold mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Hubungan Keluarga</label>
+                <select class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none">
+                  <option>Kakek / Nenek</option>
+                  <option>Paman / Bibi</option>
+                  <option>Kakak Kandung</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRAM JAMINAN BANTUAN SOSIAL & AFIRMASI -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Program Jaminan Bantuan Sosial & Afirmasi</h3>
+                <p class="text-xs text-slate-400 dark:text-slate-500">Verifikasi kelayakan untuk kuota seleksi Jalur Afirmasi Ekonomi.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800/60">
+              <i class="fa-solid fa-check mr-1"></i> Terhubung DTKS Kemensos
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <label class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
+              <input type="checkbox" class="text-blue-600 rounded">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Kartu Indonesia Pintar (KIP)</span>
+            </label>
+            <label class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
+              <input type="checkbox" class="text-blue-600 rounded">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Program Keluarga Harapan (PKH)</span>
+            </label>
+            <label class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
+              <input type="checkbox" class="text-blue-600 rounded">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Kartu Jakarta Pintar (KJP Plus)</span>
+            </label>
+            <label class="p-3 rounded-xl border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/50 flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="text-blue-600 rounded">
+              <span class="text-xs font-bold text-slate-900 dark:text-white">Bukan Penerima Bantuan</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- FOOTER AKSI FORM DATA ORANG TUA -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 transition-colors">
+          <a href="data-diri.html" class="w-full sm:w-auto px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali ke Data Diri</span>
+          </a>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button type="button" onclick="saveDraft()" class="w-full sm:w-auto px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-floppy-disk"></i>
+              <span>Simpan Draf</span>
+            </button>
+            <button type="button" onclick="saveDraft(); showToast('Data Orang Tua Berhasil Disimpan & Tersinkronisasi! Melanjutkan ke Nilai & Prestasi...', 'success'); setTimeout(() => { window.location.href='nilai-prestasi.html'; }, 500);" class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center justify-center gap-2">
+              <span>Simpan & Lanjut ke Nilai & Prestasi</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Script JS lokal -->
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    function setupOrtuValidation() {
+      // Helper untuk validasi teks (hanya huruf & spasi)
+      function attachTextValidation(inputId, errorId, fieldName) {
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(errorId);
+        if (!input) return;
+
+        input.addEventListener('input', function() {
+          if (/[^a-zA-Z\s.,'-]/.test(this.value)) {
+            this.value = this.value.replace(/[^a-zA-Z\s.,'-]/g, '');
+            this.classList.add('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+            if (error) {
+              error.innerHTML = `<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ${fieldName} hanya boleh berupa huruf dan spasi.`;
+              error.classList.remove('hidden');
+            }
+          } else {
+            this.classList.remove('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+            if (error) {
+              error.textContent = '';
+              error.classList.add('hidden');
+            }
+          }
+        });
+      }
+
+      // Helper untuk validasi angka murni (NIK, Telepon)
+      function attachDigitValidation(inputId, errorId, fieldName, exactLen = null) {
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(errorId);
+        if (!input) return;
+
+        input.addEventListener('input', function() {
+          if (/\D/.test(this.value)) {
+            this.value = this.value.replace(/\D/g, '');
+            this.classList.add('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+            if (error) {
+              error.innerHTML = `<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ${fieldName} hanya boleh berisi angka.`;
+              error.classList.remove('hidden');
+            }
+          } else {
+            this.classList.remove('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+            if (error) {
+              error.textContent = '';
+              error.classList.add('hidden');
+            }
+          }
+        });
+
+        if (exactLen) {
+          input.addEventListener('blur', function() {
+            if (this.value && this.value.length !== exactLen) {
+              this.classList.add('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+              if (error) {
+                error.innerHTML = `<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ${fieldName} harus tepat ${exactLen} digit.`;
+                error.classList.remove('hidden');
+              }
+            }
+          });
+        }
+      }
+
+      // Pasang validasi ke seluruh input
+      attachDigitValidation('nikAyah', 'error-nikAyah', 'NIK Ayah', 16);
+      attachTextValidation('namaAyah', 'error-namaAyah', 'Nama Ayah');
+      attachTextValidation('tempatLahirAyah', 'error-tempatLahirAyah', 'Tempat Lahir Ayah');
+      attachDigitValidation('phoneAyah', 'error-phoneAyah', 'Nomor WhatsApp Ayah');
+
+      attachDigitValidation('nikIbu', 'error-nikIbu', 'NIK Ibu', 16);
+      attachTextValidation('namaIbu', 'error-namaIbu', 'Nama Ibu');
+      attachTextValidation('tempatLahirIbu', 'error-tempatLahirIbu', 'Tempat Lahir Ibu');
+      attachDigitValidation('phoneIbu', 'error-phoneIbu', 'Nomor WhatsApp Ibu');
+
+      attachTextValidation('namaWali', 'error-namaWali', 'Nama Wali');
+    }
+
+    document.addEventListener('DOMContentLoaded', setupOrtuValidation);
+  </script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cetak Bukti Pendaftaran - PPDB Online TA 2025/2026</title>
+
+  <!-- Font Google: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Custom CSS lokal -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <style>
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      header, aside, #sidebar, #sidebar-overlay, .no-print, .theme-toggle-btn {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .print-canvas {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+    .a4-paper-shadow {
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-['Plus_Jakarta_Sans'] antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOPBAR HEADER (NO PRINT) ================= -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors no-print">
+    <div class="px-4 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- Brand & Info Wilayah -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight leading-none">PPDB Online TA 2025/2026</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 rounded-full">
+              DKI Jakarta • Jenjang SMA
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">Dinas Pendidikan Provinsi DKI Jakarta</p>
+        </div>
+      </div>
+
+      <!-- NISN, Bantuan & Profil Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <i class="fa-regular fa-id-badge text-blue-600 dark:text-blue-400"></i>
+          <span>Identitas: NISN: <strong data-student-nisn>0084921049</strong></span>
+        </div>
+
+        <a href="#bantuan" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">
+          <i class="fa-regular fa-circle-question text-slate-400"></i>
+          <span>Bantuan Teknis</span>
+        </a>
+
+        <button aria-label="Notifikasi" class="relative p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button data-theme-toggle data-icon-family="fa" type="button" class="theme-toggle-btn">
+          <i class="theme-icon fa-solid fa-sun text-xs"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" 
+               alt="Muhammad Rizky Pratama" 
+               class="w-9 h-9 rounded-full object-cover border-2 border-blue-600/30">
+          <div class="hidden sm:block text-left">
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight" data-session-name data-student-name>Muhammad Rizky Pratama</p>
+            <p class="text-[11px] font-medium text-blue-600 dark:text-blue-400" data-session-role>Calon Peserta Didik</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= CONTAINER UTAMA ================= -->
+  <div class="max-w-[1600px] mx-auto flex flex-1 w-full min-h-[calc(100vh-72px)]">
+
+    <!-- Overlay Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-20 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+    <!-- ================= SIDEBAR NAVIGASI (NO PRINT) ================= -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 overflow-y-auto no-print">
+      <div>
+        <!-- Judul Portal & Card Progres 100% -->
+        <div class="mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-900 dark:text-white">Portal PPDB Online</p>
+          <p class="text-[11px] text-slate-400 mb-3">Calon Siswa Baru</p>
+
+          <div class="p-3 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl space-y-1.5">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="font-bold text-emerald-800 dark:text-emerald-300">Pendaftaran Lengkap</span>
+              <span class="font-extrabold text-emerald-600 dark:text-emerald-400">100%</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-emerald-500 h-full w-[100%]"></div>
+            </div>
+            <p class="text-[10px] text-emerald-700 dark:text-emerald-400 pt-0.5 flex items-center gap-1">
+              <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i>
+              <span>Bukti pendaftaran terbit</span>
+            </p>
+          </div>
+        </div>
+
+        <nav class="space-y-1">
+          <!-- 1. Dashboard -->
+          <a href="dashboard-siswa.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-table-columns text-sm"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <!-- 2. Data Diri -->
+          <a href="data-diri.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-regular fa-user text-sm"></i>
+              <span>Data Diri</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 3. Data Orang Tua -->
+          <a href="data-ortu.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-users text-sm"></i>
+              <span>Data Orang Tua</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 4. Nilai & Prestasi -->
+          <a href="nilai-prestasi.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-award text-sm"></i>
+              <span>Nilai & Prestasi</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 5. Unggah Dokumen -->
+          <a href="unggah-dokumen.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+              <span>Unggah Dokumen</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 6. Pilihan Sekolah & Jalur -->
+          <a href="pilihan-sekolah-jalur.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-school text-sm"></i>
+              <span>Pilihan Sekolah & Jalur</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 7. Status Verifikasi -->
+          <a href="status-verifikasi.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-shield-halved text-sm"></i>
+              <span>Status Verifikasi</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 8. Cetak Bukti (Aktif Saat Ini) -->
+          <a href="cetak-bukti.html" class="sidebar-item active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-print text-sm"></i>
+              <span>Cetak Bukti Pendaftaran</span>
+            </div>
+            <span class="px-2 py-0.5 bg-white text-blue-600 text-[10px] font-extrabold rounded">Aktif</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menu Footer Sidebar -->
+      <div class="pt-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-2 text-slate-500 dark:text-slate-400 text-xs mt-auto shrink-0">
+        <a href="#" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-regular fa-file-pdf"></i>
+          <span>Panduan Pendaftaran</span>
+        </a>
+        <a href="#bantuan" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-headset"></i>
+          <span>Pusat Bantuan</span>
+        </a>
+        <a href="../index.html" onclick="logout(); return false;" class="flex items-center gap-2 px-2 py-1.5 text-rose-600 hover:text-rose-700 transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Keluar Akun</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ================= AREA KONTEN ================= -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-36 overflow-y-auto">
+      <div class="space-y-6 max-w-5xl mx-auto">
+        
+        <!-- Breadcrumb & Header Title (No Print) -->
+        <div class="no-print space-y-2">
+          <nav class="text-xs text-slate-400 flex items-center gap-1.5">
+            <a href="dashboard-siswa.html" class="hover:text-slate-600 dark:hover:text-slate-300">Beranda</a>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            <a href="status-verifikasi.html" class="hover:text-slate-600 dark:hover:text-slate-300">Status & Hasil</a>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            <span class="text-blue-600 dark:text-blue-400 font-semibold">Cetak Bukti Pendaftaran</span>
+          </nav>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Cetak Tanda Bukti Pendaftaran PPDB Online TA 2025/2026
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 max-w-3xl mt-1">
+                Simpan dan cetak dokumen resmi ini sebagai bukti sah keikutsertaan seleksi serta syarat daftar ulang di SMA tujuan.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start md:self-auto">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                Dokumen Resmi Ber-Barcode Digital Sah
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTION TOOLBAR (No Print) -->
+        <div class="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 shadow-md transition active:scale-95">
+              <i class="fa-solid fa-print"></i>
+              <span>Cetak Sekarang (Print PDF)</span>
+            </button>
+            <button onclick="showToast('Mengunduh berkas Tanda Bukti Pendaftaran format PDF Resmi...', 'info')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+              <i class="fa-solid fa-file-arrow-down text-blue-600 dark:text-blue-400"></i>
+              <span>Unduh Berkas PDF</span>
+            </button>
+            <button onclick="showToast('Salinan tanda bukti pendaftaran telah dikirim ke email siswa!', 'success')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">
+              <i class="fa-regular fa-envelope"></i>
+              <span>Kirim ke Email</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
+            <i class="fa-solid fa-lock text-emerald-500"></i>
+            <span>Terenkripsi SHA-256</span>
+          </div>
+        </div>
+
+        <!-- ================= LEMBAR FORMAL A4 PPDB RESMI ================= -->
+        <div class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl a4-paper-shadow p-6 sm:p-10 md:p-12 relative overflow-hidden print-canvas">
+          
+          <!-- KOP SURAT RESMI PEMERINTAH PROVINSI DKI JAKARTA -->
+          <div class="border-b-4 border-double border-slate-900 dark:border-slate-100 pb-5 mb-6 text-center">
+            <div class="flex items-center justify-between gap-4">
+              
+              <!-- Lambang Jaya Raya DKI -->
+              <div class="w-18 h-18 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center p-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <div class="text-center">
+                  <i class="fa-solid fa-building-columns text-2xl sm:text-3xl text-blue-600 dark:text-blue-400"></i>
+                  <span class="block text-[8px] font-extrabold tracking-tight text-slate-700 dark:text-slate-300 mt-0.5">JAYA RAYA</span>
+                </div>
+              </div>
+
+              <!-- Teks Kop -->
+              <div class="flex-1">
+                <h2 class="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
+                  PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA
+                </h2>
+                <h3 class="text-sm sm:text-base font-extrabold text-blue-600 dark:text-blue-400 uppercase mt-0.5">
+                  DINAS PENDIDIKAN
+                </h3>
+                <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 font-medium">
+                  Pusat Pelayanan Pendanaan Personal dan Operasional Pendidikan (P4OP)
+                </p>
+                <p class="text-[10px] text-slate-400 mt-0.5">
+                  Jalan Jenderal Gatot Subroto Kav. 40-41, Kuningan Barat, Mampang Prapatan, Jakarta Selatan 12710
+                </p>
+                <div class="mt-2 inline-block px-3 py-0.5 bg-blue-50 dark:bg-blue-950/60 rounded text-blue-700 dark:text-blue-300 font-bold text-[10px] tracking-wider border border-blue-200 dark:border-blue-800/60">
+                  PENERIMAAN PESERTA DIDIK BARU (PPDB) TAHUN AJARAN 2025 / 2026
+                </div>
+              </div>
+
+              <!-- Lambang Tut Wuri Handayani -->
+              <div class="w-18 h-18 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center p-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <div class="text-center">
+                  <i class="fa-solid fa-graduation-cap text-2xl sm:text-3xl text-amber-500"></i>
+                  <span class="block text-[8px] font-extrabold tracking-tight text-slate-700 dark:text-slate-300 mt-0.5">TUT WURI</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- JUDUL TANDA BUKTI & QR CODE -->
+          <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-blue-600 text-white font-extrabold text-[10px] uppercase tracking-wider inline-block mb-1">
+                Dokumen Resmi / Tanda Bukti Sah
+              </span>
+              <h4 id="print-header-jalur-title" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                TANDA BUKTI PENDAFTARAN JALUR ZONASI DOMISILI
+              </h4>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400 mt-1">
+                <span>No. Registrasi: <strong class="text-blue-600 dark:text-blue-400 font-mono font-bold" data-student-reg>PPDB-2025-08492194</strong></span>
+                <span>•</span>
+                <span>Hash Keamanan: <strong class="font-mono text-slate-500">8F2A-91BC-77E0-DISDIK</strong></span>
+              </div>
+            </div>
+
+            <!-- QR Code Box -->
+            <div class="flex items-center gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
+              <div class="w-14 h-14 bg-slate-100 dark:bg-slate-800 flex items-center justify-center rounded text-slate-800 dark:text-slate-200 text-2xl">
+                <i class="fa-solid fa-qrcode"></i>
+              </div>
+              <div class="text-[10px] leading-tight text-slate-500 dark:text-slate-400 max-w-[130px]">
+                <strong class="text-slate-800 dark:text-slate-200 block mb-0.5">Verifikasi Digital</strong>
+                Pindai QR untuk validasi keabsahan di portal resmi Disdik DKI.
+              </div>
+            </div>
+          </div>
+
+          <!-- BAGIAN I: DATA CALON PESERTA DIDIK -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3">
+              <i class="fa-solid fa-user-check text-blue-600 text-sm"></i>
+              <h5 class="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
+                I. IDENTITAS CALON PESERTA DIDIK
+              </h5>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-xs">
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">NISN</span>
+                <span class="font-mono font-bold text-slate-900 dark:text-white">: <span data-student-nisn>0084921049</span></span>
+              </div>
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">NIK Calon Siswa</span>
+                <span class="font-mono font-medium text-slate-900 dark:text-white">: <span data-student-nik>3174051203080003</span></span>
+              </div>
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">Nama Lengkap</span>
+                <span class="font-extrabold text-blue-600 dark:text-blue-400 uppercase">: <span data-student-name>MUHAMMAD RIZKY PRATAMA</span></span>
+              </div>
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">Jenis Kelamin / Agama</span>
+                <span class="font-medium text-slate-800 dark:text-slate-200">: <span data-student-gender-religion>Laki-laki / Islam</span></span>
+              </div>
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">Tempat, Tanggal Lahir</span>
+                <span class="font-medium text-slate-800 dark:text-slate-200">: <span data-student-ttl>JAKARTA, 03 Desember 2008</span></span>
+              </div>
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">Sekolah Asal</span>
+                <span class="font-medium text-slate-800 dark:text-slate-200">: <span data-student-school>SMP NEGERI 1 JAKARTA (NPSN: 20100194)</span></span>
+              </div>
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">Nama Orang Tua / Wali</span>
+                <span class="font-medium text-slate-800 dark:text-slate-200 uppercase">: <span data-student-parent>BAMBANG PRATAMA HENDARTO</span></span>
+              </div>
+              <div class="flex items-baseline border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 text-slate-400">Titik Koordinat Domisili</span>
+                <span class="font-mono text-slate-800 dark:text-slate-200">: <span data-student-coords>-6.178392, 106.867201 (Akurat)</span></span>
+              </div>
+              <div class="md:col-span-2 flex items-start border-b border-dashed border-slate-200 dark:border-slate-800 pb-1.5">
+                <span class="w-44 shrink-0 text-slate-400">Alamat Kartu Keluarga</span>
+                <span class="font-medium text-slate-800 dark:text-slate-200">: <span data-student-address>Jl. Cempaka Putih Tengah XXVI No. 14, RT 008 / RW 005, Kel. Cempaka Putih Timur, Kec. Cempaka Putih, Kota Jakarta Pusat, DKI Jakarta 10510</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BAGIAN II: PILIHAN SEKOLAH & JALUR -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3">
+              <i class="fa-solid fa-school text-blue-600 text-sm"></i>
+              <h5 id="print-section-jalur-title" class="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
+                II. PILIHAN SEKOLAH & URUTAN PRIORITAS (JALUR ZONASI DOMISILI)
+              </h5>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">
+                  <tr>
+                    <th class="py-2.5 px-4 text-center w-16">Prioritas</th>
+                    <th class="py-2.5 px-4">Nama Satuan Pendidikan Tujuan</th>
+                    <th class="py-2.5 px-4 w-32">Jarak Udara</th>
+                    <th class="py-2.5 px-4 w-36">Jalur Pendaftaran</th>
+                    <th class="py-2.5 px-4 text-center w-32">Status Pilihan</th>
+                  </tr>
+                </thead>
+                <tbody id="print-tbody-schools" class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr class="bg-blue-50/20 dark:bg-blue-950/20">
+                    <td class="py-2.5 px-4 font-extrabold text-center text-blue-600">1</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-900 dark:text-white">
+                      SMAN 8 JAKARTA
+                      <span class="block text-[11px] font-normal text-slate-400">Bukit Duri, Kec. Tebet, Kota Jakarta Selatan (Akreditasi A)</span>
+                    </td>
+                    <td class="py-2.5 px-4 font-mono font-bold text-blue-600">850 meter</td>
+                    <td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">Zonasi Reguler</td>
+                    <td class="py-2.5 px-4 text-center">
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+                        Pilihan Utama
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-bold text-center text-slate-400">2</td>
+                    <td class="py-2.5 px-4 font-semibold text-slate-800 dark:text-slate-200">
+                      SMAN 26 JAKARTA
+                      <span class="block text-[11px] font-normal text-slate-400">Jl. Tebet Barat IV, Jakarta Selatan (Akreditasi A)</span>
+                    </td>
+                    <td class="py-2.5 px-4 font-mono text-slate-600 dark:text-slate-300">1.400 meter</td>
+                    <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Zonasi Reguler</td>
+                    <td class="py-2.5 px-4 text-center">
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">
+                        Cadangan 1
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-4 font-bold text-center text-slate-400">3</td>
+                    <td class="py-2.5 px-4 font-semibold text-slate-800 dark:text-slate-200">
+                      SMAN 3 JAKARTA
+                      <span class="block text-[11px] font-normal text-slate-400">Jl. Setiabudi II, Setiabudi, Jakarta Selatan (Akreditasi A)</span>
+                    </td>
+                    <td class="py-2.5 px-4 font-mono text-slate-600 dark:text-slate-300">2.100 meter</td>
+                    <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">Zonasi Reguler</td>
+                    <td class="py-2.5 px-4 text-center">
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">
+                        Cadangan 2
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BAGIAN III: RINGKASAN AKADEMIK & BOBOT -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 mb-3">
+              <i class="fa-solid fa-award text-blue-600 text-sm"></i>
+              <h5 class="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
+                III. RINGKASAN NILAI RAPOR & POIN PRESTASI PENDUKUNG
+              </h5>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-xl">
+                <span class="text-slate-400 block text-[10px] mb-1">Rata-rata Rapor (Smt 1-5)</span>
+                <span class="text-lg font-mono font-extrabold text-blue-600 dark:text-blue-400">88.65</span>
+                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-0.5">Tervalidasi e-Rapor Pusdatin</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-xl">
+                <span class="text-slate-400 block text-[10px] mb-1">Skor Bobot Prestasi</span>
+                <span class="text-lg font-mono font-extrabold text-amber-600 dark:text-amber-400">+23 Poin</span>
+                <span class="text-[10px] text-slate-500 block mt-0.5">OSN Matematika & Debat Bahasa</span>
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-xl">
+                <span class="text-slate-400 block text-[10px] mb-1">Akreditasi Sekolah Asal</span>
+                <span class="text-lg font-mono font-extrabold text-slate-800 dark:text-slate-200">Unggul (A)</span>
+                <span class="text-[10px] text-slate-500 block mt-0.5">SMP Negeri 1 Jakarta</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEMBAR PERNYATAAN & TANDA TANGAN -->
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-4 mb-6">
+            <p class="text-[11px] text-slate-600 dark:text-slate-400 text-justify leading-relaxed mb-6 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              "Saya yang bertanda tangan di bawah ini menyatakan bahwa seluruh data yang diisikan dalam sistem PPDB Online TA 2025/2026 adalah benar, sah, dan dapat dipertanggungjawabkan sesuai peraturan perundang-undangan. Apabila di kemudian hari terbukti melakukan pemalsuan data dokumen, saya bersedia menerima sanksi pembatalan kelulusan dan diproses secara hukum."
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-end justify-between gap-6 px-2 text-xs">
+              
+              <!-- Tanda Tangan Calon Siswa -->
+              <div class="text-center w-full sm:w-64">
+                <p class="text-slate-400 mb-1 text-[11px]">Mengetahui Orang Tua / Calon Siswa,</p>
+                <div class="h-20 flex items-center justify-center relative border border-dashed border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800">
+                  <span class="font-serif italic text-blue-600 dark:text-blue-400 text-lg font-bold -rotate-3 select-none" data-student-name>
+                    Muhammad Rizky Pratama
+                  </span>
+                </div>
+                <p class="font-extrabold text-slate-900 dark:text-white mt-1.5 border-t border-slate-300 dark:border-slate-700 pt-0.5 uppercase" data-student-name>
+                  MUHAMMAD RIZKY PRATAMA
+                </p>
+                <p class="text-[10px] text-slate-400">Calon Siswa Baru</p>
+              </div>
+
+              <!-- Tanda Tangan Panitia Disdik DKI -->
+              <div class="text-center w-full sm:w-72">
+                <p class="text-slate-700 dark:text-slate-300 mb-1 text-[11px]">Jakarta, 15 Juni 2025</p>
+                <p class="text-slate-400 mb-1 text-[11px]">Panitia Pelaksana PPDB Online DKI Jakarta,</p>
+                <div class="h-20 flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/70 p-2">
+                  <div class="w-10 h-10 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-blue-600 shrink-0 text-xl">
+                    <i class="fa-solid fa-stamp"></i>
+                  </div>
+                  <div class="text-left text-[9px] leading-tight text-slate-500">
+                    <span class="font-bold text-blue-600 block text-[10px]">BSrE - BSSN Certified</span>
+                    Ditandatangani secara elektronik resmi oleh Balai Sertifikasi Disdik DKI.
+                    <span class="font-mono block text-slate-400 mt-0.5">ID: 2025-DISDIK-08492</span>
+                  </div>
+                </div>
+                <p class="font-extrabold text-slate-900 dark:text-white mt-1.5 border-t border-slate-300 dark:border-slate-700 pt-0.5 uppercase">
+                  Drs. H. Purwosusilo, M.Pd.
+                </p>
+                <p class="text-[10px] text-slate-400">NIP. 196803121994121002</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- KETENTUAN PENTING SISWA -->
+          <div class="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl p-4 text-xs text-amber-950 dark:text-amber-200">
+            <div class="flex items-center gap-2 font-bold text-amber-900 dark:text-amber-300 mb-1.5">
+              <i class="fa-solid fa-circle-exclamation text-amber-600"></i>
+              <span>PETUNJUK & KETENTUAN PENTING BAGI CALON SISWA:</span>
+            </div>
+            <ol class="list-decimal pl-5 space-y-1 text-[11px] leading-relaxed text-amber-900/90 dark:text-amber-300/90">
+              <li><strong>Wajib Disimpan:</strong> Cetak lembar bukti pendaftaran ini minimal 2 (dua) rangkap dan simpan salinan digitalnya dalam bentuk file PDF.</li>
+              <li><strong>Lapor Diri Daring:</strong> Calon siswa yang dinyatakan diterima wajib melakukan lapor diri daring di portal PPDB pada <strong>24 - 26 Juni 2025</strong>.</li>
+              <li><strong>Verifikasi Dokumen Fisik:</strong> Bawa berkas asli Bukti Pendaftaran, KK, Rapor Asli, dan Akta Kelahiran saat jadwal lapor diri di sekolah penerima.</li>
+              <li><strong>Sanksi Gugur:</strong> Siswa yang tidak melakukan lapor diri sesuai jadwal dianggap <strong>GUGUR HAKNYA</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Timestamp Footer -->
+          <div class="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-[10px] text-slate-400 font-mono">
+            <span>Dicetak melalui Portal Resmi PPDB DKI Jakarta: https://ppdb.jakarta.go.id</span>
+            <span>Waktu: 15/06/2025 10:42:18 WIB | IP: 180.252.164.21</span>
+          </div>
+
+        </div>
+
+        <!-- HELPDESK BAR (No Print) -->
+        <div class="no-print flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-headset text-lg"></i>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-slate-900 dark:text-white">Mengalami kendala saat mencetak atau data tidak sesuai?</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Hubungi Helpdesk PPDB DKI via WhatsApp Call Center 0812-3000-8492 atau Posko Disdik Wilayah.</p>
+            </div>
+          </div>
+          <a href="#bantuan" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-blue-600 dark:text-blue-400 text-xs font-bold transition shrink-0">
+            Buka Bantuan
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      syncBuktiData();
+    });
+
+    function syncBuktiData() {
+      try {
+        const saved = localStorage.getItem('ppdb_pilihan_sekolah');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          const jalurNama = parsed.jalur ? (parsed.jalur.charAt(0).toUpperCase() + parsed.jalur.slice(1)) : 'Zonasi';
+          
+          // Update Header Jalur
+          const headerJalur = document.getElementById('print-header-jalur-title');
+          if (headerJalur) {
+            headerJalur.innerText = `TANDA BUKTI PENDAFTARAN JALUR ${jalurNama.toUpperCase()} DOMISILI`;
+          }
+
+          const sectionJalur = document.getElementById('print-section-jalur-title');
+          if (sectionJalur) {
+            sectionJalur.innerText = `II. PILIHAN SEKOLAH & URUTAN PRIORITAS (JALUR ${jalurNama.toUpperCase()} DOMISILI)`;
+          }
+
+          // Update Tabel Sekolah
+          const tbody = document.getElementById('print-tbody-schools');
+          if (tbody && Array.isArray(parsed.pilihan) && parsed.pilihan.length > 0) {
+            let rowsHtml = '';
+            parsed.pilihan.forEach((s, idx) => {
+              const isFirst = idx === 0;
+              const statusTag = isFirst 
+                ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">Pilihan Utama</span>'
+                : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">Cadangan ${idx}</span>`;
+
+              const bgClass = isFirst ? 'bg-blue-50/20 dark:bg-blue-950/20' : '';
+              const prioColor = isFirst ? 'text-blue-600 font-extrabold' : 'text-slate-400 font-bold';
+              const nameColor = isFirst ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-800 dark:text-slate-200 font-semibold';
+              const distColor = isFirst ? 'font-mono font-bold text-blue-600' : 'font-mono text-slate-600 dark:text-slate-300';
+
+              rowsHtml += `
+                <tr class="${bgClass}">
+                  <td class="py-2.5 px-4 text-center ${prioColor}">${idx + 1}</td>
+                  <td class="py-2.5 px-4 ${nameColor}">
+                    ${s.nama.toUpperCase()}
+                    <span class="block text-[11px] font-normal text-slate-400">${s.alamat || 'Kota Jakarta'} (Akreditasi ${s.akreditasi || 'A'})</span>
+                  </td>
+                  <td class="py-2.5 px-4 ${distColor}">${s.jarakTeks || s.jarakMeter + ' meter'}</td>
+                  <td class="py-2.5 px-4 text-slate-700 dark:text-slate-300">${jalurNama} Reguler</td>
+                  <td class="py-2.5 px-4 text-center">${statusTag}</td>
+                </tr>
+              `;
+            });
+            tbody.innerHTML = rowsHtml;
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal sinkronisasi data cetak bukti:', e);
+      }
+    }
+  </script>
+</body>
+</html>

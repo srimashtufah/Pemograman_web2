@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Nilai Rapor & Prestasi Kejuaraan - PPDB Online TA 2025/2026</title>
+
+  <!-- Font Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Custom CSS lokal -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-['Plus_Jakarta_Sans'] antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOPBAR NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="px-4 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- Brand & Info Wilayah -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight leading-none">PPDB Online TA 2025/2026</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 rounded-full">
+              DKI Jakarta • Jenjang SMA
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">Dinas Pendidikan Provinsi DKI Jakarta</p>
+        </div>
+      </div>
+
+      <!-- Identitas NISN, Bantuan & Profil Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <i class="fa-regular fa-id-badge text-blue-600 dark:text-blue-400"></i>
+          <span>NISN: <strong data-student-nisn>0084921049</strong></span>
+        </div>
+
+        <a href="#bantuan" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">
+          <i class="fa-regular fa-circle-question text-slate-400"></i>
+          <span>Bantuan Teknis</span>
+        </a>
+
+        <button aria-label="Notifikasi" class="relative p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+        </button>
+
+        <button data-theme-toggle data-icon-family="fa" type="button" class="theme-toggle-btn">
+          <i class="theme-icon fa-solid fa-sun text-xs"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" 
+               alt="Muhammad Rizky Pratama" 
+               class="w-9 h-9 rounded-full object-cover border-2 border-blue-600/30">
+          <div class="hidden sm:block text-left">
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight" data-session-name data-student-name>Muhammad Rizky Pratama</p>
+            <p class="text-[11px] font-medium text-blue-600 dark:text-blue-400" data-session-role>Calon Peserta Didik</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= CONTAINER UTAMA ================= -->
+  <div class="max-w-[1600px] mx-auto flex flex-1 w-full min-h-[calc(100vh-72px)]">
+
+    <!-- Overlay Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-20 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+    <!-- ================= SIDEBAR NAVIGASI ================= -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 overflow-y-auto">
+      <div>
+        <!-- Judul Portal & Card Progres 60% -->
+        <div class="mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-900 dark:text-white">Portal PPDB Online</p>
+          <p class="text-[11px] text-slate-400 dark:text-slate-500 mb-3">Calon Siswa Baru</p>
+
+          <div class="p-3 bg-blue-50/60 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 rounded-xl space-y-1.5">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="font-bold text-slate-700 dark:text-slate-300">Progres Pendaftaran</span>
+              <span class="font-extrabold text-blue-600 dark:text-blue-400">60%</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-full w-[60%]"></div>
+            </div>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 pt-0.5 flex items-center gap-1">
+              <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i>
+              <span>3 dari 5 tahapan dasar terisi</span>
+            </p>
+          </div>
+        </div>
+
+        <nav class="space-y-1">
+          <!-- 1. Dashboard -->
+          <a href="dashboard-siswa.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-table-columns text-sm"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <!-- 2. Data Diri (Selesai) -->
+          <a href="data-diri.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-regular fa-user text-sm"></i>
+              <span>Data Diri</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 3. Data Orang Tua (Selesai) -->
+          <a href="data-ortu.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-users text-sm"></i>
+              <span>Data Orang Tua</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 4. Nilai & Prestasi (Aktif Saat Ini) -->
+          <a href="nilai-prestasi.html" class="sidebar-item active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-award text-sm"></i>
+              <span>Nilai & Prestasi</span>
+            </div>
+            <span class="px-2 py-0.5 bg-white text-blue-600 text-[10px] font-extrabold rounded shadow-sm">Aktif</span>
+          </a>
+
+          <!-- 5. Unggah Dokumen -->
+          <a href="unggah-dokumen.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-regular fa-file-lines text-sm"></i>
+            <span>Unggah Dokumen</span>
+          </a>
+
+          <!-- 6. Pilihan Sekolah & Jalur -->
+          <a href="pilihan-sekolah-jalur.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-school text-sm"></i>
+            <span>Pilihan Sekolah & Jalur</span>
+          </a>
+
+          <!-- 7. Status Verifikasi -->
+          <a href="status-verifikasi.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+            <span>Status Verifikasi</span>
+          </a>
+
+          <!-- 8. Cetak Bukti -->
+          <a href="cetak-bukti.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-print text-sm"></i>
+            <span>Cetak Bukti Pendaftaran</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menu Footer Sidebar -->
+      <div class="pt-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-2 text-slate-500 dark:text-slate-400 text-xs mt-auto shrink-0">
+        <a href="#" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-regular fa-file-pdf"></i>
+          <span>Panduan Pendaftaran</span>
+        </a>
+        <a href="#bantuan" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-headset"></i>
+          <span>Pusat Bantuan</span>
+        </a>
+        <a href="../index.html" onclick="logout(); return false;" class="flex items-center gap-2 px-2 py-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-700 transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Keluar Akun</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ================= AREA KONTEN ================= -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-36 overflow-y-auto">
+      <div class="space-y-6 max-w-5xl mx-auto">
+        
+        <!-- Breadcrumb Navigasi -->
+        <nav class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+          <a href="dashboard-siswa.html" class="hover:text-slate-600 dark:hover:text-slate-300">Beranda</a>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span>Data Pendaftaran</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-blue-600 dark:text-blue-400 font-semibold">Nilai & Prestasi</span>
+        </nav>
+
+        <!-- Header Judul & Riwayat Sinkronisasi -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Formulir Nilai Rapor & Prestasi Kejuaraan</h2>
+              <span class="px-2.5 py-0.5 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-extrabold rounded-md uppercase border border-amber-200 dark:border-amber-800/60">Tahap 3: Sedang Diisi</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Input nilai rata-rata rapor semester 1 sampai dengan 5 (SMP/MTs) serta lampiran sertifikat prestasi akademik maupun non-akademik.</p>
+          </div>
+
+          <button onclick="showToast('Sinkronisasi terakhir terverifikasi dari Pusdatin Kemendikbudristek.', 'info')" class="flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold shrink-0 self-start md:self-auto transition shadow-sm">
+            <i class="fa-solid fa-clock-rotate-left text-slate-400 dark:text-slate-500"></i>
+            <span>Riwayat Sinkronisasi</span>
+          </button>
+        </div>
+
+        <!-- STEPPER 5 LANGKAH (Tahap 1 Done, Tahap 2 Done, Tahap 3 Aktif) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            
+            <a href="data-diri.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 uppercase">Langkah 1 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 truncate">Data Diri</span>
+              </div>
+            </a>
+
+            <a href="data-ortu.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 uppercase">Langkah 2 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 truncate">Data Orang Tua</span>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-3 p-2.5 bg-blue-600 text-white rounded-xl shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-bold shrink-0">3</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-blue-200 uppercase">Langkah 3 • Aktif</span>
+                <span class="block text-xs font-bold truncate">Nilai & Prestasi</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-2.5 bg-slate-50 rounded-xl border border-slate-200 opacity-60">
+              <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-slate-400 uppercase">Langkah 4</span>
+                <span class="block text-xs font-bold text-slate-700 truncate">Unggah Dokumen</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-2.5 bg-slate-50 rounded-xl border border-slate-200 opacity-60">
+              <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">5</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-slate-400 uppercase">Langkah 5</span>
+                <span class="block text-xs font-bold text-slate-700 truncate">Pilihan & Konfirmasi</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- NOTIFIKASI SINKRONISASI DAPODIK -->
+        <div class="p-4 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm shrink-0 mt-0.5 shadow-sm">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <div class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p class="font-bold text-blue-950 dark:text-blue-200 flex items-center gap-2">
+                <span>Sinkronisasi Nilai Dapodik:</span>
+                <span class="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-200/60 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>Terhubung Otomatis</span>
+                </span>
+              </p>
+              <p class="text-slate-500 dark:text-slate-400 mt-1">Nilai rapor diambil otomatis dari e-Rapor Kemendikbudristek per tanggal 15 Mei 2025. Silakan periksa dan verifikasi kesesuaian nilai fisik buku rapor asli Anda. Jika terdapat perbedaan, ajukan koreksi ke pihak sekolah asal.</p>
+            </div>
+          </div>
+          <button onclick="if(window.showToast) window.showToast('Silakan hubungi operator sekolah asal SMP Negeri 1 Jakarta untuk validasi perubahan nilai Dapodik.', 'info');" class="px-4 py-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-blue-200 dark:border-blue-700/60 text-blue-700 dark:text-blue-300 rounded-xl text-xs font-bold shrink-0 transition shadow-sm">
+            Tanya Operator
+          </button>
+        </div>
+
+        <!-- 1. MATRIKS NILAI RAPOR SEMESTER 1 - 5 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-extrabold text-xs flex items-center justify-center">1</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Matriks Nilai Rapor Semester 1 - 5</h3>
+                <p class="text-xs text-slate-400 dark:text-slate-400">4 Mata Pelajaran Utama Standar Seleksi Nasional PPDB</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 rounded-lg text-xs font-bold self-start sm:self-auto">
+              <i class="fa-solid fa-check text-[11px]"></i> 5 Semester Terverifikasi
+            </span>
+          </div>
+
+          <!-- Tabel Matriks Nilai -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-900/80 text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-3 px-4 font-bold text-slate-700 dark:text-slate-300">Mata Pelajaran (SMP/MTs)</th>
+                  <th class="py-3 px-3 font-bold text-center">Sem 1<br><span class="font-normal text-[9px] text-slate-400 dark:text-slate-500">Kls 7 Sem 1</span></th>
+                  <th class="py-3 px-3 font-bold text-center">Sem 2<br><span class="font-normal text-[9px] text-slate-400 dark:text-slate-500">Kls 7 Sem 2</span></th>
+                  <th class="py-3 px-3 font-bold text-center">Sem 3<br><span class="font-normal text-[9px] text-slate-400 dark:text-slate-500">Kls 8 Sem 1</span></th>
+                  <th class="py-3 px-3 font-bold text-center">Sem 4<br><span class="font-normal text-[9px] text-slate-400 dark:text-slate-500">Kls 8 Sem 2</span></th>
+                  <th class="py-3 px-3 font-bold text-center">Sem 5<br><span class="font-normal text-[9px] text-slate-400 dark:text-slate-500">Kls 9 Sem 1</span></th>
+                  <th class="py-3 px-4 font-extrabold text-right bg-blue-50/70 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300 border-l border-slate-200 dark:border-slate-800">Rata-rata Mapel</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 font-semibold text-slate-800 dark:text-slate-200">
+                <!-- Baris 1: Bahasa Indonesia -->
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
+                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+                    <span>Bahasa Indonesia</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">88</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">89</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">90</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">91</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">92</td>
+                  <td class="py-3.5 px-4 text-right font-black text-blue-700 dark:text-blue-300 bg-blue-50/40 dark:bg-blue-950/40 border-l border-slate-200 dark:border-slate-800 text-sm">90.00</td>
+                </tr>
+
+                <!-- Baris 2: Matematika -->
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
+                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                    <span>Matematika</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">90</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">92</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">91</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">94</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">95</td>
+                  <td class="py-3.5 px-4 text-right font-black text-blue-700 dark:text-blue-300 bg-blue-50/40 dark:bg-blue-950/40 border-l border-slate-200 dark:border-slate-800 text-sm">92.40</td>
+                </tr>
+
+                <!-- Baris 3: IPA -->
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
+                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                    <span>IPA (Ilmu Pengetahuan Alam)</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">85</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">86</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">88</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">89</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">90</td>
+                  <td class="py-3.5 px-4 text-right font-black text-blue-700 dark:text-blue-300 bg-blue-50/40 dark:bg-blue-950/40 border-l border-slate-200 dark:border-slate-800 text-sm">87.60</td>
+                </tr>
+
+                <!-- Baris 4: Bahasa Inggris -->
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition">
+                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-violet-500 shrink-0"></span>
+                    <span>Bahasa Inggris</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">84</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">85</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">84</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">86</td>
+                  <td class="py-3.5 px-3 text-center text-slate-700 dark:text-slate-300">84</td>
+                  <td class="py-3.5 px-4 text-right font-black text-blue-700 dark:text-blue-300 bg-blue-50/40 dark:bg-blue-950/40 border-l border-slate-200 dark:border-slate-800 text-sm">84.60</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-slate-100/80 dark:bg-slate-900 font-extrabold text-slate-900 dark:text-white border-t-2 border-slate-200 dark:border-slate-700">
+                  <td class="py-3.5 px-4">Rata-rata Semester:</td>
+                  <td class="py-3.5 px-3 text-center text-slate-800 dark:text-slate-200 font-bold">86.75</td>
+                  <td class="py-3.5 px-3 text-center text-slate-800 dark:text-slate-200 font-bold">88.00</td>
+                  <td class="py-3.5 px-3 text-center text-slate-800 dark:text-slate-200 font-bold">88.25</td>
+                  <td class="py-3.5 px-3 text-center text-slate-800 dark:text-slate-200 font-bold">90.00</td>
+                  <td class="py-3.5 px-3 text-center text-slate-800 dark:text-slate-200 font-bold">90.25</td>
+                  <td class="py-3.5 px-4 text-right text-base text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-900/60 font-black border-l border-slate-200 dark:border-slate-700">88.65</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Rincian Formulasi Nilai Rapor Akhir -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-calculator text-blue-600 dark:text-blue-400"></i>
+              <span>Rincian Formulasi Nilai Rapor Akhir</span>
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span class="block text-[11px] text-slate-400 dark:text-slate-400 font-medium">Rata-rata Nilai Total Rapor</span>
+                <span class="text-lg font-extrabold text-slate-900 dark:text-white">88.65</span>
+              </div>
+
+              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span class="block text-[11px] text-slate-400 dark:text-slate-400 font-medium">Bobot Nilai Jalur Prestasi</span>
+                <span class="text-lg font-extrabold text-slate-900 dark:text-white">88.65 <span class="text-xs font-normal text-slate-400">/ 100</span></span>
+              </div>
+
+              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span class="block text-[11px] text-slate-400 dark:text-slate-400 font-medium">Akreditasi Sekolah Asal</span>
+                <span class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">Akreditasi A</span>
+              </div>
+
+              <div class="p-3.5 bg-blue-600 text-white rounded-xl shadow-md shadow-blue-500/20">
+                <span class="block text-[11px] text-blue-200 font-medium">Nilai Akhir Terkalkulasi</span>
+                <span class="text-lg font-extrabold tracking-tight">88.65 Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi Aksi Tahap 3 Atas -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <a href="data-ortu.html" class="w-full sm:w-auto px-5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Kembali ke Data Orang Tua</span>
+            </a>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <button type="button" onclick="if(window.showToast) window.showToast('Draf nilai rapor & prestasi berhasil disimpan ke sistem PPDB!', 'success');" class="w-full sm:w-auto px-5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                <i class="fa-regular fa-floppy-disk"></i>
+                <span>Simpan Draf</span>
+              </button>
+              <a href="unggah-dokumen.html" class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center justify-center gap-2">
+                <span>Simpan & Lanjut ke Unggah Dokumen</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. PRESTASI & PENGHARGAAN KEJUARAAN -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-extrabold text-xs flex items-center justify-center">2</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Prestasi & Penghargaan Kejuaraan</h3>
+                <p class="text-xs text-slate-400 dark:text-slate-400">Tambahan sertifikat resmi tingkat Kota/Kabupaten, Provinsi, Nasional, atau Internasional.</p>
+              </div>
+            </div>
+            <button onclick="openPrestasiModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
+              <i class="fa-solid fa-plus text-xs"></i>
+              <span>Tambah Prestasi / Sertifikat</span>
+            </button>
+          </div>
+
+          <!-- Alert Validasi Kejuaraan -->
+          <div class="p-3 bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-xl flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+            <i class="fa-solid fa-circle-exclamation text-amber-600 dark:text-amber-400 text-sm mt-0.5 shrink-0"></i>
+            <span>Hanya kejuaraan berjenjang yang diselenggarakan oleh kementerian, dinas pendidikan, KONI, atau induk cabang resmi yang diakui dengan bobot nilai terakreditasi.</span>
+          </div>
+
+          <!-- Daftar Kartu Prestasi Dinamis -->
+          <div id="prestasi-cards-container" class="space-y-3">
+            <!-- Kartu prestasi akan di-render secara dinamis oleh JavaScript -->
+          </div>
+
+          <!-- Total Akumulasi Poin Prestasi -->
+          <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <i class="fa-solid fa-award text-blue-600 dark:text-blue-400"></i>
+              <span>Total Poin Tambahan Sertifikat Terverifikasi:</span>
+            </div>
+            <span id="total-poin-prestasi" class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold rounded-lg border border-emerald-200 dark:border-emerald-800/60">
+              +23 Poin Prestasi
+            </span>
+          </div>
+        </div>
+
+        <!-- 3. DATA SEKOLAH ASAL & INDEKS AKREDITASI -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-extrabold text-xs flex items-center justify-center">3</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Data Sekolah Asal & Indeks Akreditasi</h3>
+              <p class="text-xs text-slate-400 dark:text-slate-400">Data terintegrasi Pusdatin Kemendikbudristek</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl">
+              <span class="block text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">Nama Sekolah Asal (SMP/MTs)</span>
+              <h4 class="text-xs font-extrabold text-slate-900 dark:text-white mt-1">SMP NEGERI 1 JAKARTA</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Jl. Cikini Raya No. 87, Menteng, Kota Jakarta Pusat</p>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl">
+              <span class="block text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">NPSN & Wilayah</span>
+              <h4 class="text-xs font-extrabold text-slate-900 dark:text-white mt-1">NPSN: 20100194</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Provinsi DKI Jakarta</p>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl">
+              <span class="block text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">Status Akreditasi & Indeks</span>
+              <h4 class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">A (Unggul) <span class="text-slate-400 font-normal">• Nilai: 96</span></h4>
+              <p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-0.5">Indeks Sekolah: 0.98</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER AKSI FORM NILAI & PRESTASI -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 transition-colors">
+          <a href="data-ortu.html" class="w-full sm:w-auto px-5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali ke Data Orang Tua</span>
+          </a>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button type="button" onclick="saveDraft()" class="w-full sm:w-auto px-5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-floppy-disk"></i>
+              <span>Simpan Draf</span>
+            </button>
+            <button type="button" onclick="saveDraft(); showToast('Nilai & Prestasi Berhasil Disimpan & Tersinkronisasi!', 'success'); setTimeout(() => { window.location.href='unggah-dokumen.html'; }, 400);" class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center justify-center gap-2">
+              <span>Simpan & Lanjut ke Unggah Dokumen</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL TAMBAH / UBAH PRESTASI ================= -->
+  <div id="prestasiModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
+        <div>
+          <h3 id="prestasiModalTitle" class="text-sm font-extrabold text-slate-900 dark:text-white">Tambah Sertifikat Prestasi Baru</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Unggah bukti piagam kejuaraan yang diakui dengan bobot nilai resmi</p>
+        </div>
+        <button type="button" onclick="closePrestasiModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="formPrestasi" onsubmit="savePrestasi(event)" class="p-6 space-y-4" novalidate>
+        <input type="hidden" id="prestasiId" value="">
+
+        <!-- Alert Validasi Jika Ada Field Bintang (*) Kosong -->
+        <div id="prestasiAlertError" class="hidden p-3.5 bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 rounded-xl text-xs font-semibold text-rose-700 dark:text-rose-300 space-y-1">
+          <div class="flex items-center gap-2 font-bold text-rose-800 dark:text-rose-200">
+            <i class="fa-solid fa-circle-exclamation text-rose-600 text-sm"></i>
+            <span>Bidang Wajib Belum Lengkap!</span>
+          </div>
+          <p id="prestasiAlertMessage" class="text-[11px] leading-relaxed">Mohon lengkapi semua kolom bertanda bintang (*) dan lampirkan berkas scan sertifikat sebelum dapat diunggah.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Kejuaraan / Lomba *</label>
+          <input type="text" id="prestasiNama" required placeholder="Contoh: Juara 1 FLS2N Tingkat Kota Jakarta Pusat" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Kategori *</label>
+            <select id="prestasiKategori" required class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none">
+              <option value="Akademik">Akademik</option>
+              <option value="Non-Akademik">Non-Akademik (Seni/Olahraga)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tingkat *</label>
+            <select id="prestasiTingkat" onchange="updatePrestasiPoinPreview()" required class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none">
+              <option value="Tingkat Internasional">Tingkat Internasional</option>
+              <option value="Tingkat Nasional">Tingkat Nasional</option>
+              <option value="Tingkat Provinsi" selected>Tingkat Provinsi</option>
+              <option value="Tingkat Kota / Kab">Tingkat Kota / Kabupaten</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Peringkat / Juara *</label>
+            <select id="prestasiJuara" onchange="updatePrestasiPoinPreview()" required class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none">
+              <option value="Juara 1" selected>Juara 1 (Medali Emas)</option>
+              <option value="Juara 2">Juara 2 (Medali Perak)</option>
+              <option value="Juara 3">Juara 3 (Medali Perunggu)</option>
+              <option value="Harapan 1">Harapan 1 / Juara Favorit</option>
+              <option value="Finalis">Peserta / Finalis Terpilih</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tahun Perolehan *</label>
+            <input type="number" id="prestasiTahun" required min="2020" max="2026" value="2024" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Instansi Penyelenggara Resmi *</label>
+          <input type="text" id="prestasiPenyelenggara" required placeholder="Contoh: Puspresnas Kemendikbudristek / Dinas Pendidikan" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nomor Sertifikat / Piagam (Opsional)</label>
+          <input type="text" id="prestasiNoSertifikat" placeholder="Contoh: OSN-DKI/2024/0981" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none font-mono">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Unggah Berkas Scan Sertifikat (PDF/JPG, Max 2MB) *</label>
+          <input type="file" id="prestasiFile" accept=".pdf,.jpg,.jpeg,.png" class="w-full text-xs text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 dark:file:bg-blue-950/60 file:text-blue-700 dark:file:text-blue-300 hover:file:bg-blue-100">
+        </div>
+
+        <!-- Box Estimasi Bobot Skor Real-Time -->
+        <div class="p-3 bg-blue-50/80 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-800 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-bold">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Estimasi Bobot Skor Tambahan:</span>
+          </div>
+          <span id="prestasiPoinPreview" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg font-black text-xs shadow-sm">+15 Poin</span>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+          <button type="button" onclick="closePrestasiModal()" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Sertifikat</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PRATINJAU SERTIFIKAT DIGITAL ================= -->
+  <div id="prestasiPreviewModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-award text-blue-600 text-base"></i>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Pratinjau Sertifikat Kejuaraan</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Verifikasi digital dokumen otentik PPDB</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePreviewPrestasi()" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs">
+        <!-- Bingkai Simulasi Sertifikat -->
+        <div class="p-5 rounded-2xl border-2 border-dashed border-blue-300 dark:border-blue-700 bg-gradient-to-br from-blue-50/50 via-white to-sky-50/40 dark:from-slate-800/60 dark:to-slate-900 relative overflow-hidden">
+          <div class="text-center space-y-2">
+            <span id="previewTagKategori" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">Akademik</span>
+            <h4 id="previewNama" class="text-sm font-black text-slate-900 dark:text-white leading-snug">Nama Kejuaraan</h4>
+            <p id="previewPenyelenggara" class="text-slate-600 dark:text-slate-300 font-medium">Penyelenggara Resmi</p>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-3 text-[11px]">
+            <div>
+              <span class="text-slate-400 block font-medium">Tingkat / Peringkat:</span>
+              <strong id="previewTingkatJuara" class="text-slate-800 dark:text-slate-200">Provinsi • Juara 1</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-medium">No. Sertifikat:</span>
+              <strong id="previewNoSertifikat" class="font-mono text-slate-800 dark:text-slate-200">OSN-DKI/2024/0981</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-medium">Tahun Perolehan:</span>
+              <strong id="previewTahun" class="text-slate-800 dark:text-slate-200">2024</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block font-medium">Bobot Skor Tambahan:</span>
+              <strong id="previewPoin" class="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">+15 Poin</strong>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px]">
+            <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <i class="fa-regular fa-file-pdf text-red-500"></i>
+              <span id="previewFileName">SERTIFIKAT.pdf</span>
+            </span>
+            <span id="previewStatusBadge" class="px-2 py-0.5 rounded font-bold text-[10px] bg-emerald-100 text-emerald-700">✓ Terverifikasi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 flex items-center justify-end gap-2">
+        <button type="button" onclick="closePreviewPrestasi()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition">
+          Tutup Pratinjau
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    // -------------------------------------------------------------------------
+    // SISTEM PENGELOLAAN PRESTASI & SERTIFIKAT SECARA DINAMIS & PERSISTEN
+    // -------------------------------------------------------------------------
+
+    function renderPrestasiCards() {
+      if (!window.PPDB_DUMMY_DATA || typeof window.PPDB_DUMMY_DATA.getStudentPrestasi !== 'function') return;
+
+      const container = document.getElementById('prestasi-cards-container');
+      if (!container) return;
+
+      const prestasiList = window.PPDB_DUMMY_DATA.getStudentPrestasi();
+      const totalPoinEl = document.getElementById('total-poin-prestasi');
+
+      if (!prestasiList || !prestasiList.length) {
+        container.innerHTML = `
+          <div class="p-8 text-center bg-slate-50 dark:bg-slate-800/40 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 space-y-2">
+            <div class="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto text-xl">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-200">Belum Ada Prestasi yang Ditambahkan</h4>
+            <p class="text-[11px] text-slate-400 dark:text-slate-400 max-w-sm mx-auto">Klik tombol "+ Tambah Prestasi / Sertifikat" di atas untuk menambahkan sertifikat kejuaraan Anda.</p>
+          </div>
+        `;
+        if (totalPoinEl) totalPoinEl.innerText = '+0 Poin Prestasi';
+        return;
+      }
+
+      let totalPoin = 0;
+
+      container.innerHTML = prestasiList.map((p) => {
+        const poin = Number(p.poin || 0);
+        totalPoin += poin;
+
+        const isAkademik = String(p.kategori || p.bidang || '').toLowerCase().includes('akademik') && !String(p.kategori || p.bidang || '').toLowerCase().includes('non');
+        const iconClass = isAkademik ? 'fa-solid fa-trophy' : 'fa-solid fa-medal';
+        const iconBg = isAkademik ? 'bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400' : 'bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400';
+        
+        const badgeKategoriClass = isAkademik
+          ? 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200/50 dark:border-blue-800/60'
+          : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200/50 dark:border-amber-800/60';
+
+        const tkLower = String(p.tingkat || '').toLowerCase();
+        let badgeTingkatClass = 'bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border-teal-200/50 dark:border-teal-800/60';
+        if (tkLower.includes('provinsi')) {
+          badgeTingkatClass = 'bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border-purple-200/50 dark:border-purple-800/60';
+        } else if (tkLower.includes('nasional')) {
+          badgeTingkatClass = 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200/50 dark:border-indigo-800/60';
+        } else if (tkLower.includes('internasional')) {
+          badgeTingkatClass = 'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200/50 dark:border-rose-800/60';
+        }
+
+        const isVerified = p.status === 'verified';
+        const badgeStatusHtml = isVerified
+          ? `<span class="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/60 text-[10px] font-bold rounded flex items-center gap-1"><i class="fa-solid fa-check text-[9px]"></i> Berkas Terverifikasi Sistem</span>`
+          : `<span class="px-2 py-0.5 bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/60 text-[10px] font-bold rounded flex items-center gap-1"><i class="fa-regular fa-clock text-[9px]"></i> Menunggu Validasi Dokumen</span>`;
+
+        const safeId = String(p.id);
+
+        return `
+          <div class="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-blue-300 dark:hover:border-blue-700 transition">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center text-base shrink-0 mt-0.5 shadow-sm">
+                <i class="${iconClass}"></i>
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 ${badgeKategoriClass} border text-[10px] font-bold rounded">${p.kategori || p.bidang || 'Akademik'}</span>
+                  <span class="px-2 py-0.5 ${badgeTingkatClass} border text-[10px] font-bold rounded">${p.tingkat || 'Tingkat Provinsi'}</span>
+                  ${badgeStatusHtml}
+                </div>
+                <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">${p.nama}</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Penyelenggara: ${p.penyelenggara || 'Kementerian Pendidikan & Kebudayaan'} &bull; Tahun Perolehan: ${p.tahun || '2024'} &bull; No. Sertifikat: <strong class="text-slate-700 dark:text-slate-300 font-semibold font-mono">${p.no_sertifikat || '-'}</strong></p>
+              </div>
+            </div>
+
+            <!-- Skor Tambahan & Aksi -->
+            <div class="flex items-center justify-between md:justify-end gap-5 pt-3 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
+              <div class="text-left md:text-right">
+                <span class="text-[10px] text-slate-400 dark:text-slate-400 block font-medium">Bobot Skor Tambahan</span>
+                <span class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">+${poin} Poin</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openPreviewPrestasi('${safeId}')" class="p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-white dark:hover:bg-slate-700 rounded-lg transition border border-transparent hover:border-slate-200 dark:hover:border-slate-700" title="Pratinjau Sertifikat">
+                  <i class="fa-regular fa-eye text-sm"></i>
+                </button>
+                <button type="button" onclick="openPrestasiModal('edit', '${safeId}')" class="p-2 text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-white dark:hover:bg-slate-700 rounded-lg transition border border-transparent hover:border-slate-200 dark:hover:border-slate-700" title="Ubah Data">
+                  <i class="fa-regular fa-pen-to-square text-sm"></i>
+                </button>
+                <button type="button" onclick="deletePrestasi('${safeId}')" class="p-2 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-white dark:hover:bg-slate-700 rounded-lg transition border border-transparent hover:border-slate-200 dark:hover:border-slate-700" title="Hapus">
+                  <i class="fa-regular fa-trash-can text-sm"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (totalPoinEl) {
+        totalPoinEl.innerText = `+${totalPoin} Poin Prestasi`;
+      }
+    }
+
+    function updatePrestasiPoinPreview() {
+      const tingkat = document.getElementById('prestasiTingkat')?.value || 'Tingkat Provinsi';
+      const juara = document.getElementById('prestasiJuara')?.value || 'Juara 1';
+      const previewEl = document.getElementById('prestasiPoinPreview');
+      if (!previewEl) return;
+
+      let poin = 15;
+      if (window.PPDB_DUMMY_DATA && typeof window.PPDB_DUMMY_DATA.calculatePrestasiPoin === 'function') {
+        poin = window.PPDB_DUMMY_DATA.calculatePrestasiPoin(tingkat, juara);
+      }
+      previewEl.innerText = `+${poin} Poin`;
+    }
+
+    function openPrestasiModal(mode = 'add', id = null) {
+      const modal = document.getElementById('prestasiModal');
+      const title = document.getElementById('prestasiModalTitle');
+      const hiddenId = document.getElementById('prestasiId');
+      const inputNama = document.getElementById('prestasiNama');
+      const selectKategori = document.getElementById('prestasiKategori');
+      const selectTingkat = document.getElementById('prestasiTingkat');
+      const selectJuara = document.getElementById('prestasiJuara');
+      const inputTahun = document.getElementById('prestasiTahun');
+      const inputPenyelenggara = document.getElementById('prestasiPenyelenggara');
+      const inputNoSertifikat = document.getElementById('prestasiNoSertifikat');
+      const fileInput = document.getElementById('prestasiFile');
+      const alertBox = document.getElementById('prestasiAlertError');
+
+      if (!modal) return;
+
+      // Reset alert & border merah saat modal dibuka
+      if (alertBox) alertBox.classList.add('hidden');
+      [inputNama, selectKategori, selectTingkat, selectJuara, inputTahun, inputPenyelenggara, fileInput].forEach(el => {
+        if (el) el.classList.remove('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+      });
+
+      if (mode === 'edit' && id) {
+        const list = window.PPDB_DUMMY_DATA?.getStudentPrestasi() || [];
+        const item = list.find(p => String(p.id) === String(id));
+        if (item) {
+          if (title) title.innerText = 'Ubah Data Sertifikat Prestasi';
+          if (hiddenId) hiddenId.value = String(item.id);
+          if (inputNama) inputNama.value = item.nama;
+          if (selectKategori) selectKategori.value = item.kategori || item.bidang || 'Akademik';
+          if (selectTingkat) selectTingkat.value = item.tingkat || 'Tingkat Provinsi';
+          if (selectJuara) selectJuara.value = item.juara || 'Juara 1';
+          if (inputTahun) inputTahun.value = item.tahun || 2024;
+          if (inputPenyelenggara) inputPenyelenggara.value = item.penyelenggara || '';
+          if (inputNoSertifikat) inputNoSertifikat.value = item.no_sertifikat || '';
+        }
+      } else {
+        if (title) title.innerText = 'Tambah Sertifikat Prestasi Baru';
+        if (hiddenId) hiddenId.value = '';
+        document.getElementById('formPrestasi')?.reset();
+        if (inputTahun) inputTahun.value = 2024;
+        if (inputNoSertifikat) inputNoSertifikat.value = `SRT-DKI/${new Date().getFullYear()}/${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+
+      updatePrestasiPoinPreview();
+      modal.classList.remove('hidden');
+    }
+
+    function closePrestasiModal() {
+      const modal = document.getElementById('prestasiModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function savePrestasi(e) {
+      e.preventDefault();
+      const hiddenId = document.getElementById('prestasiId')?.value;
+      const inputNama = document.getElementById('prestasiNama');
+      const selectKategori = document.getElementById('prestasiKategori');
+      const selectTingkat = document.getElementById('prestasiTingkat');
+      const selectJuara = document.getElementById('prestasiJuara');
+      const inputTahun = document.getElementById('prestasiTahun');
+      const inputPenyelenggara = document.getElementById('prestasiPenyelenggara');
+      const inputNoSertifikat = document.getElementById('prestasiNoSertifikat');
+      const fileInput = document.getElementById('prestasiFile');
+      const alertBox = document.getElementById('prestasiAlertError');
+      const alertMsg = document.getElementById('prestasiAlertMessage');
+
+      const nama = inputNama?.value.trim() || '';
+      const kategori = selectKategori?.value || '';
+      const tingkat = selectTingkat?.value || '';
+      const juara = selectJuara?.value || '';
+      const tahun = inputTahun?.value.trim() || '';
+      const penyelenggara = inputPenyelenggara?.value.trim() || '';
+      const noSertifikat = inputNoSertifikat?.value.trim() || '';
+
+      const hasFile = fileInput && fileInput.files && fileInput.files[0];
+      const isEdit = Boolean(hiddenId);
+
+      // VALIDASI SEMUA BIDANG BERTANDA BINTANG (*)
+      const missingFields = [];
+
+      function checkField(el, isMissing, label) {
+        if (!el) return;
+        if (isMissing) {
+          el.classList.add('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+          missingFields.push(label);
+        } else {
+          el.classList.remove('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+        }
+      }
+
+      checkField(inputNama, !nama, 'Nama Kejuaraan / Lomba');
+      checkField(selectKategori, !kategori, 'Kategori');
+      checkField(selectTingkat, !tingkat, 'Tingkat');
+      checkField(selectJuara, !juara, 'Peringkat / Juara');
+      checkField(inputTahun, !tahun || isNaN(tahun), 'Tahun Perolehan');
+      checkField(inputPenyelenggara, !penyelenggara, 'Instansi Penyelenggara Resmi');
+
+      // Lampiran file opsional (otomatis dibuatkan nama jika tidak ada file)
+      if (fileInput) {
+        fileInput.classList.remove('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+      }
+
+      // JIKA ADA TANDA * BELUM DIISI, JANGAN BISA DI-UPLOAD & TAMPILKAN ALERT MERAH
+      if (missingFields.length > 0) {
+        if (alertBox) {
+          alertBox.classList.remove('hidden');
+          if (alertMsg) {
+            alertMsg.innerHTML = `Mohon lengkapi semua kolom bertanda bintang (*) berikut sebelum menyimpan:<br><strong class="text-rose-700 dark:text-rose-300">• ${missingFields.join('<br>• ')}</strong>`;
+          }
+          alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return false;
+      }
+
+      if (alertBox) alertBox.classList.add('hidden');
+
+      let fileName = 'SERTIFIKAT_' + (nama ? nama.replace(/[^a-zA-Z0-9]/g, '_').toUpperCase() : 'PRESTASI') + '.pdf';
+      if (hasFile) {
+        fileName = fileInput.files[0].name;
+      } else if (isEdit) {
+        const list = window.PPDB_DUMMY_DATA?.getStudentPrestasi() || [];
+        const existing = list.find(p => String(p.id) === String(hiddenId));
+        if (existing && existing.file_name) fileName = existing.file_name;
+      }
+
+      const calculatedPoin = window.PPDB_DUMMY_DATA?.calculatePrestasiPoin(tingkat, juara) || 10;
+
+      const itemPayload = {
+        nama,
+        kategori,
+        bidang: kategori,
+        tingkat,
+        juara,
+        tahun: Number(tahun) || 2024,
+        penyelenggara,
+        no_sertifikat: noSertifikat || `SRT-${Date.now().toString().slice(-6)}`,
+        file_name: fileName,
+        poin: Number(calculatedPoin),
+        status: 'pending'
+      };
+
+      if (window.PPDB_DUMMY_DATA) {
+        if (hiddenId) {
+          window.PPDB_DUMMY_DATA.updateStudentPrestasi(null, hiddenId, itemPayload);
+          if (typeof showToast === 'function') {
+            showToast('Data sertifikat prestasi berhasil diperbarui!', 'success');
+          }
+        } else {
+          window.PPDB_DUMMY_DATA.addStudentPrestasi(null, itemPayload);
+          if (typeof showToast === 'function') {
+            showToast('Sertifikat prestasi baru berhasil ditambahkan dan masuk antrean verifikasi!', 'success');
+          }
+        }
+      }
+
+      closePrestasiModal();
+      renderPrestasiCards();
+    }
+
+    function deletePrestasi(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus data sertifikat prestasi ini?')) {
+        return;
+      }
+
+      if (window.PPDB_DUMMY_DATA && typeof window.PPDB_DUMMY_DATA.deleteStudentPrestasi === 'function') {
+        window.PPDB_DUMMY_DATA.deleteStudentPrestasi(null, id);
+      }
+
+      renderPrestasiCards();
+      if (typeof showToast === 'function') {
+        showToast('Sertifikat prestasi kejuaraan telah dihapus.', 'warning');
+      }
+    }
+
+    function openPreviewPrestasi(id) {
+      const list = window.PPDB_DUMMY_DATA?.getStudentPrestasi() || [];
+      const item = list.find(p => String(p.id) === String(id));
+      if (!item) return;
+
+      const modal = document.getElementById('prestasiPreviewModal');
+      const tagKategori = document.getElementById('previewTagKategori');
+      const nama = document.getElementById('previewNama');
+      const penyelenggara = document.getElementById('previewPenyelenggara');
+      const tingkatJuara = document.getElementById('previewTingkatJuara');
+      const noSertifikat = document.getElementById('previewNoSertifikat');
+      const tahun = document.getElementById('previewTahun');
+      const poin = document.getElementById('previewPoin');
+      const fileName = document.getElementById('previewFileName');
+      const statusBadge = document.getElementById('previewStatusBadge');
+
+      if (tagKategori) tagKategori.innerText = item.kategori || item.bidang || 'Akademik';
+      if (nama) nama.innerText = item.nama;
+      if (penyelenggara) penyelenggara.innerText = item.penyelenggara || 'Kementerian Pendidikan & Kebudayaan';
+      if (tingkatJuara) tingkatJuara.innerText = `${item.tingkat || 'Tingkat Provinsi'} • ${item.juara || 'Juara 1'}`;
+      if (noSertifikat) noSertifikat.innerText = item.no_sertifikat || '-';
+      if (tahun) tahun.innerText = item.tahun || '2024';
+      if (poin) poin.innerText = `+${item.poin || 0} Poin`;
+      if (fileName) fileName.innerText = item.file_name || 'SERTIFIKAT.pdf';
+
+      if (statusBadge) {
+        if (item.status === 'verified') {
+          statusBadge.className = 'px-2 py-0.5 rounded font-bold text-[10px] bg-emerald-100 text-emerald-700';
+          statusBadge.innerText = '✓ Berkas Terverifikasi Sistem';
+        } else {
+          statusBadge.className = 'px-2 py-0.5 rounded font-bold text-[10px] bg-blue-100 text-blue-700';
+          statusBadge.innerText = '⏱ Menunggu Validasi Dokumen';
+        }
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePreviewPrestasi() {
+      const modal = document.getElementById('prestasiPreviewModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPrestasiCards();
+
+      // Real-time listener: Hapus border merah seketika setelah user mengisi kolom bertanda *
+      const requiredFields = ['prestasiNama', 'prestasiKategori', 'prestasiTingkat', 'prestasiJuara', 'prestasiTahun', 'prestasiPenyelenggara'];
+      requiredFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const clearErr = function() {
+            if (this.value && this.value.trim()) {
+              this.classList.remove('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+            }
+          };
+          el.addEventListener('input', clearErr);
+          el.addEventListener('change', clearErr);
+        }
+      });
+
+      const fileEl = document.getElementById('prestasiFile');
+      if (fileEl) {
+        fileEl.addEventListener('change', function() {
+          if (this.files && this.files[0]) {
+            this.classList.remove('border-rose-500', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+          }
+        });
+      }
+    });
+
+    window.addEventListener('ppdb_data_updated', () => {
+      renderPrestasiCards();
+    });
+  </script>
+</body>
+</html>

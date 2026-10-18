@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unggah Dokumen Persyaratan - PPDB Online TA 2025/2026</title>
+
+  <!-- Font Google: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Custom CSS lokal -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-['Plus_Jakarta_Sans'] antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOPBAR HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="px-4 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- Brand & Info Wilayah -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight leading-none">PPDB Online TA 2025/2026</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 rounded-full">
+              DKI Jakarta • Jenjang SMA
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">Dinas Pendidikan Provinsi DKI Jakarta</p>
+        </div>
+      </div>
+
+      <!-- NISN, Bantuan & Profil Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <i class="fa-regular fa-id-badge text-blue-600 dark:text-blue-400"></i>
+          <span>Identitas: NISN: <strong data-student-nisn>0084921049</strong></span>
+        </div>
+
+        <a href="#bantuan" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">
+          <i class="fa-regular fa-circle-question text-slate-400"></i>
+          <span>Bantuan Teknis</span>
+        </a>
+
+        <button aria-label="Notifikasi" class="relative p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button data-theme-toggle data-icon-family="fa" type="button" class="theme-toggle-btn">
+          <i class="theme-icon fa-solid fa-sun text-xs"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" 
+               alt="Muhammad Rizky Pratama" 
+               class="w-9 h-9 rounded-full object-cover border-2 border-blue-600/30">
+          <div class="hidden sm:block text-left">
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight" data-session-name data-student-name>Muhammad Rizky Pratama</p>
+            <p class="text-[11px] font-medium text-blue-600 dark:text-blue-400" data-session-role>Calon Peserta Didik</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= CONTAINER UTAMA ================= -->
+  <div class="max-w-[1600px] mx-auto flex flex-1 w-full min-h-[calc(100vh-72px)]">
+
+    <!-- Overlay Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-20 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+    <!-- ================= SIDEBAR NAVIGASI ================= -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 overflow-y-auto">
+      <div>
+        <!-- Judul Portal & Card Progres 80% -->
+        <div class="mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-900 dark:text-white">Portal PPDB Online</p>
+          <p class="text-[11px] text-slate-400 mb-3">Calon Siswa Baru</p>
+
+          <div class="p-3 bg-blue-50/60 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/40 rounded-xl space-y-1.5">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="font-bold text-slate-700 dark:text-slate-300">Progres Pendaftaran</span>
+              <span class="font-extrabold text-blue-600 dark:text-blue-400">80%</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-full w-[80%]"></div>
+            </div>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 pt-0.5 flex items-center gap-1">
+              <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i>
+              <span>4 dari 5 tahapan dasar terisi</span>
+            </p>
+          </div>
+        </div>
+
+        <nav class="space-y-1">
+          <!-- 1. Dashboard -->
+          <a href="dashboard-siswa.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-table-columns text-sm"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <!-- 2. Data Diri (Selesai) -->
+          <a href="data-diri.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-regular fa-user text-sm"></i>
+              <span>Data Diri</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 3. Data Orang Tua (Selesai) -->
+          <a href="data-ortu.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-users text-sm"></i>
+              <span>Data Orang Tua</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 4. Nilai & Prestasi (Selesai) -->
+          <a href="nilai-prestasi.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-award text-sm"></i>
+              <span>Nilai & Prestasi</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 5. Unggah Dokumen (Aktif Saat Ini) -->
+          <a href="unggah-dokumen.html" class="sidebar-item active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+              <span>Unggah Dokumen</span>
+            </div>
+            <span class="px-2 py-0.5 bg-white text-blue-600 text-[10px] font-extrabold rounded">Aktif</span>
+          </a>
+
+          <!-- 6. Pilihan Sekolah & Jalur -->
+          <a href="pilihan-sekolah-jalur.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-school text-sm"></i>
+            <span>Pilihan Sekolah & Jalur</span>
+          </a>
+
+          <!-- 7. Status Verifikasi -->
+          <a href="status-verifikasi.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+            <span>Status Verifikasi</span>
+          </a>
+
+          <!-- 8. Cetak Bukti -->
+          <a href="cetak-bukti.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-print text-sm"></i>
+            <span>Cetak Bukti Pendaftaran</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menu Footer Sidebar -->
+      <div class="pt-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-2 text-slate-500 dark:text-slate-400 text-xs mt-auto shrink-0">
+        <a href="#" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-regular fa-file-pdf"></i>
+          <span>Panduan Pendaftaran</span>
+        </a>
+        <a href="#bantuan" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-headset"></i>
+          <span>Pusat Bantuan</span>
+        </a>
+        <a href="../index.html" onclick="logout(); return false;" class="flex items-center gap-2 px-2 py-1.5 text-rose-600 hover:text-rose-700 transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Keluar Akun</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ================= AREA KONTEN ================= -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-36 overflow-y-auto">
+      <div class="space-y-6 max-w-5xl mx-auto">
+        
+        <!-- Breadcrumb Navigasi -->
+        <nav class="text-xs text-slate-400 flex items-center gap-1.5">
+          <a href="dashboard-siswa.html" class="hover:text-slate-600 dark:hover:text-slate-300">Beranda</a>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span>Data Pendaftaran</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-blue-600 dark:text-blue-400 font-semibold">Unggah Dokumen</span>
+        </nav>
+
+        <!-- Header Judul Halaman -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Formulir Unggah Dokumen Persyaratan</h2>
+              <span class="px-2.5 py-0.5 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-extrabold rounded-md uppercase">Tahap 4: Sedang Diisi</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lengkapi berkas pindaian asli berformat digital untuk proses verifikasi oleh panitia seleksi PPDB SMAN 8 Jakarta.</p>
+          </div>
+
+          <!-- Quick Summary Status -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 flex items-center gap-3 shadow-sm shrink-0 self-start md:self-auto">
+            <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs">
+              85%
+            </div>
+            <div>
+              <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kelengkapan Wajib</p>
+              <p class="text-xs font-extrabold text-slate-900 dark:text-white">5 dari 6 Terpenuhi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEPPER 5 LANGKAH (Tahap 1-3 Selesai, Tahap 4 Aktif, Tahap 5 Mendatang) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            
+            <a href="data-diri.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">Langkah 1 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Data Diri</span>
+              </div>
+            </a>
+
+            <a href="data-ortu.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">Langkah 2 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Data Orang Tua</span>
+              </div>
+            </a>
+
+            <a href="nilai-prestasi.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">Langkah 3 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Nilai & Prestasi</span>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-3 p-2.5 bg-blue-600 text-white rounded-xl shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-bold shrink-0">4</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-blue-200 uppercase">Langkah 4 • Aktif</span>
+                <span class="block text-xs font-bold truncate">Unggah Dokumen</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-800 opacity-60">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">5</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-slate-400 uppercase">Langkah 5</span>
+                <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 truncate">Pilihan & Konfirmasi</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PEMBERITAHUAN FORMAT & KETENTUAN -->
+        <div class="p-4 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 rounded-2xl flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm shrink-0 mt-0.5 shadow-sm">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+          <div class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p class="font-bold text-blue-950 dark:text-blue-200">Ketentuan Format & Validitas Berkas Resmi:</p>
+            <p class="text-slate-600 dark:text-slate-400 mt-1">
+              Pastikan berkas hasil pindaian (scan) berasal dari <strong>dokumen asli</strong>, tulisan terbaca jelas dan tidak buram/terpotong. Format yang didukung adalah <strong>PDF, JPG, atau PNG</strong> dengan ukuran maksimal <strong>2.0 MB per berkas</strong>. Seluruh berkas akan dicocokkan otomatis dengan basis data Dukcapil dan Dapodik Kemendikbudristek.
+            </p>
+          </div>
+        </div>
+
+        <!-- ================= SECTION DOKUMEN WAJIB ================= -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-folder-closed text-blue-600 dark:text-blue-400 text-sm"></i>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Dokumen Wajib Persyaratan Jalur PPDB</h3>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Wajib diisi lengkap sebelum finalisasi</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            
+            <!-- CARD 1: Kartu Keluarga (KK) -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">Kartu Keluarga (KK) Asli</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">Wajib</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">KK diterbitkan paling singkat 1 tahun sebelum pendaftaran.</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <i class="fa-solid fa-check"></i> Dukcapil Valid
+                  </span>
+                </div>
+
+                <!-- Uploaded Pill -->
+                <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3 truncate">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-file-pdf text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                      <p class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">KK_Muhammad_Rizky.pdf</p>
+                      <p class="text-[11px] text-slate-400">1.4 MB • Diunggah 24 Mei 2025, 09:15 WIB</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base shrink-0 ml-2"></i>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="previewDoc('Kartu Keluarga (KK Domisili DKI)', 'KK_Muhammad_Rizky.pdf', '1.4 MB', '24 Mei 2025, 09:15 WIB', 'pdf')" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-eye"></i> Lihat Dokumen
+                </button>
+                <button type="button" onclick="triggerReplaceFile('Kartu Keluarga (KK)')" class="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-rotate"></i> Ganti Berkas
+                </button>
+              </div>
+            </div>
+
+            <!-- CARD 2: Akta Kelahiran -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">Akta Kelahiran</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">Wajib</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Surat keterangan kelahiran resmi dari instansi Dukcapil.</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <i class="fa-solid fa-check"></i> Terunggah
+                  </span>
+                </div>
+
+                <!-- Uploaded Pill -->
+                <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3 truncate">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-file-pdf text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                      <p class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Akta_Lahir_00849.pdf</p>
+                      <p class="text-[11px] text-slate-400">820 KB • Diunggah 24 Mei 2025, 09:18 WIB</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base shrink-0 ml-2"></i>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="previewDoc('Akta Kelahiran Calon Siswa', 'Akta_Lahir_00849.pdf', '820 KB', '24 Mei 2025, 09:18 WIB', 'pdf')" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-eye"></i> Lihat Dokumen
+                </button>
+                <button type="button" onclick="triggerReplaceFile('Akta Kelahiran')" class="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-rotate"></i> Ganti Berkas
+                </button>
+              </div>
+            </div>
+
+            <!-- CARD 3: Ijazah / SKL SMP -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">Ijazah / SKL SMP Sederajat</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">Wajib</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Surat Keterangan Lulus bertanda tangan Kepala Sekolah & cap stempel.</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <i class="fa-solid fa-check"></i> Terunggah
+                  </span>
+                </div>
+
+                <!-- Uploaded Pill -->
+                <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3 truncate">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                      <i class="fa-solid fa-file-pdf text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                      <p class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">SKL_SMPN1JKT_Rizky.pdf</p>
+                      <p class="text-[11px] text-slate-400">1.8 MB • Diunggah 24 Mei 2025, 09:22 WIB</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base shrink-0 ml-2"></i>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="previewDoc('SKL SMP Negeri 1 Jakarta', 'SKL_SMPN1JKT_Rizky.pdf', '1.8 MB', '24 Mei 2025, 09:22 WIB', 'pdf')" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-eye"></i> Lihat Dokumen
+                </button>
+                <button type="button" onclick="triggerReplaceFile('SKL / Ijazah SMP')" class="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-rotate"></i> Ganti Berkas
+                </button>
+              </div>
+            </div>
+
+            <!-- CARD 4: KTP Orang Tua (Ayah / Ibu) -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">KTP Elektronik Orang Tua / Wali</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">Wajib</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Pindaian KTP elektronik ayah atau ibu kandung terdaftar di KK.</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <i class="fa-solid fa-check"></i> Terunggah
+                  </span>
+                </div>
+
+                <!-- Uploaded Pill -->
+                <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3 truncate">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                      <i class="fa-regular fa-image text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                      <p class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">KTP_Ayah_Bambang.jpg</p>
+                      <p class="text-[11px] text-slate-400">950 KB • Diunggah 24 Mei 2025, 09:25 WIB</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base shrink-0 ml-2"></i>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="previewDoc('KTP Elektronik Ayah / Wali', 'KTP_Ayah_Bambang.jpg', '950 KB', '24 Mei 2025, 09:25 WIB', 'image')" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-eye"></i> Lihat Dokumen
+                </button>
+                <button type="button" onclick="triggerReplaceFile('KTP Orang Tua')" class="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-rotate"></i> Ganti Berkas
+                </button>
+              </div>
+            </div>
+
+            <!-- CARD 5: Pasfoto 3x4 Background Merah -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-blue-300 dark:hover:border-blue-700 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">Pasfoto Formal Calon Siswa (3x4)</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">Wajib</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Foto berseragam sekolah dengan latar belakang merah polos.</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800 shrink-0">
+                    <i class="fa-solid fa-camera"></i> Biometrik Valid
+                  </span>
+                </div>
+
+                <!-- Uploaded Pill with Thumbnail -->
+                <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-11 rounded overflow-hidden border border-slate-300 dark:border-slate-600 shrink-0 bg-red-600">
+                      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Pasfoto" class="w-full h-full object-cover">
+                    </div>
+                    <div class="truncate">
+                      <p class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Pasfoto_Rizky.jpg</p>
+                      <p class="text-[11px] text-slate-400">450 KB • Rasio 3x4 Proporsional</p>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base shrink-0 ml-2"></i>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="previewDoc('Pasfoto Formal Calon Siswa (3x4)', 'Pasfoto_Rizky.jpg', '450 KB', '24 Mei 2025, 09:30 WIB', 'image')" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-eye"></i> Pratinjau
+                </button>
+                <button type="button" onclick="triggerReplaceFile('Pasfoto Formal')" class="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-upload"></i> Unggah Ulang
+                </button>
+              </div>
+            </div>
+
+            <!-- CARD 6: SPTJM Bermeterai 10.000 (Menunggu Unggahan) -->
+            <div id="cardSPTJMContainer" class="bg-blue-50/30 dark:bg-slate-900/80 border-2 border-dashed border-blue-400 dark:border-blue-600/70 rounded-2xl p-5 shadow-sm transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">SPTJM Bermeterai 10.000</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">Wajib</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Surat Pernyataan Tanggung Jawab Mutlak ditandatangani orang tua.</p>
+                  </div>
+                  <span id="badgeSPTJM" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-[10px] font-bold border border-amber-200 dark:border-amber-800 shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Belum Diunggah
+                  </span>
+                </div>
+
+                <!-- Dropzone Area -->
+                <label class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 rounded-xl p-5 flex flex-col items-center justify-center text-center bg-white dark:bg-slate-800/50 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition cursor-pointer mb-3">
+                  <i class="fa-solid fa-cloud-arrow-up text-2xl text-blue-600 dark:text-blue-400 mb-1.5"></i>
+                  <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Tarik & Letakkan Berkas SPTJM (.PDF)</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">atau <span class="text-blue-600 dark:text-blue-400 underline font-semibold">Pilih Berkas Dari Komputer</span></p>
+                  <span class="text-[10px] text-slate-400 mt-1">Maksimal 2.0 MB (.PDF)</span>
+                  <input type="file" accept=".pdf" class="hidden" onchange="handleSPTJMUploaded(this)">
+                </label>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+                <button type="button" onclick="downloadSPTJMTemplate()" class="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline text-xs font-semibold">
+                  <i class="fa-solid fa-file-arrow-down"></i> Unduh Format SPTJM (.DOCX)
+                </button>
+                <button type="button" onclick="triggerReplaceFile('SPTJM Bermeterai 10.000')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-upload"></i> Unggah Sekarang
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= SECTION DOKUMEN TAMBAHAN / PRESTASI ================= -->
+        <div class="space-y-4 pt-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-award text-blue-600 dark:text-blue-400 text-sm"></i>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Dokumen Tambahan & Bukti Pendukung</h3>
+            </div>
+            <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60">Khusus Jalur Prestasi / Afirmasi</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            
+            <!-- CARD PRESTASI (SINKRON REAL-TIME DENGAN FORMULIR NILAI & PRESTASI) -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">Sertifikat / Piagam Kejuaraan</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Tersinkron otomatis dengan formulir Nilai & Prestasi.</p>
+                </div>
+                <span id="synced-prestasi-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">0 Piagam Sah</span>
+              </div>
+
+              <!-- Container List Piagam Dinamis yang Tersinkron -->
+              <div id="synced-prestasi-list" class="space-y-2">
+                <!-- Rendered dynamically by renderSyncedPrestasiDocs() -->
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-slate-500 dark:text-slate-400">Total poin prestasi: <strong id="synced-prestasi-total" class="text-blue-600 dark:text-blue-400">+0 Poin</strong></span>
+                <a href="nilai-prestasi.html" class="text-blue-600 dark:text-blue-400 font-bold hover:underline flex items-center gap-1">
+                  <i class="fa-solid fa-plus-circle"></i> Tambah / Kelola Piagam
+                </a>
+              </div>
+            </div>
+
+            <!-- CARD AFIRMASI KIP/KJP -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h4 class="text-xs font-extrabold text-slate-900 dark:text-white">Kartu KIP / KJP Plus / PKH</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Diunggah khusus pendaftar kuota Jalur Afirmasi Ekonomi.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">Opsional</span>
+              </div>
+
+              <label class="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 flex flex-col items-center justify-center text-center bg-slate-50 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                <i class="fa-solid fa-id-card text-xl text-slate-400 mb-1"></i>
+                <p class="text-xs font-bold text-slate-700 dark:text-slate-300">Unggah Kartu KIP / KJP Plus / DTKS</p>
+                <p class="text-[10px] text-slate-400">Klik untuk mencari scan kartu bantuan sosial</p>
+                <input type="file" accept=".pdf,.jpg,.png" class="hidden" onchange="showToast('Kartu bantuan afirmasi berhasil diunggah dan disimpan ke server.', 'success')">
+              </label>
+
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-slate-500 dark:text-slate-400">Status DTKS: <strong>Tidak Terdaftar</strong></span>
+                <button type="button" onclick="openModalSyaratAfirmasi()" class="text-blue-600 dark:text-blue-400 hover:underline font-semibold">Syarat Afirmasi</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= NAVIGASI AKSI BAWAH ================= -->
+        <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="nilai-prestasi.html" class="w-full sm:w-auto px-6 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali ke Nilai & Prestasi</span>
+          </a>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button onclick="showToast('Draf dokumen pendaftaran berhasil disimpan!', 'success')" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-floppy-disk"></i>
+              <span>Simpan Draf</span>
+            </button>
+            <a href="pilihan-sekolah-jalur.html" class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center justify-center gap-2">
+              <span>Simpan & Lanjut ke Pilihan Sekolah</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Input file tersembunyi global untuk replace berkas -->
+  <input type="file" id="hiddenGlobalFileInput" class="hidden" onchange="handleFileReplaced(this)">
+
+  <!-- ================= MODAL DIALOG: PRATINJAU DOKUMEN ================= -->
+  <div id="modalDocPreview" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 transition-all">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+            <i id="previewModalIcon" class="fa-solid fa-file-pdf"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" id="previewModalTitle">Pratinjau Dokumen</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400" id="previewModalFilename">dokumen.pdf</p>
+          </div>
+        </div>
+        <button onclick="closeDocPreview()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Preview Box Canvas -->
+      <div class="h-56 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center text-center p-4 space-y-2">
+        <i id="previewCanvasIcon" class="fa-solid fa-file-circle-check text-4xl text-blue-600 dark:text-blue-400"></i>
+        <div>
+          <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block" id="previewCanvasName">Dokumen Terverifikasi Sah</span>
+          <span class="text-[11px] text-slate-400 block mt-0.5" id="previewCanvasMeta">1.4 MB • Format Resmi Disdik DKI</span>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
+          <i class="fa-solid fa-check"></i> Lolos Validasi Otomatis
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-[11px] text-slate-400">Format: Wajib PDF/JPG asli berwarna</span>
+        <button onclick="closeDocPreview()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm">
+          Tutup Pratinjau
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DIALOG: SYARAT AFIRMASI ================= -->
+  <div id="modalSyaratAfirmasi" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 transition-all">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Syarat Kuota Jalur Afirmasi</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ketentuan Resmi PPDB Provinsi DKI Jakarta</p>
+          </div>
+        </div>
+        <button onclick="closeModalSyaratAfirmasi()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p>1. Terdaftar aktif sebagai penerima bantuan sosial pendidikan Kartu Jakarta Pintar (KJP Plus) atau Program Indonesia Pintar (PIP).</p>
+        <p>2. Tercantum dalam basis data terpadu kesejahteraan sosial (DTKS) Kementerian Sosial RI.</p>
+        <p>3. Bagi penyandang disabilitas, melampirkan surat rekomendasi asesmen dari psikolog berwenang atau pokja inklusi dinas.</p>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeModalSyaratAfirmasi()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    let activeReplacingDoc = '';
+
+    function previewDoc(title, filename, size, date, type) {
+      document.getElementById('previewModalTitle').innerText = title;
+      document.getElementById('previewModalFilename').innerText = filename;
+      document.getElementById('previewCanvasName').innerText = filename;
+      document.getElementById('previewCanvasMeta').innerText = `${size} • Diunggah pada ${date}`;
+
+      const iconEl = document.getElementById('previewModalIcon');
+      const canvasIcon = document.getElementById('previewCanvasIcon');
+      if (type === 'image') {
+        if (iconEl) iconEl.className = 'fa-regular fa-image text-lg';
+        if (canvasIcon) canvasIcon.className = 'fa-regular fa-id-badge text-4xl text-blue-600 dark:text-blue-400';
+      } else {
+        if (iconEl) iconEl.className = 'fa-solid fa-file-pdf text-lg';
+        if (canvasIcon) canvasIcon.className = 'fa-solid fa-file-circle-check text-4xl text-blue-600 dark:text-blue-400';
+      }
+
+      document.getElementById('modalDocPreview').classList.remove('hidden');
+    }
+
+    function closeDocPreview() {
+      document.getElementById('modalDocPreview').classList.add('hidden');
+    }
+
+    function triggerReplaceFile(docName) {
+      activeReplacingDoc = docName;
+      const fileInput = document.getElementById('hiddenGlobalFileInput');
+      if (fileInput) {
+        fileInput.value = '';
+        fileInput.click();
+      }
+    }
+
+    function handleFileReplaced(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        showToast(`Berkas ${activeReplacingDoc} (${file.name}) berhasil diperbarui dan disimpan!`, 'success');
+      }
+    }
+
+    function handleSPTJMUploaded(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const badge = document.getElementById('badgeSPTJM');
+        if (badge) {
+          badge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800 shrink-0";
+          badge.innerHTML = '<i class="fa-solid fa-check"></i> Terunggah';
+        }
+        showToast(`Berkas SPTJM (${file.name}) berhasil diunggah!`, 'success');
+      }
+    }
+
+    function downloadSPTJMTemplate() {
+      showToast('Mengunduh formulir Template SPTJM Resmi Kemendikbudristek (.DOCX)...', 'info');
+      setTimeout(() => {
+        showToast('Template Formulir SPTJM berhasil diunduh ke perangkat Anda!', 'success');
+      }, 800);
+    }
+
+    function openModalSyaratAfirmasi() {
+      document.getElementById('modalSyaratAfirmasi').classList.remove('hidden');
+    }
+
+    function closeModalSyaratAfirmasi() {
+      document.getElementById('modalSyaratAfirmasi').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // SINKRONISASI BUKTI PENDUKUNG PRESTASI DENGAN TAHAP NILAI & PRESTASI
+    // -------------------------------------------------------------------------
+    function renderSyncedPrestasiDocs() {
+      const container = document.getElementById('synced-prestasi-list');
+      const badge = document.getElementById('synced-prestasi-badge');
+      const totalEl = document.getElementById('synced-prestasi-total');
+      if (!container) return;
+
+      const list = window.PPDB_DUMMY_DATA?.getStudentPrestasi() || [];
+      if (!list || list.length === 0) {
+        if (badge) badge.innerText = '0 Piagam Sah';
+        if (totalEl) totalEl.innerText = '+0 Poin';
+        container.innerHTML = `
+          <div class="p-4 text-center bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-xs text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-trophy mb-1 text-base text-slate-400"></i>
+            <p>Belum ada sertifikat prestasi yang ditambahkan.</p>
+            <a href="nilai-prestasi.html" class="text-blue-600 dark:text-blue-400 font-bold hover:underline text-[11px] block mt-1">+ Tambah di formulir Prestasi</a>
+          </div>
+        `;
+        return;
+      }
+
+      let totalPoin = 0;
+      if (badge) badge.innerText = `${list.length} Piagam Sah`;
+
+      container.innerHTML = list.map((item) => {
+        const poin = Number(item.poin || 0);
+        totalPoin += poin;
+        const isAkademik = String(item.kategori || item.bidang || '').toLowerCase().includes('akademik') && !String(item.kategori || item.bidang || '').toLowerCase().includes('non');
+        const iconClass = isAkademik ? 'fa-solid fa-trophy text-amber-500' : 'fa-solid fa-medal text-blue-500';
+        const fileName = item.file_name || 'SERTIFIKAT.pdf';
+        const safeTitle = (item.nama || '').replace(/'/g, "\\'");
+        const safeFile = fileName.replace(/'/g, "\\'");
+
+        return `
+          <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between hover:border-blue-300 dark:hover:border-blue-700 transition">
+            <div class="flex items-center gap-2.5 truncate">
+              <i class="${iconClass} text-sm shrink-0"></i>
+              <div class="truncate">
+                <p class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">${item.nama}</p>
+                <p class="text-[10px] text-slate-400 truncate">${fileName} &bull; <span class="text-emerald-600 dark:text-emerald-400 font-semibold">+${poin} Poin</span> &bull; ${item.tingkat || 'Tingkat Provinsi'}</p>
+              </div>
+            </div>
+            <button type="button" onclick="previewDoc('${safeTitle}', '${safeFile}', '+${poin} Poin', '${item.tahun || 2024}', 'pdf')" class="p-1.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg transition shrink-0 ml-2" title="Lihat Dokumen">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      if (totalEl) totalEl.innerText = `+${totalPoin} Poin`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSyncedPrestasiDocs();
+    });
+
+    window.addEventListener('ppdb_data_updated', () => {
+      renderSyncedPrestasiDocs();
+    });
+  </script>
+</body>
+</html>

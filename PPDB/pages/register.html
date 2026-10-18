@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Akun PPDB - PPDB Online TA 2026/2027</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class'
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
+    
+    <!-- Top Floating Header for Back to Home & Theme Toggle -->
+    <div class="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+      <a href="../index.html" class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900 transition shadow-sm">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Beranda PPDB</span>
+      </a>
+
+      <button data-theme-toggle data-icon-family="fa" type="button" class="pointer-events-auto theme-toggle-btn shadow-sm">
+        <i class="theme-icon fa-solid fa-sun text-xs"></i>
+        <span class="theme-label">Mode terang</span>
+      </button>
+    </div>
+
+    <div class="min-h-screen grid lg:grid-cols-2">
+      <!-- Left Hero Banner -->
+      <section class="hidden lg:flex relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-800 p-12 text-white">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),transparent_35%)]"></div>
+        <div class="relative z-10 flex flex-col justify-between max-w-xl">
+          <div class="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm self-start">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm font-bold shadow-sm">
+              <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider">Registrasi Akun Baru</span>
+          </div>
+
+          <div class="space-y-6 my-auto py-10">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">PPDB DARING DKI JAKARTA 2026/2027</p>
+              <h1 class="mt-3 text-3xl sm:text-4xl font-extrabold leading-tight">Buat Akun Calon Peserta Didik Baru</h1>
+            </div>
+
+            <p class="max-w-lg text-sm text-blue-100/90 leading-relaxed">
+              Daftarkan akun resmi Anda untuk mengakses seluruh tahapan penerimaan siswa baru, pengisian formulir biodata, unggah berkas persyaratan, dan pemantauan hasil seleksi secara real-time.
+            </p>
+
+            <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm space-y-3">
+              <div class="flex items-center gap-3 text-xs text-blue-50">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-300 text-xs font-bold">✓</span>
+                <span>Terintegrasi langsung dengan database kependudukan SIAK Dukcapil</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-blue-50">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-300 text-xs font-bold">✓</span>
+                <span>Perhitungan radius koordinat domisili akurat berstandar WGS-84</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-blue-50">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-300 text-xs font-bold">✓</span>
+                <span>Verifikasi transparan dengan pemeringkatan jurnal live otomatis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-xs text-blue-200">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Server Layanan PPDB Online Aktif & Siap Menerima Pendaftaran</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Form Container -->
+      <main class="flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6 sm:p-10 pt-20 lg:pt-10">
+        <div class="w-full max-w-xl rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 sm:p-8 shadow-xl shadow-slate-200/50 dark:shadow-none">
+          <div class="mb-6 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xl shadow-sm">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h2 class="mt-4 text-2xl font-extrabold text-slate-900 dark:text-white">Pendaftaran Akun Baru</h2>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Isi data calon siswa di bawah ini dengan cermat dan benar</p>
+          </div>
+
+          <form id="registerForm" class="space-y-4" novalidate>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="fullName" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Nama Lengkap (Sesuai KK)</label>
+                <input id="fullName" type="text" pattern="[a-zA-Z\s]+" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30" placeholder="Contoh: Muhammad Rizky" required />
+                <p id="error-fullName" class="hidden mt-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1"></p>
+              </div>
+
+              <div>
+                <label for="phone" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Nomor WhatsApp Aktif</label>
+                <input id="phone" type="tel" pattern="[0-9]+" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30" placeholder="08xxxxxxxxxx" required />
+                <p id="error-phone" class="hidden mt-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1"></p>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="nisn" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">NISN (10 Digit)</label>
+                <input id="nisn" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 font-mono" placeholder="0084921049" required />
+                <p id="error-nisn" class="hidden mt-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1"></p>
+              </div>
+
+              <div>
+                <label for="registerEmail" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Alamat Email Aktif</label>
+                <input id="registerEmail" type="email" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-xs text-slate-900 dark:text-slate-100 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30" placeholder="siswa@email.com" required />
+                <p id="error-registerEmail" class="hidden mt-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="photo" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Unggah Pasfoto 3x4 (Latar Merah / Seragam)</label>
+              <input id="photo" type="file" accept=".jpg,.jpeg,.png" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-600 dark:text-slate-300 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900" required />
+              <p id="error-photo" class="hidden mt-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1"></p>
+            </div>
+
+            <div id="container-documents" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 space-y-3.5 transition">
+              <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/60 pb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-file-circle-check text-blue-600 dark:text-blue-400 text-sm"></i>
+                  <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200">Unggah Dokumen Wajib Persyaratan:</span>
+                </div>
+                <span class="text-[10px] text-slate-400">PDF, JPG, PNG (Maks 2MB)</span>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <!-- 1. KK -->
+                <div id="card-docKK" class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-1.5 shadow-sm transition">
+                  <div class="flex items-center justify-between">
+                    <label for="docKK" class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-users-rectangle text-blue-600 text-[11px]"></i> Kartu Keluarga (KK) <span class="text-rose-500">*</span>
+                    </label>
+                    <span id="docKK_status" class="text-[10px] text-slate-400">Belum diunggah</span>
+                  </div>
+                  <input id="docKK" type="file" accept=".pdf,.jpg,.jpeg,.png" data-required-doc class="w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/60 dark:file:text-blue-300 cursor-pointer" required />
+                  <p id="error-docKK" class="hidden text-[10px] font-semibold text-rose-600 dark:text-rose-400"></p>
+                </div>
+
+                <!-- 2. Akta Kelahiran -->
+                <div id="card-docAkta" class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-1.5 shadow-sm transition">
+                  <div class="flex items-center justify-between">
+                    <label for="docAkta" class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-certificate text-emerald-600 text-[11px]"></i> Akta Kelahiran <span class="text-rose-500">*</span>
+                    </label>
+                    <span id="docAkta_status" class="text-[10px] text-slate-400">Belum diunggah</span>
+                  </div>
+                  <input id="docAkta" type="file" accept=".pdf,.jpg,.jpeg,.png" data-required-doc class="w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-950/60 dark:file:text-emerald-300 cursor-pointer" required />
+                  <p id="error-docAkta" class="hidden text-[10px] font-semibold text-rose-600 dark:text-rose-400"></p>
+                </div>
+
+                <!-- 3. Ijazah / SKL SMP -->
+                <div id="card-docSKL" class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-1.5 shadow-sm transition">
+                  <div class="flex items-center justify-between">
+                    <label for="docSKL" class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-graduation-cap text-purple-600 text-[11px]"></i> Ijazah / SKL SMP <span class="text-rose-500">*</span>
+                    </label>
+                    <span id="docSKL_status" class="text-[10px] text-slate-400">Belum diunggah</span>
+                  </div>
+                  <input id="docSKL" type="file" accept=".pdf,.jpg,.jpeg,.png" data-required-doc class="w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 dark:file:bg-purple-950/60 dark:file:text-purple-300 cursor-pointer" required />
+                  <p id="error-docSKL" class="hidden text-[10px] font-semibold text-rose-600 dark:text-rose-400"></p>
+                </div>
+
+                <!-- 4. KTP Ortu -->
+                <div id="card-docKTPOrtu" class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-1.5 shadow-sm transition">
+                  <div class="flex items-center justify-between">
+                    <label for="docKTPOrtu" class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <i class="fa-solid fa-address-card text-amber-600 text-[11px]"></i> KTP Elektronik Ortu <span class="text-rose-500">*</span>
+                    </label>
+                    <span id="docKTPOrtu_status" class="text-[10px] text-slate-400">Belum diunggah</span>
+                  </div>
+                  <input id="docKTPOrtu" type="file" accept=".pdf,.jpg,.jpeg,.png" data-required-doc class="w-full text-[11px] text-slate-600 dark:text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 dark:file:bg-amber-950/60 dark:file:text-amber-300 cursor-pointer" required />
+                  <p id="error-docKTPOrtu" class="hidden text-[10px] font-semibold text-rose-600 dark:text-rose-400"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="registerPassword" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Kata Sandi (Password)</label>
+                <div class="relative">
+                  <input id="registerPassword" type="password" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-4 pr-10 py-2.5 text-xs text-slate-900 dark:text-slate-100 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30" placeholder="Minimal 8 karakter" required />
+                  <button type="button" onclick="togglePasswordVisibility('registerPassword', 'eyeRegisterPassword')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition" aria-label="Lihat password">
+                    <i id="eyeRegisterPassword" class="fa-regular fa-eye text-xs"></i>
+                  </button>
+                </div>
+                <p id="error-registerPassword" class="hidden mt-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1"></p>
+              </div>
+
+              <div>
+                <label for="confirmPassword" class="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-300">Ulangi Kata Sandi</label>
+                <div class="relative">
+                  <input id="confirmPassword" type="password" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-4 pr-10 py-2.5 text-xs text-slate-900 dark:text-slate-100 outline-none transition focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30" placeholder="Konfirmasi password" required />
+                  <button type="button" onclick="togglePasswordVisibility('confirmPassword', 'eyeConfirmPassword')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition" aria-label="Lihat konfirmasi password">
+                    <i id="eyeConfirmPassword" class="fa-regular fa-eye text-xs"></i>
+                  </button>
+                </div>
+                <p id="error-confirmPassword" class="hidden mt-1 text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1"></p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+              <input id="terms" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer" />
+              <label for="terms" class="text-xs text-slate-600 dark:text-slate-400 cursor-pointer leading-relaxed">
+                Saya menyetujui seluruh <span class="font-bold text-slate-800 dark:text-slate-200">syarat & ketentuan PPDB</span> serta menjamin keabsahan seluruh data yang saya isikan.
+              </label>
+            </div>
+
+            <button type="submit" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 shadow-lg shadow-blue-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Daftar Akun Baru Sekarang</span>
+            </button>
+
+            <div id="registerMessage" class="hidden text-xs p-3 rounded-xl"></div>
+          </form>
+
+          <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+            Sudah memiliki akun terdaftar?
+            <a href="index.html" class="font-extrabold text-blue-600 dark:text-blue-400 hover:underline">Masuk di sini</a>
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

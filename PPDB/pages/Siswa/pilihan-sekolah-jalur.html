@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilihan Sekolah & Jalur - PPDB Online TA 2025/2026</title>
+
+  <!-- Font Google: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+
+
+  <!-- Custom CSS lokal -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-['Plus_Jakarta_Sans'] antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOPBAR HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="px-4 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- Brand & Info Wilayah -->
+      <div class="flex items-center gap-3">
+        <button id="sidebarToggle" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight leading-none">PPDB Online TA 2025/2026</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 rounded-full">
+              DKI Jakarta • Jenjang SMA
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1">Dinas Pendidikan Provinsi DKI Jakarta</p>
+        </div>
+      </div>
+
+      <!-- NISN, Bantuan & Profil Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <i class="fa-regular fa-id-badge text-blue-600 dark:text-blue-400"></i>
+          <span>Identitas: NISN: <strong data-student-nisn>0084921049</strong></span>
+        </div>
+
+        <a href="#bantuan" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400">
+          <i class="fa-regular fa-circle-question text-slate-400"></i>
+          <span>Bantuan Teknis</span>
+        </a>
+
+        <button aria-label="Notifikasi" class="relative p-2 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button data-theme-toggle data-icon-family="fa" type="button" class="theme-toggle-btn">
+          <i class="theme-icon fa-solid fa-sun text-xs"></i>
+          <span class="theme-label">Mode terang</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" 
+               alt="Muhammad Rizky Pratama" 
+               class="w-9 h-9 rounded-full object-cover border-2 border-blue-600/30">
+          <div class="hidden sm:block text-left">
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight" data-session-name data-student-name>Muhammad Rizky Pratama</p>
+            <p class="text-[11px] font-medium text-blue-600 dark:text-blue-400" data-session-role>Calon Peserta Didik</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= CONTAINER UTAMA ================= -->
+  <div class="max-w-[1600px] mx-auto flex flex-1 w-full min-h-[calc(100vh-72px)]">
+
+    <!-- Overlay Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-20 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+    <!-- ================= SIDEBAR NAVIGASI ================= -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0 overflow-y-auto">
+      <div>
+        <!-- Judul Portal & Card Progres 90% -->
+        <div class="mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-900 dark:text-white">Portal PPDB Online</p>
+          <p class="text-[11px] text-slate-400 mb-3">Calon Siswa Baru</p>
+
+          <div class="p-3 bg-blue-50/60 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/40 rounded-xl space-y-1.5">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="font-bold text-slate-700 dark:text-slate-300">Progres Pendaftaran</span>
+              <span class="font-extrabold text-blue-600 dark:text-blue-400">90%</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-blue-600 h-full w-[90%]"></div>
+            </div>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 pt-0.5 flex items-center gap-1">
+              <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i>
+              <span>Tahap akhir penetapan sekolah</span>
+            </p>
+          </div>
+        </div>
+
+        <nav class="space-y-1">
+          <!-- 1. Dashboard -->
+          <a href="dashboard-siswa.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-table-columns text-sm"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <!-- 2. Data Diri (Selesai) -->
+          <a href="data-diri.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-regular fa-user text-sm"></i>
+              <span>Data Diri</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 3. Data Orang Tua (Selesai) -->
+          <a href="data-ortu.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-users text-sm"></i>
+              <span>Data Orang Tua</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 4. Nilai & Prestasi (Selesai) -->
+          <a href="nilai-prestasi.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-award text-sm"></i>
+              <span>Nilai & Prestasi</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 5. Unggah Dokumen (Selesai) -->
+          <a href="unggah-dokumen.html" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+              <span>Unggah Dokumen</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
+          </a>
+
+          <!-- 6. Pilihan Sekolah & Jalur (Aktif Saat Ini) -->
+          <a href="pilihan-sekolah-jalur.html" class="sidebar-item active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-school text-sm"></i>
+              <span>Pilihan Sekolah & Jalur</span>
+            </div>
+            <span class="px-2 py-0.5 bg-white text-blue-600 text-[10px] font-extrabold rounded">Aktif</span>
+          </a>
+
+          <!-- 7. Status Verifikasi -->
+          <a href="status-verifikasi.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+            <span>Status Verifikasi</span>
+          </a>
+
+          <!-- 8. Cetak Bukti -->
+          <a href="cetak-bukti.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-print text-sm"></i>
+            <span>Cetak Bukti Pendaftaran</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menu Footer Sidebar -->
+      <div class="pt-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-2 text-slate-500 dark:text-slate-400 text-xs mt-auto shrink-0">
+        <a href="#" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-regular fa-file-pdf"></i>
+          <span>Panduan Pendaftaran</span>
+        </a>
+        <a href="#bantuan" class="flex items-center gap-2 px-2 py-1.5 hover:text-slate-900 dark:hover:text-white transition">
+          <i class="fa-solid fa-headset"></i>
+          <span>Pusat Bantuan</span>
+        </a>
+        <a href="../index.html" onclick="logout(); return false;" class="flex items-center gap-2 px-2 py-1.5 text-rose-600 hover:text-rose-700 transition">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Keluar Akun</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ================= AREA KONTEN ================= -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-36 overflow-y-auto">
+      <div class="space-y-6 max-w-5xl mx-auto">
+        
+        <!-- Breadcrumb Navigasi -->
+        <nav class="text-xs text-slate-400 flex items-center gap-1.5">
+          <a href="dashboard-siswa.html" class="hover:text-slate-600 dark:hover:text-slate-300">Beranda</a>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span>Data Pendaftaran</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          <span class="text-blue-600 dark:text-blue-400 font-semibold">Pilihan Sekolah & Jalur</span>
+        </nav>
+
+        <!-- Header Judul Halaman -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Pemilihan Jalur Pendaftaran & Sekolah Tujuan</h2>
+              <span class="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-extrabold rounded-md uppercase">Tahap 5: Finalisasi</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Tentukan jalur penerimaan yang paling optimal berdasarkan kualifikasi berkas dan tetapkan urutan prioritas SMA negeri tujuan Anda.
+            </p>
+          </div>
+
+          <button onclick="if(window.showToast) window.showToast('Mengunduh Petunjuk Teknis PPDB SMA DKI Jakarta 2026/2027...', 'info');" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-2 transition shadow-sm shrink-0 self-start md:self-auto">
+            <i class="fa-solid fa-download text-blue-600 dark:text-blue-400"></i>
+            <span>Unduh Juknis PPDB</span>
+          </button>
+        </div>
+
+        <!-- STEPPER 5 LANGKAH (Tahap 1-4 Selesai, Tahap 5 Aktif) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            
+            <a href="data-diri.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">Langkah 1 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Data Diri</span>
+              </div>
+            </a>
+
+            <a href="data-ortu.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">Langkah 2 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Data Orang Tua</span>
+              </div>
+            </a>
+
+            <a href="nilai-prestasi.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">Langkah 3 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Nilai & Prestasi</span>
+              </div>
+            </a>
+
+            <a href="unggah-dokumen.html" class="flex items-center gap-3 p-2.5 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 transition">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">Langkah 4 • Selesai</span>
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Unggah Dokumen</span>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-3 p-2.5 bg-blue-600 text-white rounded-xl shadow-sm">
+              <span class="w-6 h-6 rounded-full bg-white/20 text-white flex items-center justify-center text-xs font-bold shrink-0">5</span>
+              <div class="overflow-hidden">
+                <span class="block text-[10px] font-bold text-blue-200 uppercase">Langkah 5 • Aktif</span>
+                <span class="block text-xs font-bold truncate">Pilihan & Konfirmasi</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= BAGIAN 1: PILIH JALUR SELEKSI ================= -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs">1</span>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Pilih Jalur Seleksi Masuk PPDB</h3>
+            </div>
+            <span class="text-[11px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800/60">
+              SK Kadisdik No. 421/2025
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="jalur-cards-grid">
+            
+            <!-- Jalur 1: Zonasi -->
+            <div id="card-jalur-zonasi" onclick="selectJalur('zonasi')" class="relative rounded-2xl border-2 border-blue-600 bg-blue-50/20 dark:bg-blue-950/20 p-5 shadow-sm flex flex-col justify-between transition hover:shadow-md ring-2 ring-blue-500/10 cursor-pointer select-none">
+              <div class="absolute -top-3 left-4 bg-blue-600 text-white text-[10px] font-extrabold px-3 py-0.5 rounded-full shadow-sm flex items-center gap-1">
+                <i class="fa-solid fa-star text-[9px]"></i> Rekomendasi Domisili (850m)
+              </div>
+              <div class="mt-2">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </span>
+                  <i id="radio-jalur-zonasi" class="fa-solid fa-circle-dot text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">Jalur Zonasi Domisili</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Berdasarkan titik koordinat Kartu Keluarga ke sekolah terdekat dalam zonasi kelurahan.</p>
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Alokasi Kuota</span>
+                    <span class="font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800">50% Total Kursi</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Syarat KK</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-200">Min. 1 Thn Domisili</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2">
+                <span id="badge-jalur-zonasi" class="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 w-full justify-center">
+                  <i class="fa-solid fa-circle-check"></i> Memenuhi Kualifikasi
+                </span>
+              </div>
+            </div>
+
+            <!-- Jalur 2: Prestasi -->
+            <div id="card-jalur-prestasi" onclick="selectJalur('prestasi')" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between hover:border-blue-400 transition cursor-pointer select-none">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-award"></i>
+                  </span>
+                  <i id="radio-jalur-prestasi" class="fa-regular fa-circle text-slate-300 dark:text-slate-600 text-xl"></i>
+                </div>
+                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">Jalur Prestasi</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Seleksi gabungan nilai rata-rata rapor semester 1-5 ditambah sertifikat kejuaraan resmi.</p>
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Alokasi Kuota</span>
+                    <span class="font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">25% Total Kursi</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Rerata Rapor</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-200">Min. 85.0 (91.80)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2">
+                <span id="badge-jalur-prestasi" class="text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 py-1.5 px-2 rounded-lg block">
+                  Dapat dipilih jika lintas zona
+                </span>
+              </div>
+            </div>
+
+            <!-- Jalur 3: Afirmasi -->
+            <div id="card-jalur-afirmasi" onclick="selectJalur('afirmasi')" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between hover:border-blue-400 transition cursor-pointer select-none">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                  </span>
+                  <i id="radio-jalur-afirmasi" class="fa-regular fa-circle text-slate-300 dark:text-slate-600 text-xl"></i>
+                </div>
+                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">Jalur Afirmasi</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dikhususkan bagi calon murid penerima bantuan KJP Plus/PIP atau disabilitas.</p>
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Alokasi Kuota</span>
+                    <span class="font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">20% Total Kursi</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Basis Data</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-200">DTKS Kemensos</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2">
+                <span id="badge-jalur-afirmasi" class="text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 py-1.5 px-2 rounded-lg block">
+                  Perlu sinkronisasi KJP
+                </span>
+              </div>
+            </div>
+
+            <!-- Jalur 4: Mutasi Kerja -->
+            <div id="card-jalur-mutasi" onclick="selectJalur('mutasi')" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between hover:border-blue-400 transition cursor-pointer select-none">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-briefcase"></i>
+                  </span>
+                  <i id="radio-jalur-mutasi" class="fa-regular fa-circle text-slate-300 dark:text-slate-600 text-xl"></i>
+                </div>
+                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">Jalur Mutasi Kerja</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Khusus calon murid yang mengikuti mutasi tugas orang tua (TNI/Polri/ASN/BUMN).</p>
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Alokasi Kuota</span>
+                    <span class="font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">5% Total Kursi</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-slate-500 dark:text-slate-400">Bukti Wajib</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-200">SK Mutasi Kantor</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2">
+                <span id="badge-jalur-mutasi" class="text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 py-1.5 px-2 rounded-lg block">
+                  Lampiran SK Penugasan
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= BAGIAN 2: PRIORITAS PILIHAN SEKOLAH ================= -->
+        <section class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs">2</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Prioritas Pilihan Sekolah Menengah Atas (SMA Negeri Tujuan)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Maksimal 3 sekolah negeri. Seleksi dilakukan bertingkat mulai dari Prioritas 1.</p>
+              </div>
+            </div>
+            <button onclick="openSchoolPicker(-1)" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+              <i class="fa-solid fa-magnifying-glass-location"></i> Cari &amp; Ganti Sekolah Lain
+            </button>
+          </div>
+
+          <!-- Petunjuk Box -->
+          <div class="p-3.5 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 rounded-xl text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-info text-blue-600 dark:text-blue-400 mt-0.5 text-sm"></i>
+            <div>
+              <strong class="text-blue-900 dark:text-blue-200">Petunjuk Urutan Prioritas Seleksi:</strong>
+              Sistem penerimaan menyaring pendaftar di <strong>Pilihan 1</strong> terlebih dahulu. Jika kuota penuh terisi siswa berjarak lebih dekat, berkas otomatis digeser ke <strong>Pilihan 2</strong> dan <strong>Pilihan 3</strong> tanpa membatalkan hak seleksi Anda.
+            </div>
+          </div>
+
+          <!-- Dynamic Container for 3 Priority Schools -->
+          <div id="container-pilihan-sekolah" class="space-y-4">
+            <!-- Will be dynamically populated and hydrated by renderPilihanSekolah() -->
+          </div>
+        </section>
+
+        <!-- ================= BAGIAN 3: SIMULASI PELUANG & GEOSPASIAL ================= -->
+        <section class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs">3</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Simulasi Peluang &amp; Perhitungan Geospasial Zonasi</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Analisis prediktif berdasarkan riwayat passing grade zonasi tahun ajaran sebelumnya.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            
+            <!-- Map Simulation Column (7) -->
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span id="sim-route-title" class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <i class="fa-solid fa-map-location-dot text-blue-600 dark:text-blue-400"></i>
+                    <span>Simulasi Geospasial Rute Domisili &rarr; <span id="sim-school-name" class="text-blue-600 dark:text-blue-400">SMAN 8 Jakarta</span></span>
+                  </span>
+                  <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check text-emerald-500"></i> Terverifikasi SIAK Dukcapil
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Visualisasi peta radius zonasi berbasis koordinat resmi WGS-84 Badan Informasi Geospasial (BIG).
+                </p>
+              </div>
+
+              <!-- High-Fidelity Vector Dummy Map Visual Box -->
+              <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 shadow-inner select-none">
+                
+                <!-- SVG Vector GIS Map Canvas -->
+                <svg id="vectorZonasiMap" viewBox="0 0 650 360" class="w-full h-full object-cover transition-transform duration-300 origin-center" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Background Pattern -->
+                  <rect width="650" height="360" fill="#f8fafc" class="dark:hidden"/>
+                  <rect width="650" height="360" fill="#0f172a" class="hidden dark:block"/>
+
+                  <!-- Fine Coordinate Grid Lines -->
+                  <defs>
+                    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cbd5e1" stroke-width="0.75" stroke-dasharray="3,3" opacity="0.6"/>
+                    </pattern>
+                    <pattern id="gridPatternDark" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.75" stroke-dasharray="3,3" opacity="0.6"/>
+                    </pattern>
+                  </defs>
+                  <rect width="650" height="360" fill="url(#gridPattern)" class="dark:hidden"/>
+                  <rect width="650" height="360" fill="url(#gridPatternDark)" class="hidden dark:block"/>
+
+                  <!-- Green Parks / Open Space -->
+                  <path d="M 40 40 Q 90 20, 140 50 T 210 90 L 160 140 Q 80 130, 40 90 Z" fill="#dcfce7" class="dark:fill-emerald-950/30" opacity="0.8"/>
+                  <path d="M 420 220 Q 480 200, 540 230 T 610 270 L 560 320 Q 480 320, 430 270 Z" fill="#dcfce7" class="dark:fill-emerald-950/30" opacity="0.8"/>
+                  
+                  <!-- River / Canal Curve (Sungai Ciliwung Flow) -->
+                  <path d="M -20 260 Q 180 220, 320 290 T 670 190" fill="none" stroke="#93c5fd" stroke-width="14" opacity="0.65" stroke-linecap="round"/>
+                  <path d="M -20 260 Q 180 220, 320 290 T 670 190" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="8,6" opacity="0.9"/>
+
+                  <!-- Road Networks (Streets & Avenues) -->
+                  <g stroke="#ffffff" class="dark:stroke-slate-800" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="0" y1="120" x2="650" y2="120" />
+                    <line x1="160" y1="0" x2="160" y2="360" />
+                    <line x1="460" y1="0" x2="460" y2="360" />
+                    <path d="M 0 40 L 650 300" />
+                    <path d="M 100 360 L 580 0" />
+                  </g>
+                  <g stroke="#e2e8f0" class="dark:stroke-slate-700" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="0" y1="120" x2="650" y2="120" />
+                    <line x1="160" y1="0" x2="160" y2="360" />
+                    <line x1="460" y1="0" x2="460" y2="360" />
+                    <path d="M 0 40 L 650 300" />
+                    <path d="M 100 360 L 580 0" />
+                  </g>
+
+                  <!-- Secondary Local Roads -->
+                  <g stroke="#cbd5e1" class="dark:stroke-slate-600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+                    <line x1="0" y1="190" x2="650" y2="190" />
+                    <line x1="280" y1="0" x2="280" y2="360" />
+                    <line x1="380" y1="0" x2="380" y2="360" />
+                    <line x1="0" y1="60" x2="650" y2="60" />
+                  </g>
+
+                  <!-- Street Names (Typography on Map) -->
+                  <text x="35" y="113" font-family="sans-serif" font-size="9" font-weight="bold" fill="#64748b">JL. CEMPAKA PUTIH TENGAH</text>
+                  <text x="360" y="52" font-family="sans-serif" font-size="9" font-weight="bold" fill="#64748b">JL. TAMAN BUKIT DURI</text>
+                  <text x="470" y="160" font-family="sans-serif" font-size="9" font-weight="bold" fill="#64748b" transform="rotate(90 470,160)">JL. RAYA PASAR MINGGU</text>
+
+                  <!-- ZONASI SAFE RADIUS (1.250 Meter Circle Around School) -->
+                  <!-- Center School at (450, 200) -->
+                  <circle cx="450" cy="200" r="145" fill="#3b82f6" fill-opacity="0.12" stroke="#2563eb" stroke-width="2" stroke-dasharray="8,5" />
+                  <circle cx="450" cy="200" r="85" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4,4" />
+                  <circle cx="450" cy="200" r="25" fill="#3b82f6" fill-opacity="0.1" />
+
+                  <!-- ROUTE LINE (Domisili Siswa 180, 110 -> SMAN 8 450, 200) -->
+                  <!-- Smooth Polyline -->
+                  <path id="routeLine" d="M 180 110 Q 280 120, 340 160 T 450 200" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-dasharray="10,6" class="animate-pulse" />
+                  
+                  <!-- Distance Badge Along the Route -->
+                  <g transform="translate(305, 135)">
+                    <rect x="-35" y="-12" width="70" height="22" rx="11" fill="#1e293b" stroke="#ffffff" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))"/>
+                    <text x="0" y="3" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffffff">850 Meter</text>
+                  </g>
+
+                  <!-- DOMISILI CALON SISWA PIN (180, 110) -->
+                  <g transform="translate(180, 110)">
+                    <!-- Radar Ping Waves -->
+                    <circle cx="0" cy="0" r="22" fill="#2563eb" opacity="0.35" class="animate-ping" style="animation-duration: 2.2s;"/>
+                    <circle cx="0" cy="0" r="14" fill="#3b82f6" opacity="0.4"/>
+                    <!-- Pin Marker Body -->
+                    <path d="M 0 0 C -12 -12 -12 -28 0 -28 C 12 -28 12 -12 0 0 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2.5" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.35))"/>
+                    <circle cx="0" cy="-18" r="5" fill="#ffffff"/>
+                    <!-- Coordinate Tag on Top of Student Pin -->
+                    <g transform="translate(0, -36)">
+                      <rect x="-75" y="-18" width="150" height="22" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.2))"/>
+                      <text x="0" y="-4" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#1e293b">🏠 Domisili Calon Siswa</text>
+                    </g>
+                  </g>
+
+                  <!-- SMAN 8 JAKARTA PIN (450, 200) -->
+                  <g transform="translate(450, 200)">
+                    <!-- Radar Ring -->
+                    <circle cx="0" cy="0" r="18" fill="#ef4444" opacity="0.3"/>
+                    <!-- Pin Marker Body -->
+                    <path d="M 0 0 C -14 -14 -14 -32 0 -32 C 14 -32 14 -14 0 0 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.5" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.35))"/>
+                    <circle cx="0" cy="-20" r="5.5" fill="#ffffff"/>
+                    <!-- School Tag -->
+                    <g transform="translate(0, -40)">
+                      <rect x="-65" y="-18" width="130" height="22" rx="6" fill="#1e293b" stroke="#ffffff" stroke-width="1.2" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.25))"/>
+                      <text x="0" y="-4" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">🏫 SMAN 8 Jakarta</text>
+                    </g>
+                  </g>
+                </svg>
+
+                <!-- Floating Coordinates Overlay Bar (Top Left) -->
+                <div class="absolute top-3 left-3 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3 py-1.5 rounded-xl shadow-md border border-slate-200 dark:border-slate-700 text-xs flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></span>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block leading-none">Koordinat Siswa (SIAK)</span>
+                    <span class="font-mono font-bold text-slate-800 dark:text-slate-100 text-xs">-6.223841, 106.858291</span>
+                  </div>
+                </div>
+
+                <!-- Floating Zoom Controls (Top Right) -->
+                <div class="absolute top-3 right-3 z-10 flex flex-col gap-1 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-1 rounded-xl shadow-md border border-slate-200 dark:border-slate-700">
+                  <button type="button" onclick="zoomVectorMap(1.15)" title="Perbesar Peta" class="w-7 h-7 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-xs font-bold transition">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                  <button type="button" onclick="zoomVectorMap(0.85)" title="Perkecil Peta" class="w-7 h-7 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-xs font-bold transition">
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
+                  <button type="button" onclick="resetVectorMapZoom()" title="Reset Tampilan" class="w-7 h-7 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-xs transition">
+                    <i class="fa-solid fa-arrows-to-dot"></i>
+                  </button>
+                </div>
+
+                <!-- Floating Status Badge (Bottom Left) -->
+                <div class="absolute bottom-3 left-3 z-10 bg-slate-900/85 backdrop-blur-md text-white text-[10px] font-semibold px-3 py-1.5 rounded-lg flex items-center gap-2 shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>Radius Zonasi Aman: &lt; 1.250 m (Terpenuhi: 850 m)</span>
+                </div>
+
+                <!-- Floating School Badge (Bottom Right) -->
+                <div class="absolute bottom-3 right-3 z-10 bg-blue-600 text-white px-3 py-1.5 rounded-lg shadow-lg font-bold text-xs flex items-center gap-2">
+                  <i class="fa-solid fa-school"></i>
+                  <span id="sim-badge-school">SMAN 8 Jakarta (850 m)</span>
+                </div>
+              </div>
+
+              <!-- Dedicated Coordinates Breakdown Card (Student & School) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                
+                <!-- Card Koordinat Siswa -->
+                <div class="p-3 bg-blue-50/70 dark:bg-blue-950/30 rounded-xl border border-blue-200 dark:border-blue-900/50 flex items-start gap-2.5">
+                  <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">
+                    <i class="fa-solid fa-house-chimney"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Koordinat Calon Siswa</span>
+                      <span class="text-[9px] font-semibold text-emerald-600 dark:text-emerald-400">Presisi GPS 100%</span>
+                    </div>
+                    <p class="font-mono font-extrabold text-xs text-slate-800 dark:text-white mt-0.5">
+                      Lat: -6.223841, Lng: 106.858291
+                    </p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      Jl. Cempaka Putih Tengah No. 14, RT 04 / RW 07
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card Koordinat Sekolah -->
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 flex items-start gap-2.5">
+                  <div class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between">
+                      <span id="mapSchoolTitle" class="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Koordinat SMAN 8 Jakarta</span>
+                      <span id="mapSchoolDistBadge" class="text-[9px] font-bold text-blue-600 dark:text-blue-400">Jarak: 850 m</span>
+                    </div>
+                    <p id="mapSchoolCoords" class="font-mono font-extrabold text-xs text-slate-800 dark:text-white mt-0.5">
+                      Lat: -6.225500, Lng: 106.858700
+                    </p>
+                    <p id="mapSchoolAddress" class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                      Jl. Taman Bukit Duri No. 2, Tebet, Jakarta Selatan
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Footer BIG info -->
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
+                <span>Standar Proyeksi: WGS-84 Badan Informasi Geospasial</span>
+                <button type="button" onclick="openGeoportalModal()" class="text-blue-600 dark:text-blue-400 font-bold hover:underline flex items-center gap-1">
+                  <span>Lihat Geoportal DKI</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Opportunities Score Column (5) -->
+            <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-700/60 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Prediksi Sistem PPDB</span>
+                  <i class="fa-solid fa-chart-line text-blue-600 dark:text-blue-400"></i>
+                </div>
+
+                <div id="sim-indicator-box" class="mt-3 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Indikator Peluang Lolos</span>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span id="sim-indicator-dot" class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span id="sim-indicator-text" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">Sangat Tinggi</span>
+                  </div>
+                  <p id="sim-indicator-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Kategori: <strong>Zona Prioritas 1</strong> (Kelurahan Bukit Duri, zona sama dengan sekolah).
+                  </p>
+                </div>
+
+                <div class="space-y-2.5 mt-4 text-xs">
+                  <div class="flex justify-between items-center py-1.5 border-b border-slate-200 dark:border-slate-700/60">
+                    <span id="sim-label-stat1" class="text-slate-500 dark:text-slate-400">Jarak ke Prioritas 1:</span>
+                    <span id="sim-stat-distance" class="font-extrabold text-blue-600 dark:text-blue-400">850 meter</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1.5 border-b border-slate-200 dark:border-slate-700/60">
+                    <span id="sim-label-stat2" class="text-slate-500 dark:text-slate-400">Batas Aman 2024:</span>
+                    <span id="sim-stat-passing" class="font-bold text-slate-800 dark:text-slate-200">1.250 meter</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1.5 border-b border-slate-200 dark:border-slate-700/60">
+                    <span id="sim-label-stat3" class="text-slate-500 dark:text-slate-400">Margin Keamanan:</span>
+                    <span id="sim-stat-margin" class="font-bold text-emerald-600 dark:text-emerald-400">+400 m lebih dekat</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1.5">
+                    <span id="sim-label-stat4" class="text-slate-500 dark:text-slate-400">Nilai Rapor Cadangan:</span>
+                    <span id="sim-stat-secondary" class="font-bold text-slate-800 dark:text-slate-200">91.80 (Prioritas Seleksi 2)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-white dark:bg-slate-900 rounded-lg text-[11px] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                <strong class="text-slate-800 dark:text-slate-200 block mb-0.5">Catatan Perangkingan:</strong>
+                Posisi bersifat real-time selama masa pendaftaran berlangsung hingga penutupan tahapan PPDB online.
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= BAGIAN 4: PAKTA INTEGRITAS ================= -->
+        <section class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs">4</span>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Lembar Konfirmasi & Pakta Integritas Pendaftaran</h3>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-700 dark:text-slate-300 space-y-2">
+            <div class="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold">
+              <i class="fa-solid fa-scale-balanced"></i>
+              <span>Pernyataan Mutlak Calon Siswa & Orang Tua/Wali:</span>
+            </div>
+            <p class="leading-relaxed">
+              1. Saya menyatakan dengan sadar dan sesungguhnya bahwa seluruh data isian pilihan sekolah, jalur pendaftaran, serta koordinat geospasial domisili adalah sah dan benar sesuai Kartu Keluarga asli.
+            </p>
+            <p class="leading-relaxed">
+              2. Apabila di kemudian hari terbukti terdapat pemalsuan data koordinat domisili atau manipulasi data kependudukan, saya bersedia menerima sanksi pembatalan kelulusan seleksi PPDB sesuai regulasi hukum yang berlaku.
+            </p>
+          </div>
+
+          <label class="flex items-start gap-3 p-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 hover:bg-blue-50/70 transition cursor-pointer select-none">
+            <input id="paktaCheck" type="checkbox" checked class="w-4 h-4 mt-0.5 rounded text-blue-600 focus:ring-blue-600 border-slate-300">
+            <span class="text-xs text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
+              Saya telah membaca, memahami, dan menyetujui seluruh ketentuan di atas. Saya menyatakan bahwa seluruh data yang diisikan telah sesuai dan <strong class="text-blue-600 dark:text-blue-400 underline">tidak dapat diubah kembali</strong> setelah disimpan permanen.
+            </span>
+          </label>
+        </section>
+
+        <!-- ================= NAVIGASI AKSI BAWAH ================= -->
+        <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="unggah-dokumen.html" class="w-full sm:w-auto px-6 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali ke Unggah Dokumen</span>
+          </a>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button onclick="showToast('Draf pilihan sekolah berhasil disimpan ke sistem PPDB!', 'success')" class="w-full sm:w-auto px-5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-floppy-disk"></i>
+              <span>Simpan Draf</span>
+            </button>
+            <button onclick="openModalKonfirmasi()" class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/25 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>Konfirmasi & Kunci Pendaftaran</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODAL DIALOG: KONFIRMASI FINAL KUNCI ================= -->
+  <div id="modalKonfirmasi" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 transition-all">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Kunci Pendaftaran Permanen?</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Setelah dikunci, pilihan sekolah tidak dapat diubah kembali.</p>
+        </div>
+      </div>
+
+      <!-- Recap Data Siswa & Pilihan -->
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Nama Calon Siswa:</span>
+          <span class="font-extrabold text-slate-800 dark:text-slate-200" data-session-name>Muhammad Rizky Pratama</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">NISN:</span>
+          <span class="font-mono font-bold text-slate-800 dark:text-slate-200" data-student-nisn>0084921049</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Jalur Dipilih:</span>
+          <span id="recap-modal-jalur" class="font-bold text-blue-600 dark:text-blue-400">Jalur Zonasi Domisili (50%)</span>
+        </div>
+        <div class="flex justify-between border-t border-slate-200 dark:border-slate-700 pt-2">
+          <span class="text-slate-400">Pilihan 1 (Utama):</span>
+          <span id="recap-modal-p1" class="font-extrabold text-slate-900 dark:text-white">SMAN 8 Jakarta (850m)</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Pilihan 2 (Cadangan):</span>
+          <span id="recap-modal-p2" class="font-semibold text-slate-700 dark:text-slate-300">SMAN 26 Jakarta (1.4 km)</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Pilihan 3 (Cadangan):</span>
+          <span id="recap-modal-p3" class="font-semibold text-slate-700 dark:text-slate-300">SMAN 3 Jakarta (2.1 km)</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Dengan menekan tombol <strong>Kunci Sekarang</strong>, token pendaftaran dan lembar Tanda Bukti Pendaftaran akan diterbitkan secara otomatis dan diteruskan ke sistem seleksi Dinas Pendidikan DKI Jakarta.
+      </p>
+
+      <!-- Modal Actions -->
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeModalKonfirmasi()" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition">
+          Periksa Kembali
+        </button>
+        <button onclick="finalSubmitPendaftaran()" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md transition flex items-center gap-2">
+          <i class="fa-solid fa-lock"></i>
+          <span>Ya, Kunci Sekarang</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL DIALOG: PILIH SEKOLAH TUJUAN ================= -->
+  <div id="modalPilihSekolah" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 transition-all">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" id="modalSchoolPickerTitle">Pilih Sekolah Menengah Atas Negeri</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pilih sekolah untuk ditempatkan pada slot pilihan seleksi</p>
+          </div>
+        </div>
+        <button onclick="closeSchoolPicker()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input id="searchSchoolInput" oninput="filterSchools()" type="text" placeholder="Ketik nama SMA (contoh: SMAN 8, Tebet, dsb)..." class="w-full pl-9 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition">
+        </div>
+        
+        <!-- Region Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="text-slate-400 font-semibold">Wilayah:</span>
+          <button onclick="setRegionFilter('all')" id="filter-all" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold transition">Semua</button>
+          <button onclick="setRegionFilter('Jakarta Selatan')" id="filter-jaksel" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">Jaksel</button>
+          <button onclick="setRegionFilter('Jakarta Timur')" id="filter-jaktim" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">Jaktim</button>
+          <button onclick="setRegionFilter('Jakarta Pusat')" id="filter-jakpus" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">Jakpus</button>
+        </div>
+      </div>
+
+      <!-- Schools List Container -->
+      <div id="schoolListModalContainer" class="p-4 space-y-2.5 overflow-y-auto flex-1 max-h-[50vh]">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+        <span class="text-slate-500 dark:text-slate-400 text-[11px]">Menampilkan sekolah terakreditasi Disdik DKI Jakarta</span>
+        <button onclick="closeSchoolPicker()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-slate-700 dark:text-slate-200 transition">
+          Tutup
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL DIALOG: GEOPORTAL PREVIEW ================= -->
+  <div id="modalGeoportal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 transition-all">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-earth-asia"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Geoportal Spasial Disdik DKI Jakarta</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Verifikasi Jarak Geodesik WGS-84 Resmi</p>
+          </div>
+        </div>
+        <button onclick="closeGeoportalModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Koordinat Domisili:</span>
+          <span class="font-mono font-bold text-slate-800 dark:text-slate-200">-6.223841, 106.858291</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Bujur / Lintang Sekolah:</span>
+          <span class="font-mono font-bold text-blue-600 dark:text-blue-400" id="geoSchoolCoords">-6.225100, 106.859400 (SMAN 8)</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Formula Kalkulasi:</span>
+          <span class="text-slate-700 dark:text-slate-300">Haversine Great-Circle Geodesic Distance</span>
+        </div>
+        <div class="flex justify-between border-t border-slate-200 dark:border-slate-700 pt-2">
+          <span class="text-slate-400">Jarak Terverifikasi SIAK:</span>
+          <span class="font-extrabold text-emerald-600 dark:text-emerald-400" id="geoCalculatedDistance">850 meter</span>
+        </div>
+      </div>
+
+      <div class="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-800/60 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2">
+        <i class="fa-solid fa-circle-check text-blue-600 dark:text-blue-400 mt-0.5 text-sm"></i>
+        <span>
+          Data spasial sinkron 100% dengan peta administrasi kelurahan Jakarta Smart City dan server Badan Pendapatan & Kependudukan DKI Jakarta.
+        </span>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeGeoportalModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+          Tutup &amp; Kembali
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api-client.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    // ==========================================
+    // DATA MASTER SEKOLAH DKI JAKARTA
+    // ==========================================
+    const MASTER_SEKOLAH_LIST = [
+      { id: 1, npsn: '20101589', nama: 'SMAN 8 Jakarta', alamat: 'Jl. Taman Bukit Duri No.2, Tebet, Jakarta Selatan', akreditasi: 'A', kuota: 360, jarakMeter: 850, jarakTeks: '850 meter', passingGradeZonasi: 1250, wilayah: 'Jakarta Selatan', lat: -6.225100, lng: 106.859400 },
+      { id: 2, npsn: '20101590', nama: 'SMAN 26 Jakarta', alamat: 'Jl. Tebet Barat IV, Tebet, Jakarta Selatan', akreditasi: 'A', kuota: 288, jarakMeter: 1400, jarakTeks: '1.400 meter', passingGradeZonasi: 1700, wilayah: 'Jakarta Selatan', lat: -6.234100, lng: 106.848200 },
+      { id: 3, npsn: '20101591', nama: 'SMAN 3 Jakarta', alamat: 'Jl. Setiabudi II, Setiabudi, Jakarta Selatan', akreditasi: 'A', kuota: 324, jarakMeter: 2100, jarakTeks: '2.100 meter', passingGradeZonasi: 2300, wilayah: 'Jakarta Selatan', lat: -6.211500, lng: 106.829100 },
+      { id: 4, npsn: '20101592', nama: 'SMAN 28 Jakarta', alamat: 'Jl. Ragunan No.3, Pasar Minggu, Jakarta Selatan', akreditasi: 'A', kuota: 288, jarakMeter: 4200, jarakTeks: '4.200 meter', passingGradeZonasi: 4500, wilayah: 'Jakarta Selatan', lat: -6.289100, lng: 106.838500 },
+      { id: 5, npsn: '20101593', nama: 'SMAN 70 Jakarta', alamat: 'Jl. Bulungan Blok C No.1, Kebayoran Baru, Jakarta Selatan', akreditasi: 'A', kuota: 360, jarakMeter: 5100, jarakTeks: '5.100 meter', passingGradeZonasi: 4800, wilayah: 'Jakarta Selatan', lat: -6.241200, lng: 106.797200 },
+      { id: 6, npsn: '20101594', nama: 'SMAN 68 Jakarta', alamat: 'Jl. Salemba Raya No.18, Senen, Jakarta Pusat', akreditasi: 'A', kuota: 288, jarakMeter: 3100, jarakTeks: '3.100 meter', passingGradeZonasi: 3400, wilayah: 'Jakarta Pusat', lat: -6.196500, lng: 106.851200 },
+      { id: 7, npsn: '20101595', nama: 'SMAN 34 Jakarta', alamat: 'Jl. Margasatwa No.1, Cilandak, Jakarta Selatan', akreditasi: 'A', kuota: 288, jarakMeter: 6800, jarakTeks: '6.800 meter', passingGradeZonasi: 6200, wilayah: 'Jakarta Selatan', lat: -6.301200, lng: 106.802100 },
+      { id: 8, npsn: '20101596', nama: 'SMAN 61 Jakarta', alamat: 'Jl. Perkasa No.1, Duren Sawit, Jakarta Timur', akreditasi: 'A', kuota: 288, jarakMeter: 3900, jarakTeks: '3.900 meter', passingGradeZonasi: 4100, wilayah: 'Jakarta Timur', lat: -6.230100, lng: 106.912300 },
+      { id: 9, npsn: '20101597', nama: 'SMAN 1 Jakarta', alamat: 'Jl. Budi Utomo No.7, Sawah Besar, Jakarta Pusat', akreditasi: 'A', kuota: 324, jarakMeter: 5500, jarakTeks: '5.500 meter', passingGradeZonasi: 5200, wilayah: 'Jakarta Pusat', lat: -6.168100, lng: 106.837800 },
+      { id: 10, npsn: '20101598', nama: 'SMAN 21 Jakarta', alamat: 'Jl. Tanah Mas Raya No.1, Pulo Gadung, Jakarta Timur', akreditasi: 'A', kuota: 288, jarakMeter: 4600, jarakTeks: '4.600 meter', passingGradeZonasi: 4800, wilayah: 'Jakarta Timur', lat: -6.182300, lng: 106.882100 }
+    ];
+
+    // ==========================================
+    // STATE APLIKASI
+    // ==========================================
+    let currentJalur = 'zonasi';
+    let currentPickerSlot = 0; // 0 for Pilihan 1, 1 for Pilihan 2, 2 for Pilihan 3
+    let activeRegionFilter = 'all';
+
+    // Inisialisasi Pilihan Sekolah (Coba baca dari localStorage)
+    let pilihanSekolah = [
+      { ...MASTER_SEKOLAH_LIST[0] }, // SMAN 8
+      { ...MASTER_SEKOLAH_LIST[1] }, // SMAN 26
+      { ...MASTER_SEKOLAH_LIST[2] }  // SMAN 3
+    ];
+
+    function initAppState() {
+      try {
+        const saved = localStorage.getItem('ppdb_pilihan_sekolah');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.jalur) {
+            currentJalur = parsed.jalur.toLowerCase();
+          }
+          if (Array.isArray(parsed.pilihan) && parsed.pilihan.length >= 3) {
+            pilihanSekolah = parsed.pilihan;
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal membaca pilihan sekolah dari localStorage:', e);
+      }
+
+      selectJalur(currentJalur, false);
+      renderPilihanSekolah();
+      updateSimulation();
+    }
+
+    // ==========================================
+    // LOGIKA PEMILIHAN JALUR
+    // ==========================================
+    function selectJalur(code, showNotification = true) {
+      currentJalur = code;
+      const jalurList = ['zonasi', 'prestasi', 'afirmasi', 'mutasi'];
+
+      jalurList.forEach(j => {
+        const card = document.getElementById('card-jalur-' + j);
+        const radio = document.getElementById('radio-jalur-' + j);
+        const badge = document.getElementById('badge-jalur-' + j);
+
+        if (j === code) {
+          if (card) {
+            card.className = "rounded-2xl border-2 border-blue-600 bg-blue-50/40 dark:bg-blue-950/20 p-5 shadow-sm flex flex-col justify-between transition cursor-pointer select-none ring-2 ring-blue-500/20";
+          }
+          if (radio) {
+            radio.className = "fa-solid fa-circle-dot text-blue-600 text-xl";
+          }
+          if (badge) {
+            badge.className = "text-center text-xs text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/60 font-bold py-1.5 px-2 rounded-lg block";
+            badge.innerText = "Jalur Terpilih Saat Ini";
+          }
+        } else {
+          if (card) {
+            card.className = "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col justify-between hover:border-blue-400 transition cursor-pointer select-none";
+          }
+          if (radio) {
+            radio.className = "fa-regular fa-circle text-slate-300 dark:text-slate-600 text-xl";
+          }
+          if (badge) {
+            badge.className = "text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 py-1.5 px-2 rounded-lg block";
+            if (j === 'prestasi') badge.innerText = "Dapat dipilih jika lintas zona";
+            else if (j === 'afirmasi') badge.innerText = "Perlu sinkronisasi KJP";
+            else if (j === 'mutasi') badge.innerText = "Lampiran SK Penugasan";
+            else badge.innerText = "Radius domisili KK";
+          }
+        }
+      });
+
+      // Update teks recap modal konfirmasi
+      const recapJalurEl = document.getElementById('recap-modal-jalur');
+      if (recapJalurEl) {
+        const titles = {
+          zonasi: 'Jalur Zonasi Domisili (50%)',
+          prestasi: 'Jalur Prestasi Akademik & Kejuaraan (25%)',
+          afirmasi: 'Jalur Afirmasi KJP / DTKS (20%)',
+          mutasi: 'Jalur Mutasi Tugas Orang Tua (5%)'
+        };
+        recapJalurEl.innerText = titles[code] || 'Jalur ' + code.toUpperCase();
+      }
+
+      updateSimulation();
+
+      if (showNotification) {
+        showToast(`Jalur Pendaftaran diubah ke Jalur ${code.toUpperCase()}!`, 'info');
+      }
+    }
+
+    // ==========================================
+    // RENDER PILIHAN SEKOLAH 1, 2, 3
+    // ==========================================
+    function renderPilihanSekolah() {
+      const container = document.getElementById('container-pilihan-sekolah');
+      if (!container) return;
+
+      const priorityLabels = [
+        { title: 'Prioritas 1 (Pilihan Utama)', tag: 'Seleksi Utama', color: 'blue' },
+        { title: 'Prioritas 2 (Pilihan Cadangan 1)', tag: 'Alternatif 1', color: 'slate' },
+        { title: 'Prioritas 3 (Pilihan Cadangan 2)', tag: 'Alternatif 2', color: 'slate' }
+      ];
+
+      let html = '';
+
+      pilihanSekolah.forEach((school, idx) => {
+        const pInfo = priorityLabels[idx];
+        const isFirst = idx === 0;
+        const isLast = idx === pilihanSekolah.length - 1;
+
+        const cardBorder = isFirst 
+          ? 'border-2 border-blue-500/80 bg-gradient-to-r from-blue-50/30 via-white to-white dark:from-blue-950/20 dark:via-slate-900 dark:to-slate-900' 
+          : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
+
+        const badgeClass = isFirst
+          ? 'bg-blue-600 text-white'
+          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+
+        html += `
+          <div class="p-5 rounded-2xl ${cardBorder} shadow-sm transition hover:shadow-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg ${badgeClass} flex items-center justify-center font-extrabold text-xs shadow-sm">
+                  ${idx + 1}
+                </span>
+                <div>
+                  <h4 class="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">${pInfo.title}</h4>
+                  <p class="text-[11px] text-slate-400">NPSN: ${school.npsn} • Akreditasi ${school.akreditasi}</p>
+                </div>
+              </div>
+
+              <!-- Tombol Swap Urutan Prioritas -->
+              <div class="flex items-center gap-1.5 self-end sm:self-auto">
+                <button type="button" onclick="swapPriority(${idx}, ${idx - 1})" ${isFirst ? 'disabled class="opacity-30 cursor-not-allowed"' : 'class="hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"'} p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold transition title="Naikkan Urutan">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>
+                <button type="button" onclick="swapPriority(${idx}, ${idx + 1})" ${isLast ? 'disabled class="opacity-30 cursor-not-allowed"' : 'class="hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"'} p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold transition title="Turunkan Urutan">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>
+                <button type="button" onclick="openSchoolPicker(${idx})" class="ml-1 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-rotate"></i>
+                  <span>Ganti Sekolah</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-extrabold text-slate-900 dark:text-white">${school.nama}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    Kuota: ${school.kuota} Kursi
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-blue-600 dark:text-blue-400 text-xs"></i>
+                  <span>${school.alamat}</span>
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-400 block">Jarak Terverifikasi</span>
+                  <span class="text-sm font-extrabold text-blue-600 dark:text-blue-400">${school.jarakTeks}</span>
+                </div>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-400 block">Ambang Aman 2024</span>
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">${school.passingGradeZonasi} m</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Update Recap Modal Konfirmasi juga
+      const p1El = document.getElementById('recap-modal-p1');
+      const p2El = document.getElementById('recap-modal-p2');
+      const p3El = document.getElementById('recap-modal-p3');
+      if (p1El && pilihanSekolah[0]) p1El.innerText = `${pilihanSekolah[0].nama} (${pilihanSekolah[0].jarakTeks})`;
+      if (p2El && pilihanSekolah[1]) p2El.innerText = `${pilihanSekolah[1].nama} (${pilihanSekolah[1].jarakTeks})`;
+      if (p3El && pilihanSekolah[2]) p3El.innerText = `${pilihanSekolah[2].nama} (${pilihanSekolah[2].jarakTeks})`;
+    }
+
+    // ==========================================
+    // TUKAR PRIORITAS SEKOLAH
+    // ==========================================
+    function swapPriority(fromIdx, toIdx) {
+      if (toIdx < 0 || toIdx >= pilihanSekolah.length) return;
+      const temp = pilihanSekolah[fromIdx];
+      pilihanSekolah[fromIdx] = pilihanSekolah[toIdx];
+      pilihanSekolah[toIdx] = temp;
+
+      renderPilihanSekolah();
+      updateSimulation();
+      showToast(`Urutan prioritas ${pilihanSekolah[toIdx].nama} dan ${pilihanSekolah[fromIdx].nama} berhasil ditukar!`, 'success');
+    }
+
+    // ==========================================
+    // MODAL PICKER SEKOLAH
+    // ==========================================
+    function openSchoolPicker(slotIdx) {
+      currentPickerSlot = slotIdx === -1 ? 0 : slotIdx;
+      const titleEl = document.getElementById('modalSchoolPickerTitle');
+      if (titleEl) {
+        titleEl.innerText = `Pilih Sekolah untuk Prioritas ${currentPickerSlot + 1}`;
+      }
+      activeRegionFilter = 'all';
+      const searchInput = document.getElementById('searchSchoolInput');
+      if (searchInput) searchInput.value = '';
+
+      updateFilterButtonsUI();
+      renderSchoolListInModal();
+      document.getElementById('modalPilihSekolah').classList.remove('hidden');
+    }
+
+    function closeSchoolPicker() {
+      document.getElementById('modalPilihSekolah').classList.add('hidden');
+    }
+
+    function setRegionFilter(region) {
+      activeRegionFilter = region;
+      updateFilterButtonsUI();
+      renderSchoolListInModal();
+    }
+
+    function updateFilterButtonsUI() {
+      const filters = ['all', 'jaksel', 'jaktim', 'jakpus'];
+      const map = {
+        all: 'all',
+        jaksel: 'Jakarta Selatan',
+        jaktim: 'Jakarta Timur',
+        jakpus: 'Jakarta Pusat'
+      };
+
+      filters.forEach(key => {
+        const btn = document.getElementById('filter-' + key);
+        if (!btn) return;
+        const isActive = (key === 'all' && activeRegionFilter === 'all') || (map[key] === activeRegionFilter);
+        if (isActive) {
+          btn.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold transition";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition";
+        }
+      });
+    }
+
+    function filterSchools() {
+      renderSchoolListInModal();
+    }
+
+    function renderSchoolListInModal() {
+      const container = document.getElementById('schoolListModalContainer');
+      if (!container) return;
+
+      const searchInput = document.getElementById('searchSchoolInput');
+      const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+
+      const filtered = MASTER_SEKOLAH_LIST.filter(s => {
+        const matchRegion = activeRegionFilter === 'all' || s.wilayah === activeRegionFilter;
+        const matchQuery = !query || s.nama.toLowerCase().includes(query) || s.npsn.includes(query) || s.alamat.toLowerCase().includes(query);
+        return matchRegion && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center text-slate-400">
+            <i class="fa-solid fa-magnifying-glass text-3xl mb-2"></i>
+            <p class="text-xs font-semibold">Tidak ditemukan sekolah yang sesuai kata kunci "${query}".</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(school => {
+        // Cek apakah sekolah sudah ada di pilihan lain
+        const existingIdx = pilihanSekolah.findIndex(p => p.npsn === school.npsn);
+        const isAlreadySelected = existingIdx !== -1 && existingIdx !== currentPickerSlot;
+        const isCurrentSlotSelected = existingIdx === currentPickerSlot;
+
+        html += `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500/50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white">${school.nama}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">Akreditasi ${school.akreditasi}</span>
+                <span class="text-[10px] text-slate-400">NPSN: ${school.npsn}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">${school.alamat}</p>
+              <div class="flex items-center gap-3 text-[11px] text-slate-400 pt-0.5">
+                <span>Jarak Geospasial: <strong class="text-blue-600 dark:text-blue-400">${school.jarakTeks}</strong></span>
+                <span>•</span>
+                <span>Alokasi Total: <strong class="text-slate-700 dark:text-slate-300">${school.kuota} Siswa</strong></span>
+              </div>
+            </div>
+
+            <div class="shrink-0 self-end sm:self-auto">
+              ${isCurrentSlotSelected ? `
+                <span class="px-3 py-1.5 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 text-xs font-bold inline-block">
+                  <i class="fa-solid fa-check"></i> Terpilih Saat Ini
+                </span>
+              ` : isAlreadySelected ? `
+                <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 text-xs font-medium inline-block" title="Sudah dipilih di Prioritas ${existingIdx + 1}">
+                  Di Prioritas ${existingIdx + 1}
+                </span>
+              ` : `
+                <button type="button" onclick="chooseSchool('${school.npsn}')" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-plus"></i> Pilih Sekolah
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function chooseSchool(npsn) {
+      const selectedSchool = MASTER_SEKOLAH_LIST.find(s => s.npsn === npsn);
+      if (!selectedSchool) return;
+
+      // Cek apakah sekolah sudah ada di slot lain
+      const existingIdx = pilihanSekolah.findIndex(p => p.npsn === npsn);
+      if (existingIdx !== -1 && existingIdx !== currentPickerSlot) {
+        showToast(`Sekolah ${selectedSchool.nama} sudah ada di Prioritas ${existingIdx + 1}! Silakan pilih sekolah lain.`, 'error');
+        return;
+      }
+
+      pilihanSekolah[currentPickerSlot] = { ...selectedSchool };
+      closeSchoolPicker();
+      renderPilihanSekolah();
+      updateSimulation();
+      showToast(`${selectedSchool.nama} berhasil dipilih sebagai Prioritas ${currentPickerSlot + 1}!`, 'success');
+    }
+
+    // ==========================================
+    // UPDATE SIMULASI PELUANG & GEOSPASIAL
+    // ==========================================
+    function updateSimulation() {
+      const p1 = pilihanSekolah[0];
+      if (!p1) return;
+
+      const simRouteTitle = document.getElementById('sim-route-title');
+      const simSchoolName = document.getElementById('sim-school-name');
+      const simBadgeSchool = document.getElementById('sim-badge-school');
+      const simStatDist = document.getElementById('sim-stat-distance');
+      const simStatPass = document.getElementById('sim-stat-passing');
+      const simStatMargin = document.getElementById('sim-stat-margin');
+      const simIndDot = document.getElementById('sim-indicator-dot');
+      const simIndText = document.getElementById('sim-indicator-text');
+      const simIndDesc = document.getElementById('sim-indicator-desc');
+      const geoCoords = document.getElementById('geoSchoolCoords');
+      const geoDist = document.getElementById('geoCalculatedDistance');
+
+      if (simSchoolName) simSchoolName.innerText = p1.nama;
+      if (simBadgeSchool) simBadgeSchool.innerText = `${p1.nama} (${p1.jarakTeks})`;
+      if (simStatDist) simStatDist.innerText = p1.jarakTeks;
+      if (simStatPass) simStatPass.innerText = `${p1.passingGradeZonasi} meter`;
+      if (geoCoords) geoCoords.innerText = `${p1.lat.toFixed(6)}, ${p1.lng.toFixed(6)} (${p1.nama})`;
+      if (geoDist) geoDist.innerText = p1.jarakTeks;
+
+      // Update Card Koordinat Sekolah
+      const mapSchoolTitle = document.getElementById('mapSchoolTitle');
+      const mapSchoolDistBadge = document.getElementById('mapSchoolDistBadge');
+      const mapSchoolCoords = document.getElementById('mapSchoolCoords');
+      const mapSchoolAddress = document.getElementById('mapSchoolAddress');
+      if (mapSchoolTitle) mapSchoolTitle.innerText = `Koordinat ${p1.nama}`;
+      if (mapSchoolDistBadge) mapSchoolDistBadge.innerText = `Jarak: ${p1.jarakTeks}`;
+      if (mapSchoolCoords) mapSchoolCoords.innerText = `Lat: ${p1.lat.toFixed(6)}, Lng: ${p1.lng.toFixed(6)}`;
+      if (mapSchoolAddress) mapSchoolAddress.innerText = p1.alamat;
+
+      const margin = p1.passingGradeZonasi - p1.jarakMeter;
+      if (simStatMargin) {
+        if (margin > 0) {
+          simStatMargin.className = "font-bold text-emerald-600 dark:text-emerald-400";
+          simStatMargin.innerText = `+${margin} m lebih dekat`;
+        } else {
+          simStatMargin.className = "font-bold text-rose-600 dark:text-rose-400";
+          simStatMargin.innerText = `${margin} m melebihi batas`;
+        }
+      }
+
+      // Indikator peluang sesuai jalur
+      if (currentJalur === 'zonasi') {
+        if (margin >= 300) {
+          if (simIndDot) simIndDot.className = "w-3 h-3 rounded-full bg-emerald-500";
+          if (simIndText) {
+            simIndText.className = "text-xl font-extrabold text-emerald-600 dark:text-emerald-400";
+            simIndText.innerText = "Sangat Tinggi";
+          }
+          if (simIndDesc) simIndDesc.innerHTML = `Kategori: <strong>Zona Prioritas 1</strong> (Kelurahan sama dengan ${p1.nama}, jarak aman).`;
+        } else if (margin >= 0) {
+          if (simIndDot) simIndDot.className = "w-3 h-3 rounded-full bg-amber-500";
+          if (simIndText) {
+            simIndText.className = "text-xl font-extrabold text-amber-600 dark:text-amber-400";
+            simIndText.innerText = "Sedang (Ambang Batas)";
+          }
+          if (simIndDesc) simIndDesc.innerHTML = `Kategori: <strong>Zona Prioritas 2</strong>. Jarak mendekati kuota batas aman kelurahan tetangga.`;
+        } else {
+          if (simIndDot) simIndDot.className = "w-3 h-3 rounded-full bg-rose-500";
+          if (simIndText) {
+            simIndText.className = "text-xl font-extrabold text-rose-600 dark:text-rose-400";
+            simIndText.innerText = "Rendah / Di Luar Radius";
+          }
+          if (simIndDesc) simIndDesc.innerHTML = `Kategori: <strong>Zona Luar</strong>. Disarankan memilih alternatif sekolah dengan radius lebih dekat.`;
+        }
+      } else if (currentJalur === 'prestasi') {
+        if (simIndDot) simIndDot.className = "w-3 h-3 rounded-full bg-blue-500";
+        if (simIndText) {
+          simIndText.className = "text-xl font-extrabold text-blue-600 dark:text-blue-400";
+          simIndText.innerText = "Tinggi (Prestasi OSN)";
+        }
+        if (simIndDesc) simIndDesc.innerHTML = `Kategori: <strong>Nilai Rapor 91.80</strong> + Juara 1 OSN Matematika (Poin Tambahan: +18).`;
+      } else if (currentJalur === 'afirmasi') {
+        if (simIndDot) simIndDot.className = "w-3 h-3 rounded-full bg-purple-500";
+        if (simIndText) {
+          simIndText.className = "text-xl font-extrabold text-purple-600 dark:text-purple-400";
+          simIndText.innerText = "Prioritas Afirmasi KJP";
+        }
+        if (simIndDesc) simIndDesc.innerHTML = `Kategori: Calon penerima terdata valid di database DTKS Dinas Sosial Provinsi DKI Jakarta.`;
+      } else if (currentJalur === 'mutasi') {
+        if (simIndDot) simIndDot.className = "w-3 h-3 rounded-full bg-cyan-500";
+        if (simIndText) {
+          simIndText.className = "text-xl font-extrabold text-cyan-600 dark:text-cyan-400";
+          simIndText.innerText = "Kuota Khusus Mutasi (5%)";
+        }
+        if (simIndDesc) simIndDesc.innerHTML = `Kategori: Menunggu kelengkapan SK mutasi dinas orang tua/wali dari instansi resmi.`;
+      }
+    }
+
+    // ==========================================
+    // MODAL GEOPORTAL
+    // ==========================================
+    function openGeoportalModal() {
+      document.getElementById('modalGeoportal').classList.remove('hidden');
+    }
+
+    function closeGeoportalModal() {
+      document.getElementById('modalGeoportal').classList.add('hidden');
+    }
+
+    // ==========================================
+    // KONFIRMASI DAN FINAL SUBMIT
+    // ==========================================
+    function openModalKonfirmasi() {
+      const check = document.getElementById('paktaCheck');
+      if (check && !check.checked) {
+        showToast('Harap centang persetujuan pakta integritas terlebih dahulu.', 'error');
+        return;
+      }
+      document.getElementById('modalKonfirmasi').classList.remove('hidden');
+    }
+
+    function closeModalKonfirmasi() {
+      document.getElementById('modalKonfirmasi').classList.add('hidden');
+    }
+
+    function finalSubmitPendaftaran() {
+      closeModalKonfirmasi();
+
+      // Simpan data state ke localStorage
+      const payload = {
+        jalur: currentJalur,
+        jalur_detail: 'Jalur ' + currentJalur.charAt(0).toUpperCase() + currentJalur.slice(1) + ' Domisili (SMA Negeri)',
+        pilihan: pilihanSekolah,
+        locked: true,
+        locked_at: new Date().toISOString()
+      };
+      localStorage.setItem('ppdb_pilihan_sekolah', JSON.stringify(payload));
+
+      // Update student data di PPDB_DUMMY_DATA jika tersedia
+      if (window.PPDB_DUMMY_DATA && typeof window.PPDB_DUMMY_DATA.updateStudent === 'function') {
+        const cur = window.PPDB_DUMMY_DATA.getCurrentStudent();
+        const sid = cur ? cur.id : 2;
+        window.PPDB_DUMMY_DATA.updateStudent(sid, {
+          jalur: currentJalur.charAt(0).toUpperCase() + currentJalur.slice(1),
+          jalur_detail: payload.jalur_detail,
+          jarak_meter: pilihanSekolah[0].jarakMeter,
+          jarak_teks: pilihanSekolah[0].jarakTeks,
+          pilihan_sekolah: pilihanSekolah.map((s, idx) => ({
+            urutan: idx + 1,
+            npsn: s.npsn,
+            nama: s.nama,
+            jarak_meter: s.jarakMeter,
+            akreditasi: s.akreditasi
+          }))
+        });
+      }
+
+      showToast('Pendaftaran Berhasil Dikunci! Mengalihkan ke Status Verifikasi...', 'success');
+      setTimeout(() => {
+        window.location.href = 'status-verifikasi.html';
+      }, 1000);
+    }
+
+    // ==========================================
+    // VECTOR GIS MAP CONTROLLER (INTERACTIVE DUMMY)
+    // ==========================================
+    let currentVectorZoom = 1;
+    function zoomVectorMap(factor) {
+      const mapSvg = document.getElementById('vectorZonasiMap');
+      if (!mapSvg) return;
+      currentVectorZoom = Math.min(Math.max(currentVectorZoom * factor, 0.75), 2.2);
+      mapSvg.style.transform = `scale(${currentVectorZoom})`;
+    }
+
+    function resetVectorMapZoom() {
+      const mapSvg = document.getElementById('vectorZonasiMap');
+      if (!mapSvg) return;
+      currentVectorZoom = 1;
+      mapSvg.style.transform = 'scale(1)';
+    }
+
+    // Initialize on document ready
+    document.addEventListener('DOMContentLoaded', () => {
+      initAppState();
+    });
+  </script>
+</body>
+</html>
